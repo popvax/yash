@@ -1,0 +1,45 @@
+{
+  "files": {
+    "cta-gdna-and-gtex-audit.tsv": {
+      "bytes": 3061,
+      "sha256": "962cd2e7b51331364a568e3cf62ada3ad51d9abbc130b3bbe8e940ef1de143d7"
+    },
+    "expression-context-audit.tsv": {
+      "bytes": 1129,
+      "sha256": "c10a8136d99dda10b75af4d49e2fc1b3a4e843df1e9ee8c5947a93879bf73e97"
+    },
+    "hla-b-ag20-counterfactual.json": {
+      "bytes": 1476,
+      "sha256": "fac357a8dd236c75e6bb5d21d4988adcfa1d397eb1486953c9b414eb23095753"
+    },
+    "hla-loh-audit.tsv": {
+      "bytes": 1087,
+      "sha256": "8265872b789ef55fc0d61e83d7472f72e09d8c85a291456892d171241a849e3c"
+    },
+    "offline-summary.json": {
+      "bytes": 891,
+      "sha256": "65f1083b0578f0a2ab9e1cd2698bf25641433f79d65515f2cecf465aaf2df516"
+    },
+    "paired-mutation-rna-audit.tsv": {
+      "bytes": 1136,
+      "sha256": "c5adc4aadc347e2b1a7ac5f69862c036464088792b935d9915fc81538abd1346"
+    },
+    "splice-multi-jump-audit.tsv": {
+      "bytes": 31235,
+      "sha256": "6c61fba9721078ee78c53d7c84c476d32888a5eda78c73edd88f846b0251d531"
+    },
+    "splice-top5-offline-audit.tsv": {
+      "bytes": 2073,
+      "sha256": "2cd941379f7744c0bd5b94cd3ad21739c3ba1fd92fd0e344474632b4297e7b2c"
+    },
+    "splice-top5-read-audit.tsv": {
+      "bytes": 1137,
+      "sha256": "7ca1d05564f4b5b8d49ec759263c6d041d350c3fd781e07a1973db96b6b273a3"
+    },
+    "summary.json": {
+      "bytes": 2978,
+      "sha256": "464844daa0df9c4b46a7a47fb73da8beb98aa39beeacab55148d464e2b9a0766"
+    }
+  },
+  "status": "COMPLETED"
+}

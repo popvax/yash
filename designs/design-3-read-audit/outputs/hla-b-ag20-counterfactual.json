@@ -1,0 +1,43 @@
+{
+  "antigen_id": "AG20",
+  "coordinates": "chr6:31271142-31356237(-)",
+  "event_id": "ENSG00000234745:E1.9_31356237-I5.1_31271142",
+  "gene": "HLA-B",
+  "genomic_jumps": [
+    {
+      "delta": -3,
+      "next_pos_0based": 31356240,
+      "prev_pos_0based": 31356243,
+      "window_nt_index": 29
+    },
+    {
+      "delta": -85095,
+      "next_pos_0based": 31271141,
+      "prev_pos_0based": 31356236,
+      "window_nt_index": 34
+    }
+  ],
+  "grch38_join_without_2D_75nt": "GAGGCGGCCCGTGAGGCGGAGCAGCGGAGAGCCTACCTGGAGGGCACGTGCGTGGAGTGGCTCCGCAGATACCTG",
+  "grch38_translation_without_2D": "EAAREAEQRRAYLEGTCVEWLRRYL",
+  "imgt_hla_allele_checked": "C*01:02:01:01",
+  "imgt_hla_nuc_sha256": "892f8b2ff4a553e993ec78b2cc3ac89e63934b3a2e4895748d5777fb39863c36",
+  "normal_dna_exact_22bp_search": {
+    "del2_22bp_hits": 0,
+    "reads_scanned": 427,
+    "wt_24bp_hits": 22
+  },
+  "recorded_coding_sequence_with_2D": "GAGGCGGCCCGTGAGGCGGAGCAGCGGAGCCTACCTGGAGGGCACGTGCGTGGAGTGGCTCCGCAGATACCTGGA",
+  "recorded_protein_with_2D": "EAAREAEQRSLPGGHVRGVAPQIPG",
+  "rna_85094N_no_2D_fragments": 363,
+  "rna_85094N_no_2D_reads": 699,
+  "rna_85094N_with_2D_fragments": 3,
+  "rna_85094N_with_2D_reads": 6,
+  "tumor_dna_exact_22bp_search": {
+    "del2_22bp_hits": 0,
+    "reads_scanned": 6316,
+    "wt_24bp_hits": 598
+  },
+  "window_id": "RNA_SPLICE_de2328085e66ea5701c0",
+  "without_2D_exact_aa_match_in_germline_HLA_C_01_02": true,
+  "without_2D_exact_nt_match_in_germline_HLA_C_01_02": true
+}

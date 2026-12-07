@@ -1,0 +1,6 @@
+antigen_id	gene	window_id	coordinates	gap_bp	gene_strand_motif	motif_agrees_with_gene	genomic_jumps	recorded_full_window_fragments	unique_full_window_molecules_after_coord_dedup	bam_duplicate_flags_on_recorded	all_junction_fragments_in_bam	recorded_mate_contradicts_gap	all_junc_mate_contradicts_gap	all_junc_polyC_10plus	dna_check_scope	tumor_dna_reads_scanned	tumor_dna_matching_del	normal_dna_reads_scanned	normal_dna_matching_del
+AG19	F5	RNA_SPLICE_de3577be74252545fecc	chr1:169541117-169541199(-)	81	CT-AC	False	1	2	2	0	18	0	0	0	exact_coord_del_81bp	3986	0	141	0
+AG20	HLA-B	RNA_SPLICE_de2328085e66ea5701c0	chr6:31271142-31356237(-)	85094	CT-AC	False	2	3	2	0	151	0	0	0	exact_22bp_2D_sequence_in_HLA-B+C_exon3	6316	0	427	0
+AG21	HSF1	RNA_SPLICE_dfffafab89cf697bf26f	chr8:144313640-144313717(+)	76	CT-GC	False	1	2	2	0	17	2	16	16	exact_coord_del_76bp	556	0	37	0
+AG22	NBPF14	RNA_SPLICE_63ad26a57e2e2b74ce43	chr1:148586249-148592547(-)	6297	GT-AG	True	1	6	4	0	89	0	0	0	not_applicable_intron_6297bp				
+AG23	KMT2D	RNA_SPLICE_335695e305c0bc6b7cfb	chr12:49051335-49051363(-)	27	CT-GC	False	1	3	1	0	11	0	0	0	exact_coord_del_27bp	16846	0	136	0
