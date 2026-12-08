@@ -1,0 +1,35 @@
+# Check report claims before sharing
+
+This read-only command compares a structured draft report with selected published Yash records. Think of it as comparing a report with the original notes. The JSON output includes the result for each claim, the registered citation, the SHA-256 of any source read for that claim, and the IDs that need review. The checker uses the Python standard library and starts no jobs.
+
+From the repository root with Python 3.9 or later:
+
+```powershell
+python tools/report_claims.py --report docs/examples/report-claims.json
+$LASTEXITCODE
+```
+
+The example intentionally includes mistakes and exits `1`. Exit `0` means every submitted claim matched. Exit `2` means the report could not be read or its structure was invalid. Use `--yash-root PATH` to check sources in another checkout. The command reads the report and evidence and writes its output to standard output.
+
+## What the command checks
+
+| Claim | Evidence and scope |
+| --- | --- |
+| Region count and attribution | Design #2 README and Design #3 selection summary. A citation registered for one design cannot support the other design's count. |
+| Missing expression | The Design #3 summary explicitly records H2BC12 supplied expression as missing. JSON `null` matches. Zero differs. The rule does not infer missingness from a failed lookup. |
+| Evidence type | The Design #3 summary records whether the RNA admission stage used fresh model inference and whether selection used new raw-read processing. Each flag is bound to its own stage. |
+| Current lead | The main README's explicit lead declaration. |
+| Prior documentation | The main README already notes that the H2BC12 expression value was left missing. A claim that this specific finding is new differs from the recorded history. |
+
+A claim supplies an `id`, `kind`, exact `subject`, `source` with a `file` and `field`, and `value`. See the [disposable example](examples/report-claims.json) for supported combinations. Numerical values compare as exact decimals and appear as strings in the JSON output. The command only opens files registered in its rules. Unsupported subjects, unreadable records, unregistered citations, and extra scope context such as a coordinate convention are routed to human review. Cross-sample and cross-run mappings, alias equivalence, coordinate conversion, and finding novelty beyond the registered statement require additional reviewed rules. The command cannot certify underlying research or approve a report for publication.
+
+## How to read the summary
+
+- `eligible` counts claims whose kind and subject have a registered rule.
+- `checked` counts claims resolved to `MATCHES RECORD` or `MISMATCH`. A known wrong-scope citation can be resolved by the registered bindings without reading the cited file.
+- `not_checked` counts claims with insufficient evidence or scope for an automatic verdict. It includes both eligible claims that could not be checked and unsupported claims.
+- `needs_review` lists mismatched and unchecked claims by ID. A report can have both.
+
+## Validation at `4a92888`
+
+The disposable report has 17 claims. Of those, 16 are eligible, 14 were checked, 7 matched, 7 differed, and 3 were unchecked. On Windows with Python 3.9.13, every claim returned its expected status. The seven correct controls produced no false alarms, and the seven deliberately wrong controls produced no misses. The three unchecked examples exercised extra scope, an unregistered citation, and an unsupported run. An all-correct report exited `0`, duplicate claim IDs produced exit `2`, and an unavailable registered source left its claim unchecked. The source and report hashes matched before and after the run. These results describe the supplied cases only.

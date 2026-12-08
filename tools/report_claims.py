@@ -1,0 +1,214 @@
+"""Check structured report claims against registered Yash sources, read-only."""
+
+import argparse
+from collections import Counter
+from dataclasses import dataclass
+from decimal import Decimal
+from functools import lru_cache
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+from typing import Callable
+
+
+MATCH = "MATCHES RECORD"
+MISMATCH = "MISMATCH"
+UNCHECKED = "NOT CHECKED"
+ABSENT = object()
+SUMMARY = "designs/design-3/selection/summary.json"
+DESIGN_TWO = "designs/design-2/README.md"
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def invalid_constant(value):
+    raise ValueError(f"non-JSON numeric constant: {value}")
+
+
+def parse_json(text):
+    return json.loads(text, parse_int=Decimal, parse_float=Decimal,
+                      parse_constant=invalid_constant, object_pairs_hook=unique_object)
+
+
+def value_at(record, field):
+    for key in field.split("."):
+        if not isinstance(record, dict) or key not in record:
+            return ABSENT
+        record = record[key]
+    return record
+
+
+@dataclass(frozen=True)
+class Rule:
+    file: str
+    field: str
+    value_type: type
+    pattern: str = ""
+    convert: Callable = str
+
+    @property
+    def citation(self):
+        return {"file": self.file, "field": self.field}
+
+    def read(self, data):
+        if not self.pattern:
+            return value_at(data, self.field)
+        matches = list(re.finditer(self.pattern, data, re.MULTILINE))
+        return self.convert(matches[0].group(1)) if len(matches) == 1 else ABSENT
+
+
+# Each binding identifies a published field for one exact subject. These do not
+# define aliases, coordinate translations or equivalence across scopes.
+RULES = {
+    ("region_count", "design-2"): Rule(
+        DESIGN_TWO, "recorded region count", Decimal, r"It contains \*\*(\d+) regions of", Decimal),
+    ("region_count", "design-3"): Rule(SUMMARY, "regions", Decimal),
+    ("expression_value", "design-3/H2BC12/supplied_expression"): Rule(
+        SUMMARY, "H2BC12_expression_missing", Decimal),
+    ("fresh_inference", "design-3/RNA_admission"): Rule(
+        SUMMARY, "RNA_admission.new_model_inference", bool),
+    ("fresh_raw_processing", "design-3/selection"): Rule(SUMMARY, "new_raw_read_processing", bool),
+    ("current_lead", "yash"): Rule(
+        "README.md", "lead design declaration", str,
+        r"^\*\*\[(Design #(\d+))\]\(designs/design-\2/README\.md\) is the lead design:\*\*"),
+    ("new_finding", "design-3/H2BC12/supplied_expression_missing"): Rule(
+        "README.md", "published missing-expression statement", bool,
+        r"\b(H2BC12 is included with expression left missing\.)", lambda _: False),
+}
+
+
+def source_reader(root):
+    @lru_cache(maxsize=None)
+    def read(file):
+        try:
+            path = (root / file).resolve(strict=True)
+            if not path.is_relative_to(root):
+                raise ValueError("registered source resolves outside the checkout")
+            raw = path.read_bytes()
+            text = raw.decode("utf-8-sig")
+            data = parse_json(text) if path.suffix == ".json" else text
+            if file == SUMMARY:
+                name = value_at(data, "name")
+                if not isinstance(name, str) or name.split(" \u2014 ", 1)[0] != "Design #3":
+                    raise ValueError("expected the Design #3 selection summary")
+            return data, hashlib.sha256(raw).hexdigest(), None
+        except (OSError, ValueError, ArithmeticError) as error:
+            return None, None, str(error)
+    return read
+
+
+def display_value(value):
+    # Keep exact-decimal values lossless in the JSON output.
+    return str(value) if isinstance(value, Decimal) else value
+
+
+def valid_value(kind, value, value_type):
+    if kind == "expression_value" and value is None:
+        return True
+    if not isinstance(value, value_type):
+        return False
+    if isinstance(value, Decimal):
+        return value.is_finite() and (
+            kind != "region_count" or (value >= 0 and value == value.to_integral_value()))
+    return True
+
+
+def check_claim(claim, read):
+    kind, subject = claim.get("kind"), claim.get("subject")
+    result = {"id": claim["id"], "eligible": False}
+
+    def verdict(status, reason):
+        return {**result, "status": status, "reason": reason, "needs_review": status != MATCH}
+
+    if not isinstance(kind, str) or not isinstance(subject, str):
+        return verdict(UNCHECKED, "Claim must identify a kind and exact subject.")
+    result.update(kind=kind, subject=subject)
+    rule = RULES.get((kind, subject))
+    if rule is None:
+        return verdict(UNCHECKED, "No rule for this claim kind and exact scope.")
+    result.update(eligible=True, expected_source=rule.citation)
+
+    if set(claim) - {"id", "kind", "subject", "source", "value"}:
+        return verdict(UNCHECKED, "Additional claim context requires human review.")
+
+    reported = claim.get("value", ABSENT)
+    if not valid_value(kind, reported, rule.value_type):
+        return verdict(UNCHECKED, "Claim value is absent or invalid for this check.")
+    result["reported"] = display_value(reported)
+    cited = claim.get("source")
+    if cited != rule.citation:
+        if any(cited == other.citation for (other_kind, _), other in RULES.items() if other_kind == kind):
+            result["cited_source"] = cited
+            return verdict(MISMATCH, "Cited source is registered for a different scope.")
+        return verdict(UNCHECKED, "Missing or unregistered citation for this scope.")
+
+    data, digest, error = read(rule.file)
+    if error is not None:
+        return verdict(UNCHECKED, f"Cannot read registered source: {error}")
+    result["source_sha256"] = digest
+    recorded = rule.read(data)
+    if kind == "expression_value":
+        if recorded is not True:
+            return verdict(UNCHECKED, "The summary does not establish a missing measurement or give its value.")
+        recorded = None
+    elif not valid_value(kind, recorded, rule.value_type):
+        return verdict(UNCHECKED, "Registered field is absent, ambiguous, or has the wrong type.")
+
+    result["recorded"] = display_value(recorded)
+    if reported == recorded:
+        return verdict(MATCH, "Reported value agrees with the registered source.")
+    if kind == "expression_value":
+        return verdict(MISMATCH, "The source explicitly records a missing measurement.")
+    if kind == "new_finding":
+        return verdict(MISMATCH, "The finding is already documented in the registered source.")
+    return verdict(MISMATCH, "Reported value differs from the registered source.")
+
+
+def check_report(report, read):
+    claims = report.get("claims") if isinstance(report, dict) else None
+    if not isinstance(claims, list) or not claims:
+        raise ValueError("report must contain a nonempty claims array")
+    seen = set()
+    results = []
+    for claim in claims:
+        claim_id = claim.get("id") if isinstance(claim, dict) else None
+        if not isinstance(claim_id, str) or not claim_id.strip() or claim_id in seen:
+            raise ValueError("each claim must be an object with a unique, nonempty string ID")
+        seen.add(claim_id)
+        results.append(check_claim(claim, read))
+
+    counts = Counter(result["status"] for result in results)
+    review = [result["id"] for result in results if result["needs_review"]]
+    return {"summary": {"total": len(results), "eligible": sum(row["eligible"] for row in results),
+                        "checked": counts[MATCH] + counts[MISMATCH], "matches": counts[MATCH],
+                        "mismatches": counts[MISMATCH], "not_checked": counts[UNCHECKED],
+                        "needs_review": review}, "claims": results}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--yash-root", type=Path, default=Path(__file__).resolve().parents[1])
+    args = parser.parse_args()
+    try:
+        report = parse_json(args.report.read_text(encoding="utf-8-sig"))
+        output = check_report(report, source_reader(args.yash_root.resolve()))
+    except (OSError, ValueError, ArithmeticError) as error:
+        print(f"Cannot check report: {error}", file=sys.stderr)
+        return 2
+
+    print(json.dumps(output, indent=2))
+    return int(bool(output["summary"]["needs_review"]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

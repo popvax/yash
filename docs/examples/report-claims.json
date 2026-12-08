@@ -1,0 +1,176 @@
+{
+  "title": "Disposable report-claim examples",
+  "claims": [
+    {
+      "id": "design-2-correct",
+      "kind": "region_count",
+      "subject": "design-2",
+      "source": {
+        "file": "designs/design-2/README.md",
+        "field": "recorded region count"
+      },
+      "value": 24
+    },
+    {
+      "id": "design-3-correct",
+      "kind": "region_count",
+      "subject": "design-3",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "regions"
+      },
+      "value": 30
+    },
+    {
+      "id": "design-2-count-cited-for-design-3",
+      "kind": "region_count",
+      "subject": "design-3",
+      "source": {
+        "file": "designs/design-2/README.md",
+        "field": "recorded region count"
+      },
+      "value": 24
+    },
+    {
+      "id": "wrong-design-3-count",
+      "kind": "region_count",
+      "subject": "design-3",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "regions"
+      },
+      "value": 24
+    },
+    {
+      "id": "missing-measurement",
+      "kind": "expression_value",
+      "subject": "design-3/H2BC12/supplied_expression",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "H2BC12_expression_missing"
+      },
+      "value": null
+    },
+    {
+      "id": "zero-for-missing",
+      "kind": "expression_value",
+      "subject": "design-3/H2BC12/supplied_expression",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "H2BC12_expression_missing"
+      },
+      "value": 0
+    },
+    {
+      "id": "recorded-inference-status",
+      "kind": "fresh_inference",
+      "subject": "design-3/RNA_admission",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "RNA_admission.new_model_inference"
+      },
+      "value": false
+    },
+    {
+      "id": "cached-called-fresh",
+      "kind": "fresh_inference",
+      "subject": "design-3/RNA_admission",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "RNA_admission.new_model_inference"
+      },
+      "value": true
+    },
+    {
+      "id": "recorded-raw-processing-status",
+      "kind": "fresh_raw_processing",
+      "subject": "design-3/selection",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "new_raw_read_processing"
+      },
+      "value": false
+    },
+    {
+      "id": "raw-processing-mislabeled",
+      "kind": "fresh_raw_processing",
+      "subject": "design-3/selection",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "new_raw_read_processing"
+      },
+      "value": true
+    },
+    {
+      "id": "correct-lead",
+      "kind": "current_lead",
+      "subject": "yash",
+      "source": {
+        "file": "README.md",
+        "field": "lead design declaration"
+      },
+      "value": "Design #3"
+    },
+    {
+      "id": "stale-lead",
+      "kind": "current_lead",
+      "subject": "yash",
+      "source": {
+        "file": "README.md",
+        "field": "lead design declaration"
+      },
+      "value": "Design #2"
+    },
+    {
+      "id": "correctly-credits-prior-documentation",
+      "kind": "new_finding",
+      "subject": "design-3/H2BC12/supplied_expression_missing",
+      "source": {
+        "file": "README.md",
+        "field": "published missing-expression statement"
+      },
+      "value": false
+    },
+    {
+      "id": "already-documented-called-new",
+      "kind": "new_finding",
+      "subject": "design-3/H2BC12/supplied_expression_missing",
+      "source": {
+        "file": "README.md",
+        "field": "published missing-expression statement"
+      },
+      "value": true
+    },
+    {
+      "id": "extra-scope-needs-review",
+      "kind": "region_count",
+      "subject": "design-3",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "regions"
+      },
+      "value": 30,
+      "coordinate_convention": "unspecified"
+    },
+    {
+      "id": "unregistered-citation",
+      "kind": "region_count",
+      "subject": "design-3",
+      "source": {
+        "file": "provenance/README.md",
+        "field": "region count"
+      },
+      "value": 30
+    },
+    {
+      "id": "unregistered-analysis-run",
+      "kind": "fresh_inference",
+      "subject": "design-3/unknown-run",
+      "source": {
+        "file": "designs/design-3/selection/summary.json",
+        "field": "RNA_admission.new_model_inference"
+      },
+      "value": false
+    }
+  ]
+}
