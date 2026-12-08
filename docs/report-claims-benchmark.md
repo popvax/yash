@@ -17,6 +17,8 @@ In Harbor, an empirical planner and three tabular Q-learning runs used the same 
 
 On the harder fictional cases, Q-learning resolved 64 to 148 more cases than the planner at similar average read counts. The weakest seed's paired reward interval included zero. In an earlier single-move experiment the adaptive planner did better on the harder split. The repeated-move pilot used its own fictional evidence gate. It did not run the Yash checker or train on Yash records.
 
+For a supplemental comparison, I replayed the simulator's existing deterministic lookup fallback on the same frozen longer-delay cases after the original Harbor run. It resolved 793 of 1,200 cases, averaged 6.339 reads, and earned mean reward -0.23532 after weighted read costs. The planner's mean reward was -0.05355 and the three Q-learning seeds earned -0.03281, -0.00398, and +0.01410. Thus all three RL seeds outscored both comparators on the cost-adjusted metric. Fixed lookup resolved more cases and incurred higher weighted read costs. The lookup run was an offline replay of the fictional simulator, separate from the original Harbor trials.
+
 ## Real case study: reading Yash PR #12
 
 [Yash PR #12](https://github.com/popvax/yash/pull/12) adds a separate audit of the evidence behind Design #3. Imagine writing a handoff after reading the PR. The lead-design summary, the audit's own findings, and the PR's changed-file list answer different questions. Copying the right fact from the wrong place can yield a misleading handoff.
