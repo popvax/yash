@@ -1,0 +1,165 @@
+{
+  "title": "Sample, run, and stale-evidence validation examples",
+  "claims": [
+    {
+      "id": "tumour-role",
+      "kind": "sample_role",
+      "subject": "TN25-112103",
+      "source": {
+        "file": "data/samples.tsv",
+        "field": "TN25-112103.role"
+      },
+      "value": "tumour"
+    },
+    {
+      "id": "matched-normal-role",
+      "kind": "sample_role",
+      "subject": "TN25-112103-N",
+      "source": {
+        "file": "data/samples.tsv",
+        "field": "TN25-112103-N.role"
+      },
+      "value": "matched_normal"
+    },
+    {
+      "id": "normal-collection-date",
+      "kind": "sample_collection_date",
+      "subject": "TN25-112103-N",
+      "source": {
+        "file": "data/samples.tsv",
+        "field": "TN25-112103-N.collection_date"
+      },
+      "value": "2026-10-30"
+    },
+    {
+      "id": "same-role-with-wrong-sample-citation",
+      "kind": "sample_role",
+      "subject": "TN25-112103-N",
+      "source": {
+        "file": "data/samples.tsv",
+        "field": "TN25-112103.role"
+      },
+      "value": "matched_normal"
+    },
+    {
+      "id": "tumour-date-assigned-to-normal",
+      "kind": "sample_collection_date",
+      "subject": "TN25-112103-N",
+      "source": {
+        "file": "data/samples.tsv",
+        "field": "TN25-112103-N.collection_date"
+      },
+      "value": "2025-01-15"
+    },
+    {
+      "id": "design-2-recorded-status",
+      "kind": "run_status",
+      "subject": "design-2/completion-audit",
+      "source": {
+        "file": "designs/design-2/execution/completion-audit.json",
+        "field": "status"
+      },
+      "value": "COMPLETED"
+    },
+    {
+      "id": "design-3-recorded-status",
+      "kind": "run_status",
+      "subject": "design-3-final-20261116/attempt-01",
+      "source": {
+        "file": "designs/design-3/execution/modal.json",
+        "field": "status"
+      },
+      "value": "COMPLETED"
+    },
+    {
+      "id": "same-status-from-wrong-run",
+      "kind": "run_status",
+      "subject": "design-3-final-20261116/attempt-01",
+      "source": {
+        "file": "designs/design-2/execution/completion-audit.json",
+        "field": "status"
+      },
+      "value": "COMPLETED"
+    },
+    {
+      "id": "documented-design-3-attempt",
+      "kind": "run_attempt",
+      "subject": "design-3/recorded-execution",
+      "source": {
+        "file": "designs/design-3/execution/modal.json",
+        "field": "root"
+      },
+      "value": "design-3-final-20261116/attempt-01"
+    },
+    {
+      "id": "wrong-design-3-attempt",
+      "kind": "run_attempt",
+      "subject": "design-3/recorded-execution",
+      "source": {
+        "file": "designs/design-3/execution/modal.json",
+        "field": "root"
+      },
+      "value": "design-3-final-20261116/attempt-02"
+    },
+    {
+      "id": "provenance-label-is-stale",
+      "kind": "stale_evidence",
+      "subject": "provenance/lead-design",
+      "source": {
+        "file": "provenance/README.md",
+        "field": "historical lead label"
+      },
+      "value": true
+    },
+    {
+      "id": "provenance-label-called-current",
+      "kind": "stale_evidence",
+      "subject": "provenance/lead-design",
+      "source": {
+        "file": "provenance/README.md",
+        "field": "historical lead label"
+      },
+      "value": false
+    },
+    {
+      "id": "unapproved-sample-alias",
+      "kind": "sample_alias",
+      "subject": "normal-sample-alias",
+      "source": {
+        "file": "data/samples.tsv",
+        "field": "TN25-112103-N.role"
+      },
+      "value": "TN25-112103-N"
+    },
+    {
+      "id": "unapproved-coordinate-equivalence",
+      "kind": "coordinate_equivalence",
+      "subject": "TN25-112103-N",
+      "source": {
+        "file": "data/samples.tsv",
+        "field": "TN25-112103-N.coordinate_system"
+      },
+      "value": true
+    },
+    {
+      "id": "recorded-status-called-live",
+      "kind": "live_run_status",
+      "subject": "design-3-final-20261116/attempt-01",
+      "source": {
+        "file": "designs/design-3/execution/modal.json",
+        "field": "status"
+      },
+      "value": "COMPLETED"
+    },
+    {
+      "id": "unregistered-sample",
+      "kind": "sample_role",
+      "subject": "example-unknown-sample",
+      "source": {
+        "file": "data/samples.tsv",
+        "field": "example-unknown-sample.role"
+      },
+      "value": "tumour"
+    }
+  ]
+}
