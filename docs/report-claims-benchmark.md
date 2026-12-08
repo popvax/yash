@@ -55,9 +55,9 @@ The relocated set had 131 layouts where the frozen evidence was available and 29
 
 The PR #12 exercise connects the checker to a search policy for one factual question. A broader benchmark with multiple independently reviewed PRs and claims remains future work. The checker still needs reviewed rules for additional sample, run, alias, coordinate, and novelty cases.
 
-## Proposed harder cases
+## Four harder handoffs
 
-Use realistic handoffs where an early clue affects which read pays off later. These are proposed cases with outcomes still to be measured.
+These simulated handoffs use the same frozen PR #12 file list and unchanged checker. Each case type has 400 held-out scenarios. The planner and three Q-learning seeds learned from the same 42,303 logged transitions across 14,000 separate training scenarios. Lookup uses fixed rules. All methods get the same observations and four reads. A correct verdict earns one point and each read costs 0.08.
 
 | Case | What makes the choice hard |
 | --- | --- |
@@ -66,4 +66,19 @@ Use realistic handoffs where an early clue affects which read pays off later. Th
 | Search path closes halfway through | One route becomes unavailable after the first read. A redirect may be stale, and some cases lack an authoritative record entirely. The method must decide whether another read can resolve the claim or whether to leave it for review. |
 | Stable route control | The canonical source stays in place and a cheaper direct lookup can reach it. This control measures whether an adaptive policy wastes reads in the ordinary case. |
 
-Freeze the case mix and scoring before evaluation. Give both methods access to the same timestamps, read history, receipts, and budget. Let the planner use those clues too. Evaluate several RL seeds and report the results for every case type. An RL advantage should come from more correct resolutions or lower read cost with no increase in false acceptances.
+```powershell
+python tools/benchmark_report_handoffs.py
+```
+
+Each cell shows **resolved / 400** and **mean reward** in parentheses. The [complete results](examples/report-handoff-benchmark-results.json) include read counts, abstentions, wrong verdicts, and paired wins, ties, and losses against the planner.
+
+| Case | Lookup | Planner | RL 13 | RL 42 | RL 97 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Two moves and a late notice | 218 (0.2394) | 400 (0.7970) | 377 (0.7395) | 400 (0.7932) | 377 (0.7395) |
+| Same-title copies | 400 (0.7716) | 400 (0.8400) | 400 (0.8400) | 400 (0.8400) | 400 (0.8400) |
+| Route closes | 338 (0.6494) | 338 (0.6526) | 338 (0.5738) | 338 (0.6358) | 216 (0.3064) |
+| Stable route | 400 (0.9200) | 400 (0.9200) | 400 (0.9200) | 400 (0.9200) | 400 (0.9200) |
+
+All RL seeds resolved more late-notice cases than lookup. All methods resolved the same-title copies, while the planner and RL read the receipt first and finished in two reads. Lookup averaged 2.86 reads. Seed 42 beat the planner on 44 individual late-notice cases and 54 individual route-closure cases by reward. Its mean score was lower in both sets. No RL seed beat the planner on mean reward in any of the four sets. The strongest RL seed matched the planner's total resolutions and used more reads.
+
+All policies left the 62 unavailable-source scenarios unchecked. There were zero wrong definitive verdicts because every policy had to retrieve authoritative evidence before the same checker could issue a verdict. The four-case comparison gives a different result from the earlier fictional Harbor run, where RL outperformed the planner. Both findings are limited to their settings. The harder handoffs simulate navigation for one real file-scope fact. Independently reviewed cases across multiple Yash reports remain open.

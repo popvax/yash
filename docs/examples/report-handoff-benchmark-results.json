@@ -1,0 +1,326 @@
+{
+  "evidence_sha256": "27ce9b124ffa932fc8da84cd4a0e83d82115841d98b04c904949f5cd9398ed68",
+  "train_seed": 46103,
+  "test_seed": 58711,
+  "training_worlds": 14000,
+  "training_transitions": 42303,
+  "behavior_seed": 1297,
+  "rl_seeds": [
+    13,
+    42,
+    97
+  ],
+  "rl_updates": 300000,
+  "budget": 4,
+  "read_cost": 0.08,
+  "results": {
+    "late_notice": {
+      "lookup": {
+        "cases": 400,
+        "resolved": 218,
+        "unchecked": 182,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 1528,
+        "mean_reads": 3.82,
+        "mean_reward": 0.2394,
+        "reward_vs_planner": {
+          "wins": 23,
+          "ties": 45,
+          "losses": 332
+        }
+      },
+      "planner": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 1015,
+        "mean_reads": 2.5375,
+        "mean_reward": 0.797,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      },
+      "rl_13": {
+        "cases": 400,
+        "resolved": 377,
+        "unchecked": 23,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 1015,
+        "mean_reads": 2.5375,
+        "mean_reward": 0.7395,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 377,
+          "losses": 23
+        }
+      },
+      "rl_42": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 1034,
+        "mean_reads": 2.585,
+        "mean_reward": 0.7932,
+        "reward_vs_planner": {
+          "wins": 44,
+          "ties": 313,
+          "losses": 43
+        }
+      },
+      "rl_97": {
+        "cases": 400,
+        "resolved": 377,
+        "unchecked": 23,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 1015,
+        "mean_reads": 2.5375,
+        "mean_reward": 0.7395,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 377,
+          "losses": 23
+        }
+      }
+    },
+    "same_title": {
+      "lookup": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 1142,
+        "mean_reads": 2.855,
+        "mean_reward": 0.7716,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 142,
+          "losses": 258
+        }
+      },
+      "planner": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 800,
+        "mean_reads": 2.0,
+        "mean_reward": 0.84,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      },
+      "rl_13": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 800,
+        "mean_reads": 2.0,
+        "mean_reward": 0.84,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      },
+      "rl_42": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 800,
+        "mean_reads": 2.0,
+        "mean_reward": 0.84,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      },
+      "rl_97": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 800,
+        "mean_reads": 2.0,
+        "mean_reward": 0.84,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      }
+    },
+    "route_closed": {
+      "lookup": {
+        "cases": 400,
+        "resolved": 338,
+        "unchecked": 62,
+        "unchecked_source_unavailable": 62,
+        "wrong_verdicts": 0,
+        "reads": 978,
+        "mean_reads": 2.445,
+        "mean_reward": 0.6494,
+        "reward_vs_planner": {
+          "wins": 15,
+          "ties": 354,
+          "losses": 31
+        }
+      },
+      "planner": {
+        "cases": 400,
+        "resolved": 338,
+        "unchecked": 62,
+        "unchecked_source_unavailable": 62,
+        "wrong_verdicts": 0,
+        "reads": 962,
+        "mean_reads": 2.405,
+        "mean_reward": 0.6526,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      },
+      "rl_13": {
+        "cases": 400,
+        "resolved": 338,
+        "unchecked": 62,
+        "unchecked_source_unavailable": 62,
+        "wrong_verdicts": 0,
+        "reads": 1356,
+        "mean_reads": 3.39,
+        "mean_reward": 0.5738,
+        "reward_vs_planner": {
+          "wins": 15,
+          "ties": 138,
+          "losses": 247
+        }
+      },
+      "rl_42": {
+        "cases": 400,
+        "resolved": 338,
+        "unchecked": 62,
+        "unchecked_source_unavailable": 62,
+        "wrong_verdicts": 0,
+        "reads": 1046,
+        "mean_reads": 2.615,
+        "mean_reward": 0.6358,
+        "reward_vs_planner": {
+          "wins": 54,
+          "ties": 208,
+          "losses": 138
+        }
+      },
+      "rl_97": {
+        "cases": 400,
+        "resolved": 216,
+        "unchecked": 184,
+        "unchecked_source_unavailable": 62,
+        "wrong_verdicts": 0,
+        "reads": 1168,
+        "mean_reads": 2.92,
+        "mean_reward": 0.3064,
+        "reward_vs_planner": {
+          "wins": 39,
+          "ties": 208,
+          "losses": 153
+        }
+      }
+    },
+    "stable": {
+      "lookup": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 400,
+        "mean_reads": 1.0,
+        "mean_reward": 0.92,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      },
+      "planner": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 400,
+        "mean_reads": 1.0,
+        "mean_reward": 0.92,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      },
+      "rl_13": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 400,
+        "mean_reads": 1.0,
+        "mean_reward": 0.92,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      },
+      "rl_42": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 400,
+        "mean_reads": 1.0,
+        "mean_reward": 0.92,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      },
+      "rl_97": {
+        "cases": 400,
+        "resolved": 400,
+        "unchecked": 0,
+        "unchecked_source_unavailable": 0,
+        "wrong_verdicts": 0,
+        "reads": 400,
+        "mean_reads": 1.0,
+        "mean_reward": 0.92,
+        "reward_vs_planner": {
+          "wins": 0,
+          "ties": 400,
+          "losses": 0
+        }
+      }
+    }
+  }
+}
