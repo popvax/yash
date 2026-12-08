@@ -45,7 +45,7 @@ The small offline benchmark reuses the real file list in simulated layouts. It t
 | Planner | 40 / 40 | 127 / 160 | 1.4187 | 0.6803 |
 | Q-learning, seed 17 | 40 / 40 | 127 / 160 | 1.4187 | 0.6803 |
 
-The relocated set had 131 layouts where the frozen evidence was available and 29 where it was withheld. No policy produced a wrong verdict. In this run, RL helped against lookup when the route changed and tied the planner on both coverage and cost. Direct lookup was sufficient when the known route worked. This benchmark covers one factual question, one real snapshot, and simulated routing. It does not test whether the audit's scientific claims are correct or establish an advantage over planning.
+The relocated set had 131 layouts where the frozen evidence was available and 29 where it was withheld. No policy produced a wrong verdict. The planner and RL tied because they chose the same reads on every one of the 200 cases. Both tried the usual location first in the direct set and the same alternate location first in the relocated set. Their advantage over lookup came from the search choices when the route changed. This benchmark covers one factual question, one real snapshot, and simulated routing. The audit's scientific claims and broader comparisons against planning remain outside its scope. The earlier fictional repeated-move experiment provides a separate example where RL outperformed the planner.
 
 ## How to benchmark a workflow with the Yash checker
 
