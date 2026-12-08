@@ -328,19 +328,63 @@ def check_report(report, read):
                         "needs_approval": approvals, "needs_maintainer_approval": maintainer}, "claims": results}
 
 
+def review_literal(value):
+    # Keep report-supplied text from becoming Markdown or spanning multiple lines.
+    serialized = json.dumps(value, ensure_ascii=True).replace("`", r"\u0060")
+    return f"`{serialized}`"
+
+
+def render_review(output, report_hash):
+    summary = output["summary"]
+    lines = ["# Before-sharing review", "", f"Report SHA-256 `{report_hash}`", "",
+             f"Checked **{summary['checked']} of {summary['eligible']} eligible claims** "
+             f"({summary['total']} submitted).",
+             f"Matches **{summary['matches']}**, mismatches **{summary['mismatches']}**, "
+             f"unchecked **{summary['not_checked']}**."]
+    review = []
+    for row in output["claims"]:
+        if row["needs_review"]:
+            entry = f"- {review_literal(row['id'])} **{row['status']}** {review_literal(row['reason'])}"
+            source = row.get("expected_source")
+            if source:
+                entry += f" (registered field {review_literal(source['file'] + '#' + source['field'])})"
+            review.append(entry)
+    sections = (
+        ("Files checked", [f"- {review_literal(row['file'])} SHA-256 `{row['sha256']}`"
+                           for row in summary["files_checked"]]),
+        ("Claims needing review", review),
+        ("Proposed actions needing approval", [
+            f"- {review_literal(row['id'])} {review_literal(row['action'])}"
+            for row in summary["needs_approval"]]),
+        ("Mappings needing maintainer approval", [
+            f"- {review_literal(row['claim_id'])} {review_literal(row['reason'])}"
+            for row in summary["needs_maintainer_approval"]]),
+    )
+    for heading, entries in sections:
+        lines.extend(("", f"## {heading}", ""))
+        lines.extend(entries or ["None listed."])
+    lines.extend(("", "This report records checks and pending decisions. Approval happens outside this command."))
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--yash-root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--format", choices=("json", "markdown"), default="json")
     args = parser.parse_args()
     try:
-        report = parse_json(args.report.read_text(encoding="utf-8-sig"))
+        raw = args.report.read_bytes()
+        report = parse_json(raw.decode("utf-8-sig"))
         output = check_report(report, source_reader(args.yash_root.resolve()))
     except (OSError, ValueError, ArithmeticError) as error:
         print(f"Cannot check report: {error}", file=sys.stderr)
         return 2
 
-    print(json.dumps(output, indent=2))
+    if args.format == "markdown":
+        print(render_review(output, hashlib.sha256(raw).hexdigest()))
+    else:
+        print(json.dumps(output, indent=2))
     summary = output["summary"]
     return int(bool(summary["needs_review"] or summary["needs_approval"]))
 

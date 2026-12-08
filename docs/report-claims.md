@@ -11,6 +11,30 @@ $LASTEXITCODE
 
 The example intentionally includes claims and actions needing attention and exits `1`. Exit `0` means every submitted claim matched and the report listed no proposed actions. Exit `2` means the report could not be read or its structure was invalid. Use `--yash-root PATH` to check sources in another checkout. The command reads the report and evidence and writes its output to standard output.
 
+## Before-sharing review workflow
+
+Generate a human-readable review from the exact draft you want someone to review. The checker still emits JSON by default for downstream tools. Use `--format markdown` to see the report file's SHA-256 alongside the source digests and pending review lists.
+
+```powershell
+$draft = 'docs/examples/report-claims.json'
+$review = python tools/report_claims.py --report $draft --format markdown
+$status = $LASTEXITCODE
+if ($status -eq 2) { throw 'The draft could not be checked.' }
+New-Item -ItemType Directory -Force work | Out-Null
+$review | Set-Content -LiteralPath work/report-review.md -Encoding utf8
+$status
+```
+
+For a real handoff, point `$draft` at your structured report and list proposed external actions in `proposed_actions`.
+
+1. **Review the claims.** Correct mismatches or supply evidence for unchecked claims. Keep unresolved claims visible to the reviewer and explain any agreed exception in the handoff.
+2. **Ask for decisions separately.** Route unsupported mappings to the Yash maintainers. Route proposed actions, such as publishing or editing evidence, to the person authorized to approve them. Keep decisions in your review record with the report and evidence digests. The checker neither records a grant of approval nor executes the action.
+3. **Use the reviewed version.** If the draft or its evidence changes, regenerate the review and revisit any affected decisions. Exit `0` means the checker found no pending items in its scope. Approval to share comes through the review process.
+
+## Maintainer decisions
+
+This PR supplies an opt-in local command and regression tests. Maintainers still decide whether and where the workflow belongs in Yash, who can approve sharing or evidence changes, whether to add CI or a publishing gate, and which additional source mappings and equivalence rules to accept. No CI policy or publishing integration is added here.
+
 ## What the command checks
 
 | Claim | Evidence and scope |
@@ -44,6 +68,8 @@ The disposable report has 17 claims. Of those, 16 are eligible, 14 were checked,
 The before-sharing example lists three distinct evidence files, ten claims needing review, and two proposed actions needing approval. A matching claim with a pending action exited `1` with only the approval list populated. A duplicate action ID or an attempted self-approval field exited `2`. Missing files and wrong-scope citations did not appear in `files_checked`. The PR #12 verdicts and both benchmark outputs reproduced unchanged.
 
 The [scope example](examples/report-scope-claims.json) can be run with `python tools/report_claims.py --report docs/examples/report-scope-claims.json`. All 16 expected outcomes were reproduced: seven matches, five mismatches, and four unchecked claims requiring maintainer approval of a mapping. The report listed nine items needing claim review and five evidence files. The checker flagged a `COMPLETED` receipt cited for the wrong run even though the correct run reports the same value. It also detected the stale Design #2 lead wording against the current Design #3 declaration. Duplicate sample rows and duplicate columns returned no value in validation. The source hashes remained unchanged.
+
+Run the nine offline regression tests with `python -B -m unittest discover -s tests -p test_report_claims.py -v`. They cover the three report examples, sample and run scope, review and approval separation, Markdown output, a missing source, and two Phase 0 controls. The Phase 0 controls use a fictional catalog to detect a one-byte file edit and check the existing verifier's refusal under `python -O`.
 
 ## Benchmarking evidence search
 
