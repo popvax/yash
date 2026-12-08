@@ -33,3 +33,7 @@ A claim supplies an `id`, `kind`, exact `subject`, `source` with a `file` and `f
 ## Validation at `4a92888`
 
 The disposable report has 17 claims. Of those, 16 are eligible, 14 were checked, 7 matched, 7 differed, and 3 were unchecked. On Windows with Python 3.9.13, every claim returned its expected status. The seven correct controls produced no false alarms, and the seven deliberately wrong controls produced no misses. The three unchecked examples exercised extra scope, an unregistered citation, and an unsupported run. An all-correct report exited `0`, duplicate claim IDs produced exit `2`, and an unavailable registered source left its claim unchecked. The source and report hashes matched before and after the run. These results describe the supplied cases only.
+
+## Benchmarking evidence search
+
+The checker starts with a structured claim and registered source. Finding the right record under a read budget is a separate task. The [benchmark note](report-claims-benchmark.md) documents an offline RL comparison and explains how to measure evidence search while keeping the claim checks fixed.
