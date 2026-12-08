@@ -19,6 +19,10 @@ UNCHECKED = "NOT CHECKED"
 ABSENT = object()
 SUMMARY = "designs/design-3/selection/summary.json"
 DESIGN_TWO = "designs/design-2/README.md"
+PR12_FILE = "docs/examples/pr-12-changed-files.json"
+PR12_BASE = "4a928886615a0ce8d10fb1a09bfd02fdc6b24d87"
+PR12_HEAD = "c40b33bffd577b0919799e51d2bc9bf597d8ce33"
+PR12_SUBJECT = f"popvax/yash/pull/12@{PR12_HEAD}/designs/design-3"
 
 
 def unique_object(pairs):
@@ -47,6 +51,40 @@ def value_at(record, field):
     return record
 
 
+def valid_repo_path(path):
+    return isinstance(path, str) and "\\" not in path and all(
+        part not in {"", ".", ".."} for part in path.split("/"))
+
+
+def pr12_changes_lead(data):
+    if (value_at(data, "repository") != "popvax/yash"
+            or value_at(data, "pull_request") != Decimal(12)
+            or value_at(data, "base_sha") != PR12_BASE
+            or value_at(data, "head_sha") != PR12_HEAD):
+        return ABSENT
+    files = value_at(data, "files")
+    count = value_at(data, "changed_files")
+    if (not isinstance(files, list) or not files or not isinstance(count, Decimal)
+            or count != len(files)):
+        return ABSENT
+
+    paths = set()
+    changed = False
+    for entry in files:
+        path = value_at(entry, "path")
+        status = value_at(entry, "status")
+        previous = value_at(entry, "previous_path")
+        if (not valid_repo_path(path) or path in paths or status not in (
+                "added", "removed", "modified", "renamed", "copied", "changed")):
+            return ABSENT
+        if status == "renamed" and not valid_repo_path(previous):
+            return ABSENT
+        paths.add(path)
+        changed |= path.startswith("designs/design-3/") or (
+            status == "renamed" and previous.startswith("designs/design-3/"))
+    return changed
+
+
 @dataclass(frozen=True)
 class Rule:
     file: str
@@ -54,12 +92,15 @@ class Rule:
     value_type: type
     pattern: str = ""
     convert: Callable = str
+    extract: Callable = None
 
     @property
     def citation(self):
         return {"file": self.file, "field": self.field}
 
     def read(self, data):
+        if self.extract is not None:
+            return self.extract(data)
         if not self.pattern:
             return value_at(data, self.field)
         matches = list(re.finditer(self.pattern, data, re.MULTILINE))
@@ -83,6 +124,8 @@ RULES = {
     ("new_finding", "design-3/H2BC12/supplied_expression_missing"): Rule(
         "README.md", "published missing-expression statement", bool,
         r"\b(H2BC12 is included with expression left missing\.)", lambda _: False),
+    ("pr_changes_lead_files", PR12_SUBJECT): Rule(
+        PR12_FILE, "files", bool, extract=pr12_changes_lead),
 }
 
 

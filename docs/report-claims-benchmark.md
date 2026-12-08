@@ -25,10 +25,27 @@ On the harder fictional cases, Q-learning resolved 64 to 148 more cases than the
 | --- | --- |
 | “The original Design #3 selection had Design #2's region count.” | The existing rule checks the count against the recorded Design #3 summary and catches a citation registered for Design #2. |
 | “The original Design #3 RNA admission stage ran fresh model inference.” | The existing rule checks that exact stage against the recorded inference flag. It does not use the existence of an independent audit as evidence of a fresh run. |
-| “PR #12 changed the lead design files.” | This needs a new rule for a PR's changed-file list. The current checker supports no verdict for that claim. |
+| “PR #12 changed the lead design files.” | The frozen changed-file list gives `MISMATCH`. Its 14 additions are under the separate audit directory. An unpinned revision gives `NOT CHECKED`. |
 | “PR #12's underlying scientific conclusions are independently confirmed.” | A source citation can establish what the authors reported. Independent confirmation requires separate review. |
 
-For a future benchmark, give the search methods a frozen copy of the PR description and changed-file list alongside the lead summary and some older copies. A policy must pick the right source for a question or leave it for review. RL could learn when another read is worth spending, such as checking the changed-file list after reading the author's description. Compare it with lookup and planning under the same budget and score citation choice separately from claim correctness. This case study motivates that benchmark. It has not been run as an RL evaluation.
+### Frozen PR #12 benchmark
+
+The [fixture](examples/pr-12-changed-files.json) contains only public changed-path metadata for base `4a92888` and head `c40b33b`. It omits file contents and patch text. Running the checker on the [example claims](examples/pr-12-claims.json) gives one match, one mismatch, and one unchecked claim. The frozen source and report hashes stayed the same.
+
+```powershell
+python tools/report_claims.py --report docs/examples/pr-12-claims.json
+python tools/benchmark_pr12_search.py
+```
+
+The small offline benchmark reuses the real file list in simulated layouts. It tests one fixed lookup policy that starts at the usual path and follows a redirect if available, an empirical planner, and one tabular Q-learning seed. The planner and Q-learning fit the same simulated read transitions, and all policies receive the same observations and two-read budget. Correct and deliberately wrong claims alternate. The checker can give a decisive verdict only after the policy retrieves the frozen file list. Layouts are simulated rather than actual GitHub navigation, and the same PR supplies the fact for all cases.
+
+| Policy | Direct source resolved | Relocated source resolved | Mean relocated reads | Mean relocated reward |
+| --- | ---: | ---: | ---: | ---: |
+| Lookup | 40 / 40 | 82 / 160 | 1.9250 | 0.3585 |
+| Planner | 40 / 40 | 127 / 160 | 1.4187 | 0.6803 |
+| Q-learning, seed 17 | 40 / 40 | 127 / 160 | 1.4187 | 0.6803 |
+
+The relocated set had 131 layouts where the frozen evidence was available and 29 where it was withheld. No policy produced a wrong verdict. In this run, RL helped against lookup when the route changed and tied the planner on both coverage and cost. Direct lookup was sufficient when the known route worked. This benchmark covers one factual question, one real snapshot, and simulated routing. It does not test whether the audit's scientific claims are correct or establish an advantage over planning.
 
 ## How to benchmark a workflow with the Yash checker
 
@@ -36,4 +53,4 @@ For a future benchmark, give the search methods a frozen copy of the PR descript
 2. Compare a fixed lookup baseline, a planner, and a frozen RL policy under the same read budget and source access. Each method proposes a structured claim with a citation or leaves it for review.
 3. Score the final claims against the expected answers and record the checker's verdicts. Report correct resolutions, false acceptances, justified abstentions, checked versus eligible claims, and read cost. Count unsupported scope as unchecked and report it explicitly. That keeps both guessing and checking too little visible.
 
-This PR documents that comparison design and the prior fictional results. A benchmark connecting the Yash command to a search policy remains future work. The checker still needs reviewed rules for additional sample, run, alias, coordinate, and novelty cases.
+The PR #12 exercise connects the checker to a search policy for one factual question. A broader benchmark with multiple independently reviewed PRs and claims remains future work. The checker still needs reviewed rules for additional sample, run, alias, coordinate, and novelty cases.

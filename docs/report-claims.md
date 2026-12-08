@@ -20,6 +20,7 @@ The example intentionally includes mistakes and exits `1`. Exit `0` means every 
 | Evidence type | The Design #3 summary records whether the RNA admission stage used fresh model inference and whether selection used new raw-read processing. Each flag is bound to its own stage. |
 | Current lead | The main README's explicit lead declaration. |
 | Prior documentation | The main README already notes that the H2BC12 expression value was left missing. A claim that this specific finding is new differs from the recorded history. |
+| PR #12 changed files | A [frozen file list](examples/pr-12-changed-files.json) at a pinned base and head. The rule checks paths under `designs/design-3/`, including renames out of that directory. The audit directory `designs/design-3-read-audit/` is separate. |
 
 A claim supplies an `id`, `kind`, exact `subject`, `source` with a `file` and `field`, and `value`. See the [disposable example](examples/report-claims.json) for supported combinations. Numerical values compare as exact decimals and appear as strings in the JSON output. The command only opens files registered in its rules. Unsupported subjects, unreadable records, unregistered citations, and extra scope context such as a coordinate convention are routed to human review. Cross-sample and cross-run mappings, alias equivalence, coordinate conversion, and finding novelty beyond the registered statement require additional reviewed rules. The command cannot certify underlying research or approve a report for publication.
 

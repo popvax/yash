@@ -1,0 +1,66 @@
+{
+  "repository": "popvax/yash",
+  "pull_request": 12,
+  "source": "https://github.com/popvax/yash/pull/12/files",
+  "base_sha": "4a928886615a0ce8d10fb1a09bfd02fdc6b24d87",
+  "head_sha": "c40b33bffd577b0919799e51d2bc9bf597d8ce33",
+  "changed_files": 14,
+  "files": [
+    {
+      "path": "designs/design-3-read-audit/README.md",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/cta-gdna-and-gtex-audit.tsv",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/expression-context-audit.tsv",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/hla-b-ag20-counterfactual.json",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/hla-loh-audit.tsv",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/manifest.json",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/offline-summary.json",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/paired-mutation-rna-audit.tsv",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/splice-multi-jump-audit.tsv",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/splice-top5-offline-audit.tsv",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/splice-top5-read-audit.tsv",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/outputs/summary.json",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/requirements.txt",
+      "status": "added"
+    },
+    {
+      "path": "designs/design-3-read-audit/run.py",
+      "status": "added"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "claims": [
+    {
+      "id": "correct-frozen-scope",
+      "kind": "pr_changes_lead_files",
+      "subject": "popvax/yash/pull/12@c40b33bffd577b0919799e51d2bc9bf597d8ce33/designs/design-3",
+      "source": {"file": "docs/examples/pr-12-changed-files.json", "field": "files"},
+      "value": false
+    },
+    {
+      "id": "wrong-lead-files-changed",
+      "kind": "pr_changes_lead_files",
+      "subject": "popvax/yash/pull/12@c40b33bffd577b0919799e51d2bc9bf597d8ce33/designs/design-3",
+      "source": {"file": "docs/examples/pr-12-changed-files.json", "field": "files"},
+      "value": true
+    },
+    {
+      "id": "unpinned-revision",
+      "kind": "pr_changes_lead_files",
+      "subject": "popvax/yash/pull/12/designs/design-3",
+      "source": {"file": "docs/examples/pr-12-changed-files.json", "field": "files"},
+      "value": false
+    }
+  ]
+}
