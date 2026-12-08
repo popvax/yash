@@ -17,6 +17,19 @@ In Harbor, an empirical planner and three tabular Q-learning runs used the same 
 
 On the harder fictional cases, Q-learning resolved 64 to 148 more cases than the planner at similar average read counts. The weakest seed's paired reward interval included zero. In an earlier single-move experiment the adaptive planner did better on the harder split. The repeated-move pilot used its own fictional evidence gate. It did not run the Yash checker or train on Yash records.
 
+## Real case study: reading Yash PR #12
+
+[Yash PR #12](https://github.com/popvax/yash/pull/12) adds a separate audit of the evidence behind Design #3. Imagine writing a handoff after reading the PR. The lead-design summary, the audit's own findings, and the PR's changed-file list answer different questions. Copying the right fact from the wrong place can yield a misleading handoff.
+
+| Hypothetical handoff claim | What the checker can do |
+| --- | --- |
+| “The original Design #3 selection had Design #2's region count.” | The existing rule checks the count against the recorded Design #3 summary and catches a citation registered for Design #2. |
+| “The original Design #3 RNA admission stage ran fresh model inference.” | The existing rule checks that exact stage against the recorded inference flag. It does not use the existence of an independent audit as evidence of a fresh run. |
+| “PR #12 changed the lead design files.” | This needs a new rule for a PR's changed-file list. The current checker supports no verdict for that claim. |
+| “PR #12's underlying scientific conclusions are independently confirmed.” | A source citation can establish what the authors reported. Independent confirmation requires separate review. |
+
+For a future benchmark, give the search methods a frozen copy of the PR description and changed-file list alongside the lead summary and some older copies. A policy must pick the right source for a question or leave it for review. RL could learn when another read is worth spending, such as checking the changed-file list after reading the author's description. Compare it with lookup and planning under the same budget and score citation choice separately from claim correctness. This case study motivates that benchmark. It has not been run as an RL evaluation.
+
 ## How to benchmark a workflow with the Yash checker
 
 1. Freeze the same checker rules for every method. Prepare held-out report drafts with correct citations, stale copies, wrong-scope citations, missing records, and cases requiring human review. Keep the expected answers separate from the methods.
