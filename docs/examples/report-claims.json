@@ -172,5 +172,15 @@
       },
       "value": false
     }
+  ],
+  "proposed_actions": [
+    {
+      "id": "share-example-report",
+      "action": "Publish the example report after human review."
+    },
+    {
+      "id": "edit-protected-record",
+      "action": "Change the recorded selection summary in a separate contribution."
+    }
   ]
 }

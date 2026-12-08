@@ -216,10 +216,30 @@ def check_claim(claim, read):
     return verdict(MISMATCH, "Reported value differs from the registered source.")
 
 
+def pending_approvals(actions):
+    """List proposed actions for a person to approve outside this command."""
+    if not isinstance(actions, list):
+        raise ValueError("proposed_actions must be an array")
+    seen = set()
+    pending = []
+    for item in actions:
+        if not isinstance(item, dict) or set(item) != {"id", "action"}:
+            raise ValueError("each proposed action must specify only id and action")
+        action_id, action = item["id"], item["action"]
+        if not isinstance(action_id, str) or not action_id.strip() or action_id in seen:
+            raise ValueError("each proposed action must have a unique, nonempty string ID")
+        if not isinstance(action, str) or not action.strip():
+            raise ValueError("each proposed action must have a nonempty description")
+        seen.add(action_id)
+        pending.append({"id": action_id, "action": action})
+    return pending
+
+
 def check_report(report, read):
     claims = report.get("claims") if isinstance(report, dict) else None
     if not isinstance(claims, list) or not claims:
         raise ValueError("report must contain a nonempty claims array")
+    approvals = pending_approvals(report.get("proposed_actions", []))
     seen = set()
     results = []
     for claim in claims:
@@ -231,10 +251,14 @@ def check_report(report, read):
 
     counts = Counter(result["status"] for result in results)
     review = [result["id"] for result in results if result["needs_review"]]
+    sources = {row["expected_source"]["file"]: row["source_sha256"]
+               for row in results if "source_sha256" in row}
+    files_checked = [{"file": name, "sha256": sources[name]} for name in sorted(sources)]
     return {"summary": {"total": len(results), "eligible": sum(row["eligible"] for row in results),
                         "checked": counts[MATCH] + counts[MISMATCH], "matches": counts[MATCH],
                         "mismatches": counts[MISMATCH], "not_checked": counts[UNCHECKED],
-                        "needs_review": review}, "claims": results}
+                        "files_checked": files_checked, "needs_review": review,
+                        "needs_approval": approvals}, "claims": results}
 
 
 def main():
@@ -250,7 +274,8 @@ def main():
         return 2
 
     print(json.dumps(output, indent=2))
-    return int(bool(output["summary"]["needs_review"]))
+    summary = output["summary"]
+    return int(bool(summary["needs_review"] or summary["needs_approval"]))
 
 
 if __name__ == "__main__":
