@@ -54,3 +54,16 @@ The relocated set had 131 layouts where the frozen evidence was available and 29
 3. Score the final claims against the expected answers and record the checker's verdicts. Report correct resolutions, false acceptances, justified abstentions, checked versus eligible claims, and read cost. Count unsupported scope as unchecked and report it explicitly. That keeps both guessing and checking too little visible.
 
 The PR #12 exercise connects the checker to a search policy for one factual question. A broader benchmark with multiple independently reviewed PRs and claims remains future work. The checker still needs reviewed rules for additional sample, run, alias, coordinate, and novelty cases.
+
+## Proposed harder cases
+
+Use realistic handoffs where an early clue affects which read pays off later. These are proposed cases with outcomes still to be measured.
+
+| Case | What makes the choice hard |
+| --- | --- |
+| Two moves and an old notice | A source moves twice. A late notice correctly describes the first move. The search method must use the notice's timestamp and its read history to decide whether to follow it or revisit another location. |
+| Stale copy with the right title | Two copies have the same title and plausible values. A short provenance receipt is available, but reading it spends one of the remaining reads. The receipt can resolve which copy is authoritative. |
+| Search path closes halfway through | One route becomes unavailable after the first read. A redirect may be stale, and some cases lack an authoritative record entirely. The method must decide whether another read can resolve the claim or whether to leave it for review. |
+| Stable route control | The canonical source stays in place and a cheaper direct lookup can reach it. This control measures whether an adaptive policy wastes reads in the ordinary case. |
+
+Freeze the case mix and scoring before evaluation. Give both methods access to the same timestamps, read history, receipts, and budget. Let the planner use those clues too. Evaluate several RL seeds and report the results for every case type. An RL advantage should come from more correct resolutions or lower read cost with no increase in false acceptances.
