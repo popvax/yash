@@ -4,7 +4,7 @@
 one splice-derived, one CTA/self and two `CDH1::NRG1` fusion regions.
 Design #4 refines [Design #3](../design-3/README.md) by incorporating the verified findings from community PRs **#8**, **#9**, and **#12**—removing 9 compromised or unconfirmed slots (`KCTD19`, four splice artifacts including the `HLA-B` multi-jump bug, and four gDNA-like/somatic-tissue CTAs including `YBX2`) and rescuing `TJP2 p.S886P` (`29/0` coding-strand mutant RNA fragments).
 
-[Selected antigens](selection/selected.tsv) · [Selection audit](selection/audit.tsv) · [Methods](methods.md) · [In-cassette antigen QC](review/antigen-qc.tsv) ·
+[Changes from Design #3](CHANGES.md) · [Selected antigens](selection/selected.tsv) · [Selection audit](selection/audit.tsv) · [Methods](methods.md) · [In-cassette antigen QC](review/antigen-qc.tsv) ·
 [Protein](construct/protein/cassette.fasta) · [Antigen order](construct/protein/antigen-order.tsv) ·
 [Known RNA segment](construct/mrna/mrna-segments.fasta) · [Coding DNA](construct/mrna/cds.fasta) · [GenBank](construct/mrna/template-segments.gb)
 

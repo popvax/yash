@@ -3,8 +3,8 @@ PYTHON ?= python
 .PHONY: help verify reproduce test
 help:
 	@echo 'Start: README.md and docs/usage.md'
-	@echo 'make verify: check recorded lead Design #3 results'
-	@echo 'make reproduce: replay lead Design #3 from recorded evidence, locally'
+	@echo 'make verify: check recorded lead Design #4 results'
+	@echo 'make reproduce: replay lead Design #4 from recorded evidence, locally'
 	@echo 'Make another candidate: yash-vaccine init NAME'
 	@echo 'Inspect commands: yash-vaccine --help'
 

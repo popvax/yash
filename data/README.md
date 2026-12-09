@@ -2,7 +2,7 @@
 
 Start with the datasets below. Reports, expression values, class-I typing and the linked candidate tables are included in the repository.
 
-[Samples](samples.tsv) · [Clinical timeline](clinical-timeline.md) · [File catalog](files.tsv) · [Lead design](../designs/design-3/README.md)
+[Samples](samples.tsv) · [Clinical timeline](clinical-timeline.md) · [File catalog](files.tsv) · [Lead design](../designs/design-4/README.md)
 
 ## Sequencing data
 
@@ -29,7 +29,7 @@ Alignments use GRCh38 coordinates. Caris's exact custom-masked reference is unav
 | Gene expression | [vendor-transformed-expression.tsv](expression/vendor-transformed-expression.tsv) | Supplied gene-level expression, preserved byte for byte. [Original download](https://yash-data.samarth-3f0.workers.dev/raw/TN25-112103/vendor-transformed-expression.tsv). |
 | HLA class I | [class-I.tsv](hla/class-I.tsv) | The six recorded class-I alleles used in our binding analyses, with their source. This is a summary of existing typing. |
 
-The [methods](../designs/design-3/methods.md) explain how expression and HLA typing enter the design. Other typing or expression analyses can be contributed with their sources.
+The [Design #4 methods](../designs/design-4/methods.md) and [Design #3 methods](../designs/design-3/methods.md) explain how expression and HLA typing enter the design. Other typing or expression analyses can be contributed with their sources.
 
 ## Clinical reports
 
@@ -54,14 +54,16 @@ These are analysis outputs. Use the specimen-level data above to develop an inde
 | Shared splice evidence | [Evidence guide](shared-rna/splicing/README.md) · [normal-screened gene ranking](shared-rna/splicing/normal-screen/gene-ranking.tsv) | RNA sequence reconstruction, read support, normal junction screening and binding predictions reused by the recorded designs. |
 | RNA sequence screening | [Candidate table and evidence](shared-rna/splicing/sequence-screen/README.md) · [mandatory self-peptide gate](../tools/rna_evidence/README.md#mandatory-normal-peptide-exclusion) | Recorded-alignment evidence and broad self exclusion before the added junction-only identity rule. The broad self check is part of the current RNA gate. |
 | Junction-derived RNA shortlist | [Selected five genes](shared-rna/splicing/junction-only/README.md) · [manual review](shared-rna/splicing/junction-only/manual-review.md) · [selected regions](shared-rna/splicing/junction-only/selected.tsv) | Current selection: F5, HLA-B, HSF1, NBPF14 and KMT2D. Observed/reference-join amino-acid identity throughout 25 aa; broad self exclusion retained. 167 windows/18 events/10 genes qualify. Used in the final Design #3 build. |
-| Design #3 | [Build and methods](../designs/design-3/README.md) · [selection](../designs/design-3/selection/selected.tsv) · [protein](../designs/design-3/construct/protein/cassette.fasta) | Eighteen mutation, five splice, five CTA/self and two fusion regions; new joint assembly and PopRNA encoding, with independent junction and offline replay checks. The canonical Design #3 directory contains the current build. |
+| Design #4 (lead) | [Build and methods](../designs/design-4/README.md) · [changes from Design #3](../designs/design-4/CHANGES.md) · [selection](../designs/design-4/selection/selected.tsv) · [protein](../designs/design-4/construct/protein/cassette.fasta) | Twenty-two regions (18 mutation, 1 canonical single-jump splice `NBPF14`, 1 spliced sense-strand CTA `PRAME`, 2 `CDH1::NRG1` fusions); 673-aa protein and 2,162-nt known RNA incorporating verified community findings from PRs #8, #9, and #12. |
+| Design #3 | [Build and methods](../designs/design-3/README.md) · [selection](../designs/design-3/selection/selected.tsv) · [protein](../designs/design-3/construct/protein/cassette.fasta) | Earlier 30-region, 885-aa candidate (18 mutation, 5 splice, 5 CTA/self and 2 fusion regions); retained intact for comparison and offline replay. |
 | Candidate annotations | [Current 30-region plan](../designs/design-3/review/candidate-annotations/current-plan.tsv) · [binding/presentation analysis](../designs/design-3/review/candidate-annotations/README.md) · [splice gene comparison](../designs/design-3/review/candidate-annotations/splice-gene-comparison.tsv) | Fresh context-keyed processing/presentation predictions and focal-reference affinity comparisons; all 167 eligible splice windows annotated. Selection unchanged. |
 | Class-II annotations | [Combined class-I/class-II plan](../designs/design-3/review/class-II-annotations/current-plan.tsv) · [CapHLA results](../designs/design-3/review/class-II-annotations/README.md) · [typing evidence](hla/class-II.json) | Fresh 15–20-aa binding/presentation predictions, explicit DRB1/exploratory grouping and scoped long-peptide reference checks. No selection change. |
 | Shared CTA/fusion evidence | [Scored source windows](shared-rna/checkpoints/lens-scored-windows.tsv.gz) · [in-frame fusion evidence](shared-rna/fusions/README.md) | Recorded RNA-source contexts and predictions. |
 | Earlier mutation analysis | [Design #1 evidence](../designs/initial/inputs/mutations/README.md) | Tumour-only analysis used for the earlier design, without matched-normal DNA. |
 
 Selected antigens and construct sequences live with the recorded lead
-[Design #3](../designs/design-3/README.md), or the earlier
+[Design #4](../designs/design-4/README.md), or the earlier
+[Design #3](../designs/design-3/README.md),
 [Design #2](../designs/design-2/README.md) and
 [Design #1](../designs/initial/README.md). The [file catalog](files.tsv) includes
 public downloads and repository data files; its dataset, design and role columns

@@ -1,7 +1,6 @@
 # Use the data and build another approach
 
-Design #3 is the lead: 30 regions in an 885-aa protein, using matched-normal DNA
-and additional plasma/RNA candidates. Designs #1 and #2 remain available for comparison. Independent methods and formats are welcome.
+Design #4 is the lead: 22 regions in a 673-aa protein, refining Design #3 with verified community audit findings from PRs #8, #9, and #12. Designs #1, #2, and #3 remain available for comparison. Independent methods and formats are welcome.
 
 ## Verify the lead
 
@@ -28,7 +27,7 @@ exact original hashes.
 ## Replay the lead locally
 
 ```sh
-yash-vaccine reproduce --output work/design-3-replay
+yash-vaccine reproduce --output work/design-4-replay
 ```
 
 This reselects regions from the included candidate pool, re-solves the recorded
@@ -41,15 +40,16 @@ Omit `--output` to use a temporary directory, removed after verification. Existi
 output directories are never overwritten. `make reproduce` also targets the lead.
 
 ```sh
-yash-vaccine reproduce designs/design-3 --output work/explicit-lead
-python designs/design-3/run.py --replay --output work/scripted-lead
+yash-vaccine reproduce designs/design-4 --output work/explicit-lead
+python designs/design-4/run.py --replay --output work/scripted-lead
+yash-vaccine reproduce designs/design-3 --output work/design-3-replay
 ```
 
 ## Earlier design and comparisons
 
 ```sh
 yash-vaccine reproduce designs/initial --output work/design-1-replay
-yash-vaccine compare designs/initial designs/design-2 --output work/design-comparison
+yash-vaccine compare designs/design-3 designs/design-4 --output work/design-comparison
 ```
 
 The first replays Design #1's full 29-region/852-aa protein and known nucleotide
@@ -60,7 +60,7 @@ remain accurate. The second compares the two complete proteins by `region_id`, r
 selection. DNA/self evidence and prediction queries differ between these designs;
 the comparison is not a controlled measurement of vaccine performance.
 
-All three designs leave PolyA and downstream extensions unspecified. No complete
+All four designs leave PolyA and downstream extensions unspecified. No complete
 molecular RNA/template length is assigned.
 
 ## Design #3
@@ -150,10 +150,10 @@ Describe your question, methods, inputs, dependencies, commands, results and
 unfinished work in that directory. Keep useful plain-text, TSV, FASTA or other
 outputs alongside it. A design can be an antigen list or analysis without a cassette.
 
-To change the lead Design #3, start your script from its
-[input guide](../designs/design-3/inputs/README.md),
-[selected regions](../designs/design-3/selection/selected.tsv) and
-[methods](../designs/design-3/methods.md). The recorded lead replay checks a fixed
+To change the lead Design #4, start your script from its
+[changes summary](../designs/design-4/CHANGES.md),
+[selected regions](../designs/design-4/selection/selected.tsv) and
+[methods](../designs/design-4/methods.md). The recorded lead replay checks a fixed
 design; changing its inputs is not a supported way to create another design.
 Document any new predictions or assembly checks your changes require.
 
@@ -187,5 +187,5 @@ have not been obtained and byte-checked locally; offline replay does not run the
 Fork the repository, create a branch and add your work under `designs/`. Include
 antigens/rationale, sequences where produced, supporting results, code, dependencies
 and reproduction commands. Label unspecified sequence components explicitly.
-When comparing with our approach, use the lead Design #3 unless studying an earlier design.
+When comparing with our approach, use the lead Design #4 unless studying an earlier design.
 See [CONTRIBUTING](../CONTRIBUTING.md).

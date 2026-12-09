@@ -83,5 +83,13 @@
     },
     "routing_boundary_policy": "Report all unmasked scores; SEC/MITD overlaps are not excluded. This does not validate boundary topology.",
     "all_antigen_regions_individually_pass": true
+  },
+  "linker_counts": {
+    "DIRECT": 5,
+    "G": 7,
+    "G4S": 2,
+    "GG": 4,
+    "GGG": 3,
+    "GGGG": 2
   }
 }

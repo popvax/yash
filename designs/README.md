@@ -21,15 +21,14 @@ unspecified across all designs; none assigns a complete RNA/template length.
 | [design-3-read-audit/](design-3-read-audit/README.md) | Read-level splice multi-jump, CTA gDNA/GTEx v10, HLA-I LOH and mutation deduplication audit of Design #3 (used in Design #4) | PR #12 |
 
 ```sh
-python designs/design-4/verify_results.py
-python designs/design-4/run.py --replay --output work/design-4-replay
 yash-vaccine verify
-yash-vaccine reproduce --output work/design-3-replay
+yash-vaccine reproduce --output work/design-4-replay
+yash-vaccine compare designs/design-3 designs/design-4
 yash-vaccine init my-candidate
 ```
 
-The default verification/replay target is Design #3. Explicitly request
-`designs/design-2` or `designs/initial` to reproduce earlier designs. Independent work can use any methods,
+The default verification/replay target is Design #4. Explicitly request
+`designs/design-3`, `designs/design-2` or `designs/initial` to reproduce earlier designs. Independent work can use any methods,
 code and formats; no recipe, quota, HLA class or construct is prescribed.
 Describe inputs, commands and findings in your design directory.
 

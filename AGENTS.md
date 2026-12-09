@@ -1,9 +1,11 @@
 # Start here
 
 Read README.md, then data/README.md for datasets or docs/usage.md for code. This is a research handoff: shared evidence,
-our runnable implementation and vaccine designs. **Design #3 is the lead** in
-designs/design-3/ and uses matched-normal DNA. Design #1 in designs/initial/ was
-generated without matched-normal DNA and is retained for comparison. Independent methods,
+our runnable implementation and vaccine designs. **Design #4 is the lead** in
+designs/design-4/ (22 regions, 673 aa), refining Design #3 with verified community
+audit findings from PRs #8, #9, and #12. Earlier Design #3 (`designs/design-3/`),
+Design #2 (`designs/design-2/`), and Design #1 (`designs/initial/`, without
+matched-normal DNA) are retained for comparison. Independent methods,
 antigen selections, scoring models and construct designs are welcome.
 
 ## Make a new design
@@ -19,10 +21,11 @@ antigen selections, scoring models and construct designs are welcome.
 
 ## Lead design and earlier implementation
 
-- Start with designs/design-3/README.md and methods.md for the lead design.
+- Start with designs/design-4/README.md, CHANGES.md and methods.md for the lead design.
   Verify collected results with `yash-vaccine verify`;
-  replay selection, recorded-cost assembly, junction checks and RNA with
-  `yash-vaccine reproduce --output work/design-3-replay`. These default to the lead.
+  replay selection and PopRNA encoding with
+  `yash-vaccine reproduce --output work/design-4-replay`. These default to the lead
+  (pass `designs/design-3` or `designs/design-2` for earlier designs).
   These are offline checks. Raw-read/prediction reruns require the documented
   Modal inputs and explicit --execute. Keep recorded evidence and checksums intact. Historical project source/docs are archived
   under provenance/snapshots/. Three full upstream RNA modules are not bundled;
@@ -36,9 +39,9 @@ antigen selections, scoring models and construct designs are welcome.
 
 ## Design #3
 
-- `designs/design-3/` is the only Design #3 directory: 30 regions and an 885-aa
-  protein. The canonical selection, construct, policy, methods and run/replay
-  entry points are directly in that directory. Design #3 is the default lead.
+- `designs/design-3/` is the preserved Design #3 directory: 30 regions and an 885-aa
+  protein. Its canonical selection, construct, policy, methods and run/replay
+  entry points are directly in that directory and remain intact for comparison.
 - Thirteen mutation regions have paired-DNA/RNA evidence, including H2BC12 with
   expression left missing. Five Guardant additions are reference-derived VUS
   hypotheses, not full-window RNA reconstructions. Retain AR's normal-coverage

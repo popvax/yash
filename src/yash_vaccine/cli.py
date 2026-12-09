@@ -10,15 +10,15 @@ def _main():
     p.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[2])
     sub=p.add_subparsers(dest='command',required=True)
     reproduce=sub.add_parser('reproduce',help='Rebuild a recorded design and compare its files; local only')
-    reproduce.add_argument('recipe',type=Path,nargs='?',help='Design directory or design.json; defaults to lead designs/design-3')
+    reproduce.add_argument('recipe',type=Path,nargs='?',help='Design directory or design.json; defaults to lead designs/design-4')
     reproduce.add_argument('--output',type=Path,help='Optional new directory in which to keep reproduced files')
     verify=sub.add_parser('verify',help='Check recorded lead results without rebuilding or starting jobs')
-    verify.add_argument('design',type=Path,nargs='?',help='Defaults to designs/design-3; pass designs/design-2 for the earlier design')
+    verify.add_argument('design',type=Path,nargs='?',help='Defaults to designs/design-4; pass designs/design-3 or designs/design-2 for earlier designs')
     init=sub.add_parser('init',help='Start an independent design; --from copies a Design #1 recipe',
-        description='Create a plain README/script workspace for a new design, including alternatives to lead Design #3. Optional --from copies a Design #1 tumour-only selection/internal-cassette recipe; it does not copy the matched-normal lead.')
-    init.add_argument('name');init.add_argument('--from',dest='source',type=Path,help='Copy a compatible Design #1 tumour-only recipe, not lead Design #3')
+        description='Create a plain README/script workspace for a new design, including alternatives to lead Design #4. Optional --from copies a Design #1 tumour-only selection/internal-cassette recipe; it does not copy the matched-normal lead.')
+    init.add_argument('name');init.add_argument('--from',dest='source',type=Path,help='Copy a compatible Design #1 tumour-only recipe, not lead Design #4')
     run=sub.add_parser('run',help='Run the optional Design #1 selection/internal-cassette recipe',
-        description='Run a Design #1-derived tumour-only selection/internal-cassette recipe. This is separate from lead Design #3; use reproduce to replay the fixed lead or init NAME to develop an alternative.')
+        description='Run a Design #1-derived tumour-only selection/internal-cassette recipe. This is separate from lead Design #4; use reproduce to replay the fixed lead or init NAME to develop an alternative.')
     run.add_argument('recipe',type=Path);run.add_argument('--output',type=Path)
     run.add_argument('--prediction-cache',type=Path,help='Use new predictions and record their path/hash in the exported recipe')
     compare=sub.add_parser('compare',help='Compare complete recorded designs or compatible recipe-stage outputs')
@@ -43,13 +43,17 @@ def _main():
     args,extra=p.parse_known_args();repo=args.repo.resolve()
     if extra and args.command!='upstream':p.error('unrecognized arguments: '+' '.join(extra))
     if args.command=='verify':
-        from .current import verify
-        design=(args.design or repo/'designs/design-3').resolve()
-        if design==repo/'designs/design-2':
-            from .lead import verify
-        elif design!=repo/'designs/design-3':p.error('verify supports designs/design-3 and designs/design-2')
-        result=verify(repo)
-        label='lead Design #3' if design==repo/'designs/design-3' else 'Design #2'
+        from .current import verify as verify_design3, verify_design4
+        design=(args.design or repo/'designs/design-4').resolve()
+        if design==repo/'designs/design-4':
+            result=verify_design4(repo);label='lead Design #4'
+        elif design==repo/'designs/design-3':
+            result=verify_design3(repo);label='Design #3'
+        elif design==repo/'designs/design-2':
+            from .lead import verify as verify_design2
+            result=verify_design2(repo);label='Design #2'
+        else:
+            p.error('verify supports designs/design-4, designs/design-3 and designs/design-2')
         print(f'Verified {label}: {result["selected_regions"]} regions, {result["protein_aa"]} aa. Recorded evidence, sequences and annotations agree. No rebuild or cloud job started.')
         if result.get('hash_only_native_outputs'):print('The large all-option prediction table is retained on Modal and hash-only locally; its absent bytes were not verified.')
         external=result.get('source_snapshot_verification',{}).get('external_source_hash_records_only',[])
@@ -72,7 +76,7 @@ def _main():
         out=create(repo,args.name,args.source)
         print('Created',out)
         if args.source:
-            print('Design #1 tumour-only recipe: selection/internal cassette only; matched-normal lead Design #3 is not copied.')
+            print('Design #1 tumour-only recipe: selection/internal cassette only; matched-normal lead Design #4 is not copied.')
             print('Edit design.json and README.md, then run:')
             print('  yash-vaccine run '+str(out/'design.json'))
         else:

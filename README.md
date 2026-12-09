@@ -39,7 +39,7 @@ The [data guide](data/README.md) describes each dataset, sample and reference sc
 
 It contains 13 paired-DNA/RNA coding-strand-confirmed mutation regions (including H2BC12 with expression left missing and rescued TJP2 p.S886P; excluding KCTD19 with 0/2 coding-strand RNA), five reference-derived Guardant plasma VUS hypotheses, one canonical single-jump read-verified splice region (NBPF14), one spliced sense-strand GTEx-v10-cleared CTA/self region (PRAME) and two CDH1::NRG1 fusion hypotheses.
 
-- [Selected antigens](designs/design-4/selection/selected.tsv) · [selection audit](designs/design-4/selection/audit.tsv) · [methods](designs/design-4/methods.md) · [in-cassette antigen QC](designs/design-4/review/antigen-qc.tsv).
+- [Changes from Design #3](designs/design-4/CHANGES.md) · [selected antigens](designs/design-4/selection/selected.tsv) · [selection audit](designs/design-4/selection/audit.tsv) · [methods](designs/design-4/methods.md) · [in-cassette antigen QC](designs/design-4/review/antigen-qc.tsv).
 - [Protein](designs/design-4/construct/protein/cassette.fasta) · [antigen order](designs/design-4/construct/protein/antigen-order.tsv).
 - [Known RNA segment](designs/design-4/construct/mrna/mrna-segments.fasta) · [coding DNA](designs/design-4/construct/mrna/cds.fasta) · [annotated DNA segment](designs/design-4/construct/mrna/template-segments.gb).
 
@@ -54,10 +54,10 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[mrna]'
 yash-vaccine verify
-yash-vaccine reproduce --output work/design-3-replay
+yash-vaccine reproduce --output work/design-4-replay
 ```
 
-These commands check and replay the lead design using bundled evidence and recorded predictions. They need no sequencing downloads or cloud account. The [usage guide](docs/usage.md) explains replay and alternative designs; the [paired-DNA pipeline guide](designs/design-2/pipeline/README.md) covers raw-read processing; the [Design #3 methods](designs/design-3/methods.md) cover the full lead workflow.
+These commands check and replay the lead design using bundled evidence and recorded predictions. They need no sequencing downloads or cloud account. The [usage guide](docs/usage.md) explains replay and alternative designs; the [paired-DNA pipeline guide](designs/design-2/pipeline/README.md) covers raw-read processing; the [Design #4 methods](designs/design-4/methods.md) and [Design #3 methods](designs/design-3/methods.md) cover the full lead workflow.
 
 ## Make another candidate
 

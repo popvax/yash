@@ -82,6 +82,11 @@ def _read_complete(path):
     if path.name=='design-2':
         from .lead import verify
         source_scope=verify(repo)['source_snapshot_verification']
+    elif path.name=='design-4':
+        from .current import verify_design4
+        result=verify_design4(repo)
+        source_scope={'included_outputs_byte_verified':result['included_outputs_byte_verified'],
+                      'hash_only_native_outputs':result['hash_only_native_outputs']}
     elif path.name=='design-3':
         from .current import verify
         result=verify(repo)
@@ -92,7 +97,7 @@ def _read_complete(path):
         recorded.verify_files({str((path/name).resolve().relative_to(repo)):dict(sha256=digest)
                                for name,digest in manifest['artifact_sha256'].items()})
         source_scope=recorded.verification_scope()
-    else:raise ValueError('Complete-design comparison supports designs/initial, designs/design-2 and designs/design-3')
+    else:raise ValueError('Complete-design comparison supports designs/initial, designs/design-2, designs/design-3 and designs/design-4')
     selected=list(rows(path/'selection/selected.tsv'))
     index={r['region_id']:r for r in selected}
     if len(index)!=len(selected):raise ValueError('Duplicate region_id in '+str(path))

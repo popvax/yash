@@ -628,6 +628,7 @@ def main() -> None:
             "protein_sha256": seq_sha(sequence),
             "antigen_regions": len(regions),
             "inserted_linker_aa": sum(e["added_aa"] for e in path),
+            "linker_counts": dict(sorted(Counter(e["linker"] for e in path).items())),
             "rejected_hydrophobic_internal_options": rej,
             "solver": solver_meta,
             "hydrophobicity": hydro_full,
