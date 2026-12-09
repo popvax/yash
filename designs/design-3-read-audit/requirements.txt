@@ -1,0 +1,5 @@
+# For --offline mode, Python 3.11+ standard library is sufficient (no external packages needed).
+# For --full mode (remote BAM range-request inspection, GRCh38/IMGT-HLA/GTEx queries):
+pysam>=0.22.0
+requests>=2.31.0
+biopython>=1.83

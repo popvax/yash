@@ -1,0 +1,23 @@
+{
+  "design3_splice_extra_indel_genes": [
+    "HLA-B"
+  ],
+  "design3_splice_motif_disagreements": 4,
+  "input_sha256": {
+    "all-windows.tsv.gz": "08ab48bd9438646a01153921b59351fd38b85435ed573d23b9ca493ec086d0cb",
+    "design3-selected.tsv": "8c7d3e4fe6aaf80e112aafb36c63e0cd387990c657cb997d5a3549402c8d0110",
+    "event-checks.tsv": "ddf5012e6133ee22e43cc01f0a46bad13c902a6addc2f4f84fc3b0eae41553a6",
+    "original-rna-windows.jsonl.gz": "8d0b78b0a8f093f73fed3b9a54c941448cc0342ab7ea7342ee3a7870845ec204",
+    "patient-windows.jsonl.gz": "b2d962796a1942f974bb61a70952fea6140200bed4773ce03f8d8d98c714e9d2"
+  },
+  "mode": "offline",
+  "passing_splice_windows_checked": 167,
+  "passing_splice_windows_total": 167,
+  "passing_splice_windows_with_extra_indels": 89,
+  "passing_splice_windows_with_extra_indels_by_gene": {
+    "F5": 46,
+    "HLA-B": 10,
+    "MUC5AC": 16,
+    "MUC5B": 17
+  }
+}
