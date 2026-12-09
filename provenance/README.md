@@ -2,7 +2,8 @@
 
 Evidence lives with the data or result it describes:
 
-- [Lead Design #2](../designs/design-2/README.md) records matched-normal evidence, selection and the final protein/nucleotide segments. [Native receipts](../designs/design-2/execution/README.md) preserve execution-time facts; [source snapshots](snapshots/README.md) keep historical code/docs separate from maintained code.
+- [Lead Design #3](../designs/design-3/README.md) records the current 30-region, 885-aa lead candidate, including Guardant plasma additions, H2BC12, reference-join splice selection and class-I/II annotations. [Execution details](../designs/design-3/execution/README.md) preserve offline replay and Modal run records.
+- [Design #2](../designs/design-2/README.md) records the earlier 24-region matched-normal evidence, selection and final protein/nucleotide segments. [Native receipts](../designs/design-2/execution/README.md) preserve execution-time facts; [source snapshots](snapshots/README.md) keep historical code/docs separate from maintained code.
 
 - [Design #1](../designs/initial/README.md) records selection, protein assembly,
   junction checks and RNA encoding. Its [manifest](../designs/initial/candidate.json)
