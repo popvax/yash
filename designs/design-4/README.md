@@ -1,57 +1,48 @@
-# Design 4: a computational vaccine research candidate
+# Design #4 — lead design
 
-Design 4 is an alternative construct based on the matched-normal patient data used in [Design 2](../design-2/README.md) and PopVax's lead [Design 3](../design-3/README.md). It retains DNA-supported mutation candidates and an in-frame CDH1::NRG1 fusion window, checks strand-specific RNA evidence, and optimizes antigen order and linkers using recorded prediction scores. Tumour presentation, safety and clinical benefit have not been demonstrated for this construct.
+**22 antigen regions in a 673-amino-acid protein:** 18 mutation-derived,
+one splice-derived, one CTA/self and two `CDH1::NRG1` fusion regions.
+Design #4 refines [Design #3](../design-3/README.md) by incorporating the verified findings from community PRs **#8**, **#9**, and **#12**—removing 9 compromised or unconfirmed slots (`KCTD19`, four splice artifacts including the `HLA-B` multi-jump bug, and four gDNA-like/somatic-tissue CTAs including `YBX2`) and rescuing `TJP2 p.S886P` (`29/0` coding-strand mutant RNA fragments).
 
-Read the [AI disclosure and contributor disclaimer](DISCLAIMER.md).
+[Selected antigens](selection/selected.tsv) · [Selection audit](selection/audit.tsv) · [Methods](methods.md) · [In-cassette antigen QC](review/antigen-qc.tsv) ·
+[Protein](construct/protein/cassette.fasta) · [Antigen order](construct/protein/antigen-order.tsv) ·
+[Known RNA segment](construct/mrna/mrna-segments.fasta) · [Coding DNA](construct/mrna/cds.fasta) · [GenBank](construct/mrna/template-segments.gb)
 
-The main protein contains 16 regions: 15 mutation windows and one fusion window. It is 507 amino acids long (`1,521 nt` sense coding; `1,664 nt` known RNA segment before unspecified PolyA), including the routing domains and linkers. Twelve mutation windows have at least two coding-strand mutant RNA fragments; FES and SYT12 have one each. KCTD19 has somatic DNA support (`AF 0.318` in liver biopsy) but no coding-strand mutant RNA fragments in the audited sample (`0` coding / `2` opposite-strand); its tumour expression and clonality remain unestablished. A separate 15-region alternative (`strand-strict-15/`) removes KCTD19, reoptimizes the remaining order, linkers and known-segment PopRNA/GenBank nucleotide encoding (`481 aa`; `1,443 nt` sense coding; `1,586 nt` known RNA segment before unspecified PolyA), and includes its own fresh junction/presentation recheck and homolog/cryptic-ORF/control-panel screens (`strand-strict-15/safety/`). Neither option is established as clinically safer or more effective.
+![Lead candidate (Design #4): 22 antigen regions and linkers in a 673-aa protein, with unspecified PolyA.](preview.png)
 
-Relative to Design 2 (`24` regions, `724 aa`) and Design 3 (`30` regions, `885 aa`), the main construct (`16` regions, `507 aa`) retains the 12 paired-DNA mutation windows from Design 2 plus `H2BC12` (also included in Design 3), `TJP2` and the observed 15-aa `FES` window, alongside the in-frame `CDH1::NRG1` fusion window. It omits the five reference-derived Guardant360 VUS hypotheses added in Design 3 (`AR P555S`, `DHX36 R160K`, `ERBB4 D113V`, `KMT2D R2789Q`, `RAF1 G535S`), the five RNA-only splice windows, the five intentional-self/CTA windows and the second `CDH1::NRG1` fusion hypothesis. Eight additional candidates remain in reserve. These choices trade target breadth against evidential uncertainty; they do not establish a better treatment.
+## What changed from Design #3 (and why)
 
-## Reading guide
-
-**How this contribution fits together:** Design 4 proposes an alternative antigen selection and construct using the supplied patient evidence. The accompanying [DAI appendix](appendix-dai-analysis/README.md) examines predicted mutant-versus-wild-type binding within that design. It proposes no selection or sequence change and provides no new evidence of clinical safety or benefit. PopVax designates Design 3 as its lead candidate (`designs/design-3/`), succeeding the earlier matched-normal Design 2 (`designs/design-2/`). Design 4 is an independent computational alternative; its relative clinical safety and effectiveness are unestablished.
-
-The main Design 4 construct contains 16 regions. The separate 15-region alternative excludes KCTD19; it is part of Design 4, rather than a proposal from the DAI appendix.
-
-Read in this order:
-
-1. **Overview:** the opening paragraphs above explain the proposal and its two constructs.
-2. **[Comparison with Design 3 and Design 2](review/comparison.md):** what changes and the limits of those comparisons. Exclusion means a candidate was left out under the stated selection rules; it does not establish harm or lack of benefit.
-3. **[Candidate evidence](review/antigen-review.md) and [safety questions](SAFETY.md):** the support and unresolved concerns for the selected regions.
-4. **[Optional DAI appendix](appendix-dai-analysis/README.md):** an additional analysis of existing predictions. A higher DAI does not establish a better vaccine target.
-5. **[Verification and replay](#verify-and-replay):** what the computer checks reproduce and what they do not establish.
+| Change | Regions | Source / Rationale |
+|---|---|---|
+| **Excluded `KCTD19 p.G920R`** (`AG08` in Design #3) | −1 mutation | **PR #9 & PR #12:** `0` coding-strand vs `2` opposite-strand mutant RNA fragments in `97.6%` reverse-stranded `RNA_TN25-112103.bam`. |
+| **Rescued `TJP2 p.S886P`** (`mn_chr9_69246779_T_C`) | +1 mutation | **PR #9:** Paired-normal confirmed somatic mutation with `29` coding-strand / `0` opposite-strand mutant RNA fragments (`HLA-A*33:03`, `212.5 nM`); excluded in Designs #2/#3 solely due to overlapping readthrough `AL358113.1`. |
+| **Excluded 4 compromised splice slots** (`F5`, `HLA-B`, `HSF1`, `KMT2D`) | −4 splices | **PR #12:** `HLA-B` (`AG20`) bypassed Design #3's `reference-join` gate via an extra 2-bp deletion (`2` jumps; reverts to 100% germline `HLA-C*01:02` without `2D`, `0` tumour DNA reads); `F5`, `HSF1`, `KMT2D` fail canonical strand-agreeing motif, mate/poly-C, or coordinate-dedup (`3→1`) checks. **`NBPF14`** (`GT-AG`, `1` jump, `4` unique molecules) is retained. |
+| **Excluded 4 gDNA-like / somatic-risk CTAs** (`YBX2`, `SPATA31A6`, `LRRC36`, `TEKT5`) | −4 CTAs | **PR #12:** `YBX2` has `1` canonical spliced fragment (`39.7%` sense) alongside high GTEx v10 healthy-tissue expression (colon `22.9`, small intestine `13.3`, thyroid `8.1` TPM); `SPATA31A6`, `LRRC36`, `TEKT5` match FFPE gDNA background (`0–1` spliced fragments). **`PRAME`** (`9` unique spliced fragments, `69.4%` sense, GTEx testis-restricted) is retained. |
+| **Allele-calibrated rank & locus awareness** | QC + breadth | **PR #8:** `CDH1::NRG1` clears `≤2%` rank (`0.711%` on `HLA-A*01:01`); dropping 8 HLA-C-skewed compromised slots and adding `TJP2` (`HLA-A*33:03`) raises HLA-A/B best-presentation share from `23.3%` (`7/30`) to `36.4%` (`8/22`), with `18/22` (`81.8%`) antigens covered on HLA-A/B at `≤2%` presentation. `TGFBR2` (single-allele `A*33:03`) and `PLEC` (weakest rank) remain explicitly flagged. |
 
 ## Recorded results
 
-| Junction prediction | Main construct (`507 aa` / `1,521 nt` CDS) | Design 4 without KCTD19 (`481 aa` / `1,443 nt` CDS) |
-|---|---:|---:|
-| Class-I peptide–HLA occurrences | 4,380 | 4,104 |
-| MHCflurry affinity percentile ≤0.5% | 0 | 0 |
-| MixMHCpred rank ≤0.5% | 0 | 0 |
-| Conditional Class-II synthetic-core rank ≤0.5% | 0 | 0 |
-| PRIME rank ≤0.5% | 1 | 1 |
-| MHCflurry affinity percentile ≤2% | 20 | 21 |
-| MHCflurry predicted affinity ≤500 nM | 16 | 14 |
-| Conditional Class-II synthetic-core rank ≤2% | 12 | 11 |
+- **Protein:** **673 aa** (`26 aa` SEC + `22 × 25 aa` antigens + `42 aa` inserted linkers + `55 aa` MITD) — `212 aa` (`24%`) shorter than Design #3 (`885 aa`).
+- **Joint order/linker assembly:** All four lexicographic objectives proven mathematically optimal (SciPy HiGHS exact MILP with lazy subtour elimination over `5,566` hydropathy-passing options; `5,082` exact edge costs reused from Design #3's recorded MHCflurry 2.3.14 table + `484` `TJP2`-touching options freshly predicted with local MHCflurry 2.3.14).
+- **Independent full-chain junction check:** `5,700` junction peptide–HLA occurrences freshly predicted with MHCflurry 2.3.14: **`0` strong (`≤0.5%`), `28` mild (`≤2.0%`, down `33%` from Design #3's `42`), `25` at `≤500 nM` (down `29%` from `35`), `min_rank = 0.5117%`**, `100%` threshold match to solver, and **`0` unexpected high-hydropathy windows** (`kyte_doolittle_19_gt_1_6`).
+- **In-cassette presentation QC:** **`22/22` (`100%`)** antigens predicted at `≤2.0%` presentation percentile (`14/22` at `≤0.5%`), **`18/22` (`81.8%`)** on `HLA-A` or `HLA-B` ([review/antigen-qc.tsv](review/antigen-qc.tsv)).
+- **Known RNA & DNA segments:** **`2,162 nt`** known RNA segment (`2,019 nt` sense coding, `2,022 nt` CDS with first stop, `4,103 bp` known DNA template, `60` verified GenBank features) encoded with pinned PopRNA (`CAI = 0.7806`, `GC = 54.98%`, `0` rare codons, `0` forbidden motifs, `0` repeated 12-nt pairs, coding MFE `-739.5 kcal/mol`, `85` alternative-frame stop codons). PolyA, cap chemistry, nucleoside modification, and downstream extension remain unspecified.
 
-These are prediction counts under defined thresholds, not measured epitopes or immune responses. Target queries are retained after exact-reference exclusion against GENCODE v46 and v50 provider translations (recorded with EBI download URLs, SHA-256 digests and exact-match outputs in [`references/`](references/)) and the bundled constructed patient-normal coding/HLA reference (`references/patient-normal-and-hla-contexts.fasta.gz`). Reproducing zero matches checks that selection condition; it is not an independent biological safety endpoint. The encoded normal flanks and routing sequences are not asserted to be absent from normal proteins. The proposed specificity control panels (`197` Class-I and `39` Class-II peptides in `safety/` for the 16-region construct; `184` Class-I and `37` Class-II peptides in `strand-strict-15/safety/` for the 15-region alternative) cover specified selection rules; they do not exhaust possible T-cell cross-recognition.
+## Explore the files
 
-See the [candidate assessment](review/antigen-review.md), [Design 3 and Design 2 comparison](review/comparison.md), [open evidence questions](review/missing-data-priorities.tsv), [methods](methods.md) and [unresolved safety questions](SAFETY.md).
+| What | Files |
+|---|---|
+| Antigens | [Selection](selection/selected.tsv) · [FASTA](selection/selected.fasta) · [Audit](selection/audit.tsv) · [Summary](selection/summary.json) |
+| Protein | [Sequence](construct/protein/cassette.fasta) · [Order](construct/protein/antigen-order.tsv) · [Components](construct/protein/components.tsv) · [Junctions](construct/protein/junctions.tsv) |
+| RNA and DNA | [Coding DNA](construct/mrna/cds.fasta) · [Known RNA](construct/mrna/mrna-segments.fasta) · [Known DNA template](construct/mrna/template-segments.fasta) · [GenBank](construct/mrna/template-segments.gb) |
+| Checks & QC | [Junction check](construct/final-check.json) · [In-cassette antigen QC](review/antigen-qc.tsv) · [mRNA verification](construct/mrna/verification.json) · [Policy](policy.json) |
 
 ## Verify and replay
 
-Use Python 3.11 in a virtual environment. From this directory:
-
 ```sh
-python -m pip install -r requirements.txt
-python verify_results.py --rescan-reference
-python -m unittest discover -s tests -p 'test_*.py'
-python run.py --output /absolute/path/to/a/new/replay-directory
+python designs/design-4/selection.py --verify
+python designs/design-4/verify_results.py
+python designs/design-4/run.py --replay --output work/design-4-replay
 ```
 
-This revision passed all unit tests, the three reference rescans and full replay of both the 16-region main construct and the 15-region KCTD19-excluded alternative in Python 3.11 (recorded receipt environment Python 3.11.18 in review/verification.json; verified compatible on Python 3.11.2). All ten optimization objectives reproduced for both constructs. Protein and nucleotide sequences and the checked annotation files matched byte for byte; diagnostic floats stayed within the `1e-12` tolerance. Replay uses stored predictions and does not repeat model inference, raw-read processing or experiments. Optional live AlphaGenome 2 (`alphagenome==2.0.0`) re-execution is documented in `pipeline/alphagenome2_audit.py --execute` (requiring `ALPHAGENOME_API_KEY` in the environment; no credentials are stored), and optional raw-BAM/MHCflurry locus recomputation for the 13 Guardant360 variants is provided in `tools/audit_ctdna_loci.py --execute`. The [verification receipt](review/verification.json) separates historical upstream execution notes from the current executed verification logs (`review/logs/`); later edits require their own verification.
-
-The tumour specimen dates to 15 January 2025 (liver metastasis Block A2, ~60–70% cellularity). Longitudinal liquid biopsy on 14 October 2025 reported 31.9% epigenomic ctDNA tumour fraction alongside clinical progression in lung and peritoneum while liver and pancreatic lesions remained controlled on zenocutuzumab; 13 of the 15 Design 4 somatic mutation genes are absent from that targeted cfDNA panel (`review/clinical-reconciliation.json`), so persistence in unbiopsied lung/peritoneal lesions remains unmeasured (`review/missing-data-priorities.tsv`). The project reports matched-normal blood collection on 30 October 2026. Identity checks support donor concordance but do not authenticate named-patient chain of custody; see [data provenance](PROVENANCE.md). Cap chemistry, nucleotide modifications, PolyA, delivery, dose and manufacturing remain unspecified; the nucleotide files describe known segments of an incomplete product.
-
-Source permissions and attribution are described in the [data and attribution notice](review/data-and-license-notice.md).
+Offline verification checks selection derivation, protein tiling, full-chain hydropathy, fresh junction check parity, and all mRNA/GenBank SHA-256 digests without starting cloud jobs. These computational checks do not establish presentation, safety, or T-cell responses.

@@ -1,0 +1,23 @@
+antigen_id	gene	source	protein_change	region_id	best_in_cassette_pres_pct	best_in_cassette_pres_pep	best_in_cassette_pres_allele	best_in_cassette_processing	best_affinity_nm	best_affinity_pct	best_affinity_allele	alleles_pres_le_2pct	has_hla_ab_pres_le_2pct	alleles_aff_le_2pct	design4_evidence_note
+AG05	HSPG2	MUTATION	p.R3952L	REG_9954d136ed6d4ba9f759	0.8588	LTNTHHELL	HLA-C*01:02	0.05	81.11	0.3612	HLA-C*01:02	2	False	3	Retained from Design #3
+AG21	CDH1--NRG1	FUSION		REG_98875bfa1d09b7fab791	0.0618	TFMEQKITY	HLA-C*07:02	0.5507	31.68	0.06	HLA-C*07:02	6	True	6	Retained from Design #3
+AG07	PPIC	MUTATION	p.P187S	REG_e6aeb364b2cc7e909162	0.1811	ATDGHDRSL	HLA-C*01:02	0.3443	36.51	0.0693	HLA-C*01:02	3	True	4	Retained from Design #3
+AG13	TJP2	MUTATION	p.S886P	REG_ef71940c452b9b68a401	0.804	EAVWVPEGK	HLA-A*33:03	0.329	212.51	1.3831	HLA-A*33:03	2	True	3	Rescued paired somatic mutation (PR #9): 29 coding-strand / 0 opposite-strand mutant RNA fragments, 805 coding-strand spliced reads in +-20kb, HLA-A*33:03 (212.5 nM); previously excluded only due to AL358113.1 readthrough label
+AG17	KMT2D	MUTATION	p.R2789Q	REG_d8bc5258c00c8570772f	0.3457	SMDVNSQQL	HLA-C*01:02	0.1947	41.45	0.0961	HLA-C*01:02	4	True	5	Retained from Design #3
+AG15	DHX36	MUTATION	p.R160K	REG_d0e9bf21d21b0e8bc1b6	0.6102	RIRNKSYIDR	HLA-A*33:03	0.5174	100.76	0.478	HLA-C*07:02	4	True	5	Retained from Design #3
+AG12	H2BC12	MUTATION	p.E114K	REG_e3aa30c984295df98692	0.9995	AVSKGTKAV	HLA-C*01:02	0.1259	136.46	0.6415	HLA-C*01:02	3	True	4	Retained from Design #3
+AG19	NBPF14	SPLICE		REG_0a914a772ba5bd2a7738	0.5373	KLSPGKVAI	HLA-C*01:02	0.0668	44.53	0.1131	HLA-C*01:02	2	False	3	Single-jump (1) canonical GT-AG intron; 4 unique coord-dedup full-window molecules
+AG09	ARHGAP40	MUTATION	p.R438W	REG_7176562878cc11bcbfaa	0.8877	HQGWPPKLPK	HLA-A*33:03	0.4802	138.22	0.6612	HLA-C*07:02	3	True	3	Retained from Design #3
+AG18	RAF1	MUTATION	p.G535S	REG_f3305dbd6dc320f9e057	0.1618	SYSIVLYEL	HLA-C*07:02	0.6823	118.47	0.5681	HLA-C*07:02	4	True	4	Retained from Design #3
+AG06	TGFBR2	MUTATION	p.N515fs	REG_f4ca2bba236d14d54d3f	0.2584	ESMKDKRVER	HLA-A*33:03	0.2545	38.03	0.171	HLA-A*33:03	1	True	1	single_allele_dependency=HLA-A*33:03_across_all_gates (PR #8)
+AG10	PLEC	MUTATION	p.R2171W	REG_f0a90a31c4c6e8899224	1.2031	ERAEQESAWQL	HLA-C*07:02	0.3423	413.26	1.6183	HLA-C*07:02	1	False	1	weakest_predicted_binder_1.62pct_rank_single_allele_C*07:02 (PR #8)
+AG16	ERBB4	MUTATION	p.D113V	REG_39383fdb823c3e9292da	0.022	KLYEVRYAL	HLA-C*07:02	0.8003	41.65	0.115	HLA-C*07:02	6	True	6	Retained from Design #3
+AG14	AR	MUTATION	p.P555S	REG_e5f36891c0b16cb7064d	0.2724	YFSPQKTCL	HLA-C*07:02	0.3001	44.21	0.1113	HLA-C*01:02	3	True	4	Retained from Design #3
+AG03	AQP3	MUTATION	p.C11Y	REG_c310fc71d7b0fb823535	0.0416	RQKELVSRY	HLA-C*07:02	0.8216	29.42	0.0477	HLA-C*07:02	6	True	5	shallow_or_dedup_rna_molecules=1
+AG01	KLF5	MUTATION	p.D418N	REG_e16d2a87273645d8d7b4	0.0399	RSNELTRHYR	HLA-A*33:03	0.7404	37.04	0.0898	HLA-C*07:02	6	True	5	Retained from Design #3
+AG11	SYT12	MUTATION	p.P391L	REG_f93fe5a69c414329a31d	0.3346	NVGHVIIGL	HLA-C*01:02	0.6687	243.74	1.1147	HLA-C*01:02	2	True	1	shallow_or_dedup_rna_molecules=1
+AG08	VPS11	MUTATION	p.D151A	REG_7bb9945d495d7fb8ce3f	0.2038	FTAGSVTL	HLA-C*01:02	0.6132	115.6	0.5475	HLA-C*01:02	3	True	4	Retained from Design #3
+AG20	PRAME	CTA/SELF		REG_8389833c12d42dfd778f	0.021	YLHARLREL	HLA-B*08:01	0.5453	15.3	0.0031	HLA-B*08:01	6	True	6	Spliced sense-strand mRNA verified (9 unique spliced frags, 69.4% sense, GTEx v10 testis-restricted)
+AG04	RXRA	MUTATION	p.A241S	REG_8687690f602539a7060e	0.1708	SVEPKTETY	HLA-B*15:08	0.4824	58.08	0.0819	HLA-B*15:08	4	True	4	Retained from Design #3
+AG02	SF1	MUTATION	p.R218Q	REG_1dfce9e906fa21c20196	0.1564	QLNTREFRTR	HLA-A*33:03	0.7538	41.47	0.114	HLA-C*07:02	3	True	3	Retained from Design #3
+AG22	CDH1::NRG1	FUSION		REG_1f7babf47bbafeebeedc	0.6504	TSTTGTSHL	HLA-C*01:02	0.0801	60.39	0.2219	HLA-C*01:02	1	False	2	Canonical in-frame driver fusion; 508.95 nM raw affinity but clears <=2% rank gate (0.711% on HLA-A*01:01; 246 nM allele-neutral per PR #8)

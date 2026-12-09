@@ -1,0 +1,34 @@
+{
+  "name": "Design #4 — 22-region community-audited lead construct",
+  "run_id": "design-4-20261209",
+  "parent_design": "designs/design-3",
+  "source_counts": {
+    "MUTATION": 18,
+    "SPLICE": 1,
+    "CTA/SELF": 1,
+    "FUSION": 2
+  },
+  "total_regions": 22,
+  "selection": "Eighteen mutation regions (thirteen paired-DNA/RNA coding-strand-confirmed somatic mutations including H2BC12 and rescued TJP2 p.S886P, excluding KCTD19 with 0/2 coding-strand RNA; plus five reference-derived Guardant360 plasma VUS hypotheses), one canonical single-jump read-verified splice region (NBPF14), one spliced sense-strand GTEx-v10-cleared CTA/self region (PRAME), and two CDH1::NRG1 fusion hypotheses.",
+  "community_inputs_incorporated": {
+    "PR_8_allele_calibration": "Allele-calibrated MHCflurry percentiles and presentation ranks reported alongside raw nM; CDH1::NRG1 in-frame passes <=2% rank (0.711% on HLA-A*01:01); dropping 8 compromised HLA-C-skewed splice/CTA slots and adding TJP2 (HLA-A*33:03) reduces HLA-C concentration; single-allele dependency (TGFBR2) and weak rank (PLEC) explicitly flagged.",
+    "PR_9_community_hxrdxkxvxd": "Excluded KCTD19 p.G920R (0 coding-strand vs 2 opposite-strand mutant RNA fragments in reverse-stranded RNA_TN25-112103.bam); rescued paired somatic TJP2 p.S886P (29 coding-strand / 0 opposite-strand mutant RNA fragments, previously dropped solely due to AL358113.1 readthrough gene-assignment ambiguity).",
+    "PR_12_design_3_read_audit": "Enforced single-jump continuity (len(genomic_jumps) == 1), strand-agreeing canonical splice motif, and coordinate-deduplicated split-molecule support on RNA splices (excluding AG19 F5, AG20 HLA-B multi-jump/2D WT HLA-C*01:02 artifact, AG21 HSF1 poly-C/mate-contradiction, and AG23 KMT2D single-molecule collapse; retaining NBPF14); enforced canonical spliced sense-strand mRNA + GTEx v10 somatic-tissue safety on CTAs (excluding AG27 YBX2 GI/thyroid risk and FFPE gDNA-like SPATA31A6/LRRC36/TEKT5; retaining PRAME); incorporated Jan 2025 intact HLA-I LOH corroboration and coordinate-deduplicated mutation RNA counts."
+  },
+  "RNA_genes": [
+    "NBPF14"
+  ],
+  "CTA_genes": [
+    "PRAME"
+  ],
+  "H2BC12_expression": "Missing; explicitly included without imputation or an expression-weighted score.",
+  "TJP2_rescue": "Included from Design #2 paired-DNA/RNA somatic pool (mn_chr9_69246779_T_C, 29/0 coding-strand mutant RNA fragments); observed 25-aa peptide window retained despite overlapping AL358113.1 readthrough annotation.",
+  "KCTD19": "Excluded due to 0 coding-strand vs 2 opposite-strand mutant RNA fragments in reverse-stranded RNA_TN25-112103.bam (PR #9 & PR #12).",
+  "FES": "Excluded; only 15 aa are RNA-reconstructed under the 25-aa window policy.",
+  "Guardant_additions": "Five reference-derived Oct 2025 plasma VUS hypotheses retained with original RNA-evidence limitations and AR borderline normal-coverage exception.",
+  "routing_elements": "Existing patient-supported SEC (HLA-C*01:02, 26 aa) and MITD (HLA-B*15:08, 55 aa).",
+  "assembly": "Same 11 linker choices (config/linkers.json) and 4-phase lexicographic affinity-percentile junction objective; fresh local MHCflurry 2.3.14 all-option and independent full-chain predictions; full-chain KD19 <= 1.6 hydropathy screen.",
+  "encoding": "Pinned PopRNA settings, Fibalpha 5' UTR, triple stop (TAATAGTGA), and HBA1 3' UTR. PolyA and downstream extension remain unspecified.",
+  "make_lead": true,
+  "website_update": false
+}

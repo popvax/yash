@@ -1,0 +1,32 @@
+region_id	gene	source	protein_change	sequence	design3_antigen_id	decision	attribution	reason
+REG_e16d2a87273645d8d7b4	KLF5	MUTATION	p.D418N	TWEGCDWRFARSNELTRHYRKHTGA	AG01	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_1dfce9e906fa21c20196	SF1	MUTATION	p.R218Q	PSPEPIYNSEGKQLNTREFRTRKKL	AG02	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_c310fc71d7b0fb823535	AQP3	MUTATION	p.C11Y	MGRQKELVSRYGEMLHIRYRLLRQA	AG03	SELECTED	Design #3 (retained)	shallow_or_dedup_rna_molecules=1
+REG_8687690f602539a7060e	RXRA	MUTATION	p.A241S	DMPVERILEAELSVEPKTETYVEAN	AG04	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_9954d136ed6d4ba9f759	HSPG2	MUTATION	p.R3952L	LPALTNTHHELLLDVEFKPLAPDGV	AG05	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_f4ca2bba236d14d54d3f	TGFBR2	MUTATION	p.N515fs	EPPFGSKVREHPCVESMKDKRVERS	AG06	SELECTED	Design #3 (retained)	single_allele_dependency=HLA-A*33:03_across_all_gates (PR #8)
+REG_e6aeb364b2cc7e909162	PPIC	MUTATION	p.P187S	SIELQATDGHDRSLTSCSIINSGKI	AG07	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_9dde223e9bf58444173b	KCTD19	MUTATION	p.G920R	MDLLIQRGLSRSVSYSILRKYLQED	AG08	EXCLUDED	PR #9 & PR #12	KCTD19 p.G920R has 0 coding-strand vs 2 opposite-strand mutant RNA fragments in reverse-stranded RNA_TN25-112103.bam
+REG_7bb9945d495d7fb8ce3f	VPS11	MUTATION	p.D151A	HENLNFMAIGFTAGSVTLNKGDITR	AG09	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_7176562878cc11bcbfaa	ARHGAP40	MUTATION	p.R438W	TVMAPNLFLHQGWPPKLPKGKEKQL	AG10	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_f0a90a31c4c6e8899224	PLEC	MUTATION	p.R2171W	RRLRERAEQESAWQLQLAQEAAQKR	AG11	SELECTED	Design #3 (retained)	weakest_predicted_binder_1.62pct_rank_single_allele_C*07:02 (PR #8)
+REG_f93fe5a69c414329a31d	SYT12	MUTATION	p.P391L	GRGDNVGHVIIGLSASGMGTTHWNQ	AG12	SELECTED	Design #3 (retained)	shallow_or_dedup_rna_molecules=1
+REG_e5f36891c0b16cb7064d	AR	MUTATION	p.P555S	ARDHVLPIDYYFSPQKTCLICGDEA	AG13	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_d0e9bf21d21b0e8bc1b6	DHX36	MUTATION	p.R160K	INQEKKMFRIRNKSYIDRDSEYLLQ	AG14	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_39383fdb823c3e9292da	ERBB4	MUTATION	p.D113V	NLRIIRGTKLYEVRYALAIFLNYRK	AG15	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_d8bc5258c00c8570772f	KMT2D	MUTATION	p.R2789Q	PPATPSSMDVNSQQLVGGSQAFYQR	AG16	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_f3305dbd6dc320f9e057	RAF1	MUTATION	p.G535S	NPFSFQSDVYSYSIVLYELMTGELP	AG17	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_e3aa30c984295df98692	H2BC12	MUTATION	p.E114K	LLPGELAKHAVSKGTKAVTKYTSAK	AG18	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_6a492ad25bc739969e40	F5	SPLICE		HTTLSLDFSQTNLSPELSHTTLSLD	AG19	EXCLUDED	PR #12	F5 splice uses non-canonical CT-AC motif (motif_agrees_with_gene=False), tandem-repeat gap, and liver-enriched clotting gene in liver biopsy (78x liver vs pancreas)
+REG_43c17f5844fb05456835	HLA-B	SPLICE		EAAREAEQRSLPGGHVRGVAPQIPG	AG20	EXCLUDED	PR #12	HLA-B AG20 fails single-jump gate (2 jumps: 2D deletion + 85094N cross-locus jump); without 2D it translates 100% identically to germline HLA-C*01:02 (0 tumor DNA reads)
+REG_463147fb26e0938a4cc4	HSF1	SPLICE		FSVDTSALLDVSGAPPPRLPAPPPR	AG21	EXCLUDED	PR #12	HSF1 splice uses non-canonical CT-GC motif (motif_agrees_with_gene=False) with contradicting mates and poly-C failure tails in 16/17 reads
+REG_0a914a772ba5bd2a7738	NBPF14	SPLICE		QEQLAEGCRLAQHLVQKLSPGKVAI	AG22	SELECTED	Design #3 (retained)	Single-jump (1) canonical GT-AG intron; 4 unique coord-dedup full-window molecules
+REG_43525196a04b74490f29	KMT2D	SPLICE		HLSPQPEEPHLSPQAEGPHLSPQPE	AG23	EXCLUDED	PR #12	KMT2D splice uses non-canonical CT-GC motif (motif_agrees_with_gene=False) and collapses 3 -> 1 unique molecule after coordinate deduplication
+REG_8389833c12d42dfd778f	PRAME	CTA/SELF		SYEDIHGTLHLERLAYLHARLRELL	AG24	SELECTED	Design #3 (retained)	Spliced sense-strand mRNA verified (9 unique spliced frags, 69.4% sense, GTEx v10 testis-restricted)
+REG_a391cc51fbd08e062be3	SPATA31A6	CTA/SELF		SLSASQPPEPSLPLEHPSPEPPALF	AG25	EXCLUDED	PR #12	SPATA31A6 CTA shows FFPE gDNA-like signal (0 canonical spliced fragments, 57.3% sense)
+REG_73d812fbc5c9353da35b	LRRC36	CTA/SELF		GSYAGKIHSIGDAFRNFKNLRSLDL	AG26	EXCLUDED	PR #12	LRRC36 CTA shows FFPE gDNA-like signal (1 canonical spliced fragment, 61.0% sense) and 4.67 TPM in normal GTEx v10 lung
+REG_436ff2a1af597e184676	YBX2	CTA/SELF		PNRRKSRRFIPRPPSVAPPPMVAEI	AG27	EXCLUDED	PR #12	YBX2 CTA shows no spliced sense-strand tumour mRNA (1 canonical spliced fragment, 39.7% sense) and substantial GTEx v10 normal expression (colon 22.9, small intestine 13.3, thyroid 8.1 TPM)
+REG_faac00cfb1186184893a	TEKT5	CTA/SELF		FTIDDTLQTLKLRLRETQDTLQLLV	AG28	EXCLUDED	PR #12	TEKT5 CTA shows FFPE gDNA-like signal (1 canonical spliced fragment, 51.2% sense)
+REG_98875bfa1d09b7fab791	CDH1--NRG1	FUSION		EPDTFMEQKITYIYIHHWDKPSCKM	AG29	SELECTED	Design #3 (retained)	Retained from Design #3
+REG_1f7babf47bbafeebeedc	CDH1::NRG1	FUSION		STYTALIIATDNATSTSTTGTSHLV	AG30	SELECTED	Design #3 (retained)	Canonical in-frame driver fusion; 508.95 nM raw affinity but clears <=2% rank gate (0.711% on HLA-A*01:01; 246 nM allele-neutral per PR #8)
+REG_ef71940c452b9b68a401	TJP2	MUTATION	p.S886P	IQHQQGEAVWVPEGKMEGMDDDPED		ADDED	PR #9 (rescued from Design #2 paired pool)	Rescued paired somatic mutation (PR #9): 29 coding-strand / 0 opposite-strand mutant RNA fragments, 805 coding-strand spliced reads in +-20kb, HLA-A*33:03 (212.5 nM); previously excluded only due to AL358113.1 readthrough label

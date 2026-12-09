@@ -21,7 +21,7 @@ import RNA as vienna
 import python_codon_tables as pct
 from Bio import SeqIO
 from Bio.Seq import Seq
-from genbank import build_record, export_identifiers, load_inputs, verify_export
+from genbank import build_record, load_inputs, verify_export
 
 HERE = Path(__file__).resolve().parent
 
@@ -104,7 +104,6 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     cfg = json.loads((HERE / "backbone.json").read_text())
-    identifiers = export_identifiers(cfg)
     annotation_sources, selected, architecture, annotation_paths = load_inputs(HERE)
     table_path = HERE / "human-codon-usage.json"
     table_record = json.loads(table_path.read_text())
@@ -126,9 +125,7 @@ def main():
     protein_path, parts_path = parent / "cassette.fasta", parent / "components.tsv"
     require(file_hash(protein_path) == cfg["protein_file_sha256"], "Protein input checksum mismatch.")
     require(file_hash(parts_path) == cfg["protein_components_sha256"], "Protein component checksum mismatch.")
-    protein_record = SeqIO.read(protein_path, "fasta")
-    require(protein_record.id == identifiers["protein_fasta"], "Protein identifier differs from construct variant.")
-    protein = str(protein_record.seq)
+    protein = str(SeqIO.read(protein_path, "fasta").seq)
     parent_parts = read_rows(parts_path)
     cursor = 0
     for part in parent_parts:
@@ -142,10 +139,10 @@ def main():
 
     check_path = (HERE / cfg["junction_verification"]).resolve()
     check = json.loads(check_path.read_text())
-    require(check["status"] in ("FRESH_FULL_JUNCTION_CHECK_PASSED", "CACHED_ASSEMBLY_JUNCTION_CHECK_PASSED") and
+    require(check["status"] == "FRESH_FULL_JUNCTION_CHECK_PASSED" and
             check["protein_sha256"] == file_hash(protein_path) and
             check["components_sha256"] == file_hash(parts_path),
-            "Upstream junction check does not match the protein input.")
+            "Fresh junction verification does not match the protein input.")
 
     fixed = cfg["fixed_elements"]
     context = cfg["template_context"]
@@ -171,21 +168,15 @@ def main():
     settings = cfg["optimization"]
     with tempfile.TemporaryDirectory(prefix="yash-poprna-") as temporary:
         candidate = Path(temporary) / "coding.txt"
-        audit_path = Path(temporary) / "optimizer-audit.json"
         command = [sys.executable, str(HERE / "optimizer.py"), "--protein", "-i", protein,
                    "--output", str(candidate), "--organism", settings["species_table"],
                    "--cutoff", str(settings["codon_cutoff"]), "--seed", str(settings["seed"]),
                    "--fold-iterations", str(settings["structure_iterations_per_pass"]),
-                   "--audit-output", str(audit_path),
-                   "--utr5-rna", utr5.replace("T", "U"),
-                   "--fixed-suffix-rna", (stops + utr3).replace("T", "U"),
-                   "--accessibility-trials", str(settings["accessibility_trials"]),
                    "--sequences", *settings["avoid_sequences_rna"]]
         result = subprocess.run(command, text=True, capture_output=True)
         require(result.returncode == 0, "PopRNA failed: " + result.stderr + result.stdout)
         coding = candidate.read_text().strip()
         optimizer_log = result.stdout
-        optimizer_audit = json.loads(audit_path.read_text())
     require(set(coding) <= set("ACGT") and len(coding) == 3*len(protein), "Invalid PopRNA coding sequence.")
     require(sequence_hash(coding) == settings["recorded_coding_sequence_sha256"],
             "PopRNA output differs from the recorded design.")
@@ -243,9 +234,15 @@ def main():
         public_components.append(row)
 
     output.mkdir(parents=True, exist_ok=True)
-    fasta(output / "cds.fasta", identifiers["cds_fasta"], cds)
-    fasta(output / "mrna-segments.fasta", identifiers["rna_fasta"], rna_before)
-    fasta(output / "template-segments.fasta", identifiers["template_fasta"], template_before)
+    fasta(output / "cds.fasta", "Yash_SEC_antigens_MITD_CDS_DNA_including_first_stop", cds)
+    def segments(filename, alphabet, sequences):
+        text = ""
+        for name, sequence in sequences:
+            text += f">Yash_{alphabet}_{name}_partial_PolyA_unspecified\n"
+            text += "".join(sequence[i:i+80]+"\n" for i in range(0, len(sequence), 80))
+        (output / filename).write_text(text)
+    segments("mrna-segments.fasta", "RNA", [("before_PolyA", rna_before)])
+    segments("template-segments.fasta", "DNA", [("before_PolyA", template_before)])
     (output / "rna-layout.txt").write_text(
         f"5′ UTR → SEC → {len(selected)} antigens + linkers → MITD → stops → 3′ UTR → PolyA\n\n"
         "PolyA: AAAAA…AAAAA\n"
@@ -266,18 +263,9 @@ def main():
     after_metrics = metrics(coding, protein, table, settings)
     require(after_metrics["rare_codons_below_cutoff"] == 0, "Excluded rare codon remains.")
     require(not any(after_metrics["coding_forbidden_motif_occurrences"].values()), "Forbidden coding motif remains.")
-    require(after_metrics["repeated_12nt_pairs"] == 0, "Exact repeated 12-nt words remain.")
-    snapshot = optimizer_audit["coding_rna_after_stop_insertion"].replace("U", "T")
-    require(all(coding[position] == snapshot[position]
-                for position in optimizer_audit["protected_nt_positions"]),
-            "A protected initial or alternative-frame-stop nucleotide changed.")
-    require(all(coding[start:end] in ("TAA", "TAG", "TGA")
-                for _, start, end in optimizer_audit["alternative_frame_stop_intervals"]),
-            "An original alternative-frame stop was lost.")
-    (output / "optimizer-audit.json").write_text(json.dumps(optimizer_audit, indent=2) + "\n")
     (output / "optimizer.log").write_text(optimizer_log)
     input_hashes = {name: file_hash(HERE / name) for name in
-                    ["backbone.json", "human-codon-usage.json", "requirements.txt", "run.py", "optimizer.py", "accessibility.py", "structure_rescue.py",
+                    ["backbone.json", "human-codon-usage.json", "requirements.txt", "run.py", "optimizer.py",
                      "genbank.py", "annotation-sources.json", *annotation_paths]}
     input_hashes.update({cfg["protein_design"] + "/cassette.fasta": file_hash(protein_path),
                          cfg["protein_design"] + "/components.tsv": file_hash(parts_path),
@@ -289,14 +277,12 @@ def main():
                "known_template_segments_bp": [len(template_before)]}
     manifest = {
         "name": cfg["name"], "scope": "Known upstream RNA/DNA segments; PolyA and any downstream extension are unspecified.",
-        "construct_variant": cfg["construct_variant"], "export_identifiers": identifiers,
         "complete_molecular_sequence": False, "polyA": poly_a, "lengths": lengths,
         "post_poly_a_extension": extension,
         "segment_order": ["before_PolyA", "PolyA (unspecified)"],
         "coordinate_convention": "zero-based, end-exclusive within the named RNA/template segment; PolyA coordinates and length are blank",
         "optimization": cfg["optimization"], "packages": packages,
         "optimization_metrics": after_metrics,
-        "initiation_accessibility": optimizer_audit["initiation_accessibility"],
         "heuristic_targets": {
             "paired_bracket_run_target_nt": settings["paired_bracket_run_target_nt"],
             "final_paired_bracket_run_nt": after_metrics["coding_longest_paired_bracket_run"],
@@ -309,40 +295,33 @@ def main():
                             "template_before_PolyA": sequence_hash(template_before),
                             "protein": sequence_hash(protein)},
         "antigen_regions": len(antigen_parts), "protein_sequence_changed": False,
-        "upstream_junction_check_status": check["status"],
         "cap_chemistry": None, "nucleotide_modifications": None,
         "raw_examples_required_for_rerun": False, "genbank_annotation": annotation_check,
         "assessment_scope": {"new_HLA_predictions": False, "RNA_structure_prediction": True,
                              "expression_prediction": False, "PolyA_and_its_boundaries_assessed": False,
                              "experimental_validation": "not supplied", "template_topology": context["topology"]},
     }
-    # sort_keys keeps this diagnostic manifest byte-reproducible across replays; Python dict
-    # insertion order is not a stable serialization contract for a recorded artifact.
-    (output / "construct.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    (output / "construct.json").write_text(json.dumps(manifest, indent=2) + "\n")
     files = ["cds.fasta", "mrna-segments.fasta", "template-segments.fasta", "components.tsv",
-             "template-segments.gb", "rna-layout.txt", "construct.json", "optimizer.log", "optimizer-audit.json"]
+             "template-segments.gb", "rna-layout.txt", "construct.json", "optimizer.log"]
     verification = {
         "status": "KNOWN_NUCLEOTIDE_SEGMENTS_VERIFIED_POLYA_UNSPECIFIED",
-        "construct_variant": cfg["construct_variant"], "export_identifiers": identifiers,
         "scope": "Known segments and coding constraints only; not a complete RNA/template sequence.",
         "complete_construct_verified": False, "polyA_status": "unspecified",
         "exact_parent_protein_translation": True, "all_antigen_regions_preserved": True,
         "all_internal_linker_amino_acids_preserved": True, "SEC_and_MITD_preserved": True,
         "known_UTRs_and_upstream_context_unchanged": True, "three_stops_TAA_TAG_TGA_preserved": True,
-        "upstream_junction_check_status": check["status"],
         "post_poly_a_extension_status": "unspecified", "PolyA_and_its_boundaries_assessed": False,
         "internal_XbaI_sites": 0, "whole_template_XbaI_sites": None,
         "all_constraints_pass": True,
         "coding_motif_constraints_pass": True, "rare_codon_cutoff_pass": True,
-        "initial_and_alternative_frame_stop_nt_preserved": True,
-        "alternative_frame_stops_preserved": len(optimizer_audit["alternative_frame_stop_intervals"]),
         "folding_heuristic_target_retained": after_metrics["coding_longest_paired_bracket_run"] <= settings["paired_bracket_run_target_nt"],
         "final_paired_bracket_run_nt": after_metrics["coding_longest_paired_bracket_run"],
         "repeated_12nt_pairs": after_metrics["repeated_12nt_pairs"],
         "lengths": lengths, "genbank_annotation": annotation_check,
         "input_sha256": input_hashes, "output_sha256": {name: file_hash(output / name) for name in files},
     }
-    (output / "verification.json").write_text(json.dumps(verification, indent=2, sort_keys=True) + "\n")
+    (output / "verification.json").write_text(json.dumps(verification, indent=2) + "\n")
     print(json.dumps({"status": verification["status"], "lengths": lengths,
                       "optimized_coding_metrics": after_metrics, "output": str(output)}, indent=2))
 

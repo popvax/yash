@@ -2,7 +2,8 @@
 
 Evidence lives with the data or result it describes:
 
-- [Lead Design #3](../designs/design-3/README.md) records the current 30-region, 885-aa lead candidate, including Guardant plasma additions, H2BC12, reference-join splice selection and class-I/II annotations. [Execution details](../designs/design-3/execution/README.md) preserve offline replay and Modal run records.
+- [Lead Design #4](../designs/design-4/README.md) records the current 22-region, 673-aa lead candidate incorporating verified findings from PRs #8, #9, and #12 (`KCTD19` strand exclusion, `TJP2` rescue, single-jump canonical splice `NBPF14`, spliced sense-strand GTEx-v10-cleared `PRAME`, and fresh MHCflurry 2.3.14 + PopRNA verification).
+- [Design #3](../designs/design-3/README.md) records the earlier 30-region, 885-aa candidate, including Guardant plasma additions, H2BC12, reference-join splice selection and class-I/II annotations. [Execution details](../designs/design-3/execution/README.md) preserve offline replay and Modal run records.
 - [Design #2](../designs/design-2/README.md) records the earlier 24-region matched-normal evidence, selection and final protein/nucleotide segments. [Native receipts](../designs/design-2/execution/README.md) preserve execution-time facts; [source snapshots](snapshots/README.md) keep historical code/docs separate from maintained code.
 
 - [Design #1](../designs/initial/README.md) records selection, protein assembly,

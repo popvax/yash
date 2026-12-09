@@ -6,7 +6,6 @@ they do not change the supplied backbone or establish its circular completeness.
 import csv
 import hashlib
 import json
-import re
 
 from Bio import SeqIO
 from Bio.Seq import Seq
@@ -17,24 +16,6 @@ from Bio.SeqRecord import SeqRecord
 def require(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-def export_identifiers(cfg):
-    """Validate the explicit variant identifiers carried by a standalone builder."""
-    variant = cfg["construct_variant"]
-    require(variant in ("MAIN16", "STRAND15"), "Unknown construct variant")
-    labels = cfg["export_identifiers"]
-    require(set(labels) == {"protein_fasta", "cds_fasta", "rna_fasta", "template_fasta",
-                            "genbank_locus", "genbank_definition"}, "Incomplete export identifiers")
-    for field in ("protein_fasta", "cds_fasta", "rna_fasta", "template_fasta"):
-        value = labels[field]
-        require(isinstance(value, str) and value.startswith("Yash_Design4_" + variant + "_")
-                and re.fullmatch(r"[A-Za-z0-9_]+", value), "Invalid variant FASTA identifier: " + field)
-    require(labels["genbank_locus"] == "YASH_D4_" + variant
-            and len(labels["genbank_locus"]) <= 16, "Invalid variant GenBank locus")
-    require(isinstance(labels["genbank_definition"], str)
-            and variant in labels["genbank_definition"], "GenBank definition omits construct variant")
-    return labels
 
 
 def load_inputs(here):
@@ -80,9 +61,8 @@ def _coordinate_record(template, protein, components, cfg, sources, selected, ar
     coding_start = offset + len(cfg["fixed_elements"]["utr5_dna"])
     coding_end = coding_start + len(protein) * 3
     promoter_start = offset - len(cfg["template_context"]["promoter_dna"])
-    labels = export_identifiers(cfg)
-    record = SeqRecord(Seq(template), id=labels["genbank_locus"], name=labels["genbank_locus"],
-                       description=labels["genbank_definition"])
+    record = SeqRecord(Seq(template), id="YASH_DESIGN3_FINAL", name="Yash_Design3_Final",
+                       description="Yash Design #3 final 30-region revision SEC-antigen-MITD construct in supplied RNA Foundry (PL3092) DNA context")
     record.annotations.update(
         molecule_type="DNA", date=sources["record_date"], data_file_division="SYN",
         source="synthetic construct", organism="synthetic construct",
@@ -146,7 +126,7 @@ def _coordinate_record(template, protein, components, cfg, sources, selected, ar
     add("regulatory", "T7 promoter", promoter_start, offset, regulatory_class="promoter",
         note="Promoter sequence and intended transcription start retained from the supplied PL3092 example.")
     add("mRNA", "Intended vaccine transcript", offset, transcript_end,
-        product="Yash matched-normal design polyantigen mRNA",
+        product="Yash Design #3 final 30-region revision polyantigen mRNA",
         note="Internal known-segment coordinate view; PolyA is unspecified and has no encoded sequence in this view.")
     add("CDS", "SEC-antigens-MITD", coding_start, coding_end + 3,
         product="Yash polyantigen protein with SEC and MITD routing elements",
@@ -176,16 +156,17 @@ def _coordinate_record(template, protein, components, cfg, sources, selected, ar
                          ("region_id", "event_id", "gene", "source", "protein_change",
                           "context_id", "target_mode", "Caris_flags", "somatic_status") if row.get(key))
             notes.append("Source record: selected_regions in annotation-sources.json")
-            notes.append("Research tier: " + row["design_tier"])
-            notes.append("No experimentally measured HLA presentation, T-cell response or clinical safety is established by this annotation.")
             if row["source"] == "SPLICE":
-                require(row.get("patient_RNA_sequence_confirmed") == "True"
-                        and row.get("upstream_observed_stop_codons_excluded") == "True"
-                        and int(row.get("fragment_count", "0")) >= 2,
-                        "Splice antigen lacks complete patient-RNA support in a stop-free annotated upstream frame.")
-                notes.append("Actual patient RNA bases encode this complete 25-aa region in a GENCODE 37 upstream CDS frame, with no observed intervening stop codon.")
-                notes.append("Full-window supporting RNA fragments: " + row["fragment_count"])
-                notes.append("Supporting reference transcripts: " + row["supporting_transcripts"].replace(";", "; "))
+                require(row.get("reference_join_translation_matches") == "True"
+                        and int(row.get("fragment_count", "0")) >= 2
+                        and len(row.get("coding_sequence", "")) == 75
+                        and str(Seq(row["coding_sequence"]).translate()) == part["aa"],
+                        "RNA antigen must match the admitted observed and reference-join translation.")
+                notes.append("Complete patient RNA window passed the recorded GENCODE 37 upstream-frame, normal-coordinate ND, strand and broad self-peptide checks.")
+                notes.append("All 25 amino acids equal reference bases translated across the same proposed join on every recorded path; no additional amino-acid substitutions.")
+                notes.append("Checked RNA window: " + row["window_id"])
+                notes.append("Full-window supporting fragment names: " + row["fragment_count"])
+                notes.append("Sequence evidence does not establish unique repeat placement, splice mechanism or protein presentation.")
         elif kind in ("signal_peptide", "mitd"):
             element = "SEC" if kind == "signal_peptide" else "MITD"
             source = architecture["elements"][element]
@@ -231,9 +212,9 @@ def build_record(before, protein, components, cfg, sources, selected, architectu
     """Return the annotated upstream segment without assigning a 3′ endpoint."""
     record = _coordinate_record(before, protein, components, cfg, sources, selected, architecture)
     offset = len(cfg["template_context"]["prefix_before_transcribed_sequence_dna"])
-    labels = export_identifiers(cfg)
-    record.id = record.name = labels["genbank_locus"]
-    record.description = labels["genbank_definition"]
+    record.id = "YASH_DESIGN3_FINAL_5P"
+    record.name = "Yash_Design3_Final_5P"
+    record.description = "Yash Design #3 final 30-region revision known DNA segment before unspecified PolyA; partial construct"
     record.annotations["comment"].append(
         "PARTIAL CONSTRUCT: only the known upstream sequence is exported. "
         "PolyA length and format, any downstream extension and the template "
@@ -247,7 +228,7 @@ def build_record(before, protein, components, cfg, sources, selected, architectu
             feature.location = SimpleLocation(offset, AfterPosition(len(before)), strand=1)
             feature.qualifiers = {
                 "standard_name": ["Known vaccine transcript segment"],
-                "product": ["Yash Design 4 " + cfg["construct_variant"] + " partial mRNA"],
+                "product": ["Yash Design #3 final 30-region revision partial mRNA"],
                 "note": ["Sequence before unspecified PolyA; not a complete transcript."]}
     return [record]
 

@@ -1,26 +1,37 @@
 {
-  "KCTD19_reassessment": "KCTD19 p.G920R is somatic DNA-supported (134/419 tumour DNA reads, AF 0.318; 49/0 WBC normal REF; clonality unestablished without purity, copy-number and mutant-copy-multiplicity deconvolution) and predicts Class I <=500 nM (RSVSYSILR 36.9 nM HLA-A*33:03), but has 0 coding-strand ('-') and 2 opposite-strand ('+') mutant RNA fragments (0 '-' spliced reads in +-20 kb; AlphaGenome 2 tumour RNA score 0.0024). It entered frozen Isovar solely via unstranded read pooling, whereas 7 other paired-normal somatic DNA missense mutations (AF ~0.31-0.38; clonality unestablished) with 0 coding-strand ALT reads at 1-4x local depth were excluded. Shallow 4-fragment coding-strand REF depth does not prove KCTD19 is unexpressed across all lesions, so KCTD19 is downgraded to somatic DNA-only / unconfirmed coding-RNA watch with an author-proposed SG-04 strand-specific RT-ddPCR and a pre-solved 15-region KCTD19-excised protein alternative with complete cached Class-II context coverage in strand-strict-15/.",
-  "SERPINA1_policy": "Retain as a reserve: S22Y is in the normally cleaved signal peptide and Class I exceeds 500 nM. Conditional Class II scores do not establish presentation of this signal-derived tumor antigen.",
-  "antigen_residues_aa": 388,
-  "clinical_release_ready": false,
-  "core_mutations_by_coding_strand_tier": {
-    "coding_strand_ge2_alt": 12,
-    "single_coding_strand_alt": 2,
-    "zero_coding_strand_alt_dna_only_watch": 1
+  "status": "SELECTION_VERIFIED",
+  "design": "design-4",
+  "regions": 22,
+  "sources": {
+    "MUTATION": 18,
+    "SPLICE": 1,
+    "CTA/SELF": 1,
+    "FUSION": 2
   },
-  "core_policy": "Main research selection: 12 paired-normal somatic mutation candidates with >=2 coding-strand mutant RNA fragments, FES and SYT12 with one each, and KCTD19 with somatic DNA support but unconfirmed coding-RNA expression and clonality. KCTD19 is retained as an unconfirmed research slot; shallow 0/4 coding-strand coverage does not establish biological silence. The in-frame CDH1::NRG1 fusion is an explicit inclusion exception. No RNA-only splice or intentional-self/CTA region is encoded. A separately optimized 15-region protein alternative excludes KCTD19.",
-  "cta_audit_scope": "40 tabulated candidates: 36 codon-supported candidates among ranks 1-84 plus four rejected baseline candidates; not all possible antigens.",
-  "cta_score_ratio_formula": "ag2_testis / (ag2_vital_max + 0.01); arbitrary pseudocount, not a tissue-expression or safety ratio",
-  "fragment_sum_interpretation": "In this 15-mutation selection, 245 pooled ALT fragments decompose into 236 coding-strand + 9 opposite-strand fragments. Pooled Isovar counts require strand interpretation in this inferred fr-firststrand library. Counts are not UMI molecules, tumour-cell coverage, clonality or vaccine efficacy.",
-  "mutation_RNA_ALT_fragment_count_sum": 245,
-  "mutation_coding_strand_RNA_ALT_fragment_count_sum": 236,
-  "mutation_context_fragment_count_sum": 184,
-  "mutation_opposite_strand_RNA_ALT_fragment_count_sum": 9,
-  "panel": "core",
-  "reserve_regions": 8,
-  "selected_regions": 16,
-  "source_counts": {
-    "FUSION": 1,
-    "MUTATION": 15
-  }
+  "added_vs_design3": [
+    "TJP2 p.S886P (REG_ef71940c452b9b68a401)"
+  ],
+  "excluded_vs_design3": [
+    "KCTD19 (MUTATION, AG08)",
+    "F5 (SPLICE, AG19)",
+    "HLA-B (SPLICE, AG20)",
+    "HSF1 (SPLICE, AG21)",
+    "KMT2D (SPLICE, AG23)",
+    "SPATA31A6 (CTA/SELF, AG25)",
+    "LRRC36 (CTA/SELF, AG26)",
+    "YBX2 (CTA/SELF, AG27)",
+    "TEKT5 (CTA/SELF, AG28)"
+  ],
+  "nbpf14_genomic_jumps_verified": 1,
+  "inputs_sha256": {
+    "designs/design-3/selection/selected.tsv": "8c7d3e4fe6aaf80e112aafb36c63e0cd387990c657cb997d5a3549402c8d0110",
+    "designs/design-2/inputs/predictions/mutations/all-ranked-regions.tsv": "c3b271671f60cce87c9cf82e62f0fd3f9ceeda7a2f8787a1c85e5ab8b1bccd57",
+    "data/shared-rna/splicing/reconstruction/patient-windows.jsonl.gz": "b2d962796a1942f974bb61a70952fea6140200bed4773ce03f8d8d98c714e9d2",
+    "designs/community-hxrdxkxvxd/exports/rna-strand-audit.tsv": "8abbdedd56d57fb198d1c1a79a653af8b9ba94ce00fc7b6c242ee40c4c419c1e",
+    "designs/design-3-read-audit/outputs/paired-mutation-rna-audit.tsv": "c5adc4aadc347e2b1a7ac5f69862c036464088792b935d9915fc81538abd1346",
+    "designs/design-3-read-audit/outputs/cta-gdna-and-gtex-audit.tsv": "962cd2e7b51331364a568e3cf62ada3ad51d9abbc130b3bbe8e940ef1de143d7",
+    "designs/design-3-read-audit/outputs/splice-top5-read-audit.tsv": "7ca1d05564f4b5b8d49ec759263c6d041d350c3fd781e07a1973db96b6b273a3"
+  },
+  "new_raw_read_processing": false,
+  "new_model_inference": false
 }

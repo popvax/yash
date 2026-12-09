@@ -1,8 +1,8 @@
 ----------
-***folding: iteration=1; current_run=20; best_run=20
-*folding: target already met; longest paired-bracket run=14
+***folding: iteration=1; current_run=17; best_run=17
+folding: iteration=10; current_run=23; best_run=16
+*folding: target already met; longest paired-bracket run=13
 ******
-post_repair: converged at step=2; longest_paired_bracket_run=13; repeated_12nt=0
-Coding DNA generated: 1521 nt
-{"codon_distribution_error": 0.20109512462109444, "fold_cache": {"hits": 6, "misses": 9, "maxsize": 1024, "currsize": 9}, "seed": 0}
+Coding DNA generated: 2019 nt
+{"codon_distribution_error": 0.10012872257079021, "fold_cache": {"hits": 20, "misses": 21, "maxsize": 1024, "currsize": 21}, "seed": 0}
 END

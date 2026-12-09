@@ -1,0 +1,87 @@
+{
+  "design": "design-4",
+  "protein_length_aa": 673,
+  "protein_sha256": "cb5c72c89a7fd0ea47702f27af43634af1075a057e76c523097b87dfa0b53cee",
+  "antigen_regions": 22,
+  "inserted_linker_aa": 42,
+  "rejected_hydrophobic_internal_options": 0,
+  "solver": {
+    "solver": "SciPy HiGHS MILP (exact lazy subtour elimination)",
+    "objectives": [
+      "minimise count rank <=0.5%",
+      "minimise count rank <=2%",
+      "maximise worst junction percentile rank",
+      "minimise inserted linker residues"
+    ],
+    "phases": [
+      {
+        "objective": "strong_count",
+        "status": "OPTIMAL",
+        "value": 0,
+        "bound": 0,
+        "subtour_iters": 11,
+        "seconds": 0.11
+      },
+      {
+        "objective": "mild_count",
+        "status": "OPTIMAL",
+        "value": 28,
+        "bound": 28,
+        "subtour_iters": 12,
+        "seconds": 0.19
+      },
+      {
+        "objective": "worst_rank_ordinal",
+        "status": "OPTIMAL",
+        "value": 67,
+        "bound": 67,
+        "min_rank_value": 0.5116719888811424,
+        "bsearch_steps": 9,
+        "seconds": 0.07
+      },
+      {
+        "objective": "added_residues",
+        "status": "OPTIMAL",
+        "value": 42,
+        "bound": 42,
+        "subtour_iters": 3,
+        "seconds": 0.13
+      }
+    ],
+    "all_phases_proven_optimal": true,
+    "considered_options": 5566,
+    "nondominated_options": 615,
+    "subtour_cuts_added": 68,
+    "objective_tuple": [
+      0,
+      28,
+      -0.5116719888811424,
+      42
+    ]
+  },
+  "hydrophobicity": {
+    "policy": {
+      "id": "kyte_doolittle_19_gt_1_6",
+      "scale": "Kyte\u2013Doolittle (1982)",
+      "window_aa": 19,
+      "weighting": "uniform; no edge padding",
+      "exclude_mean_strictly_greater_than": 1.6,
+      "coordinates": "zero based, end exclusive",
+      "scale_source": "https://web.expasy.org/protscale/pscale/Hydropath.Doolittle.html",
+      "method_source": "https://doi.org/10.1016/0022-2836(82)90515-0",
+      "scope": "Construct-compatibility heuristic, not proof of membrane insertion or its absence."
+    },
+    "status": "PASS",
+    "protein_length_aa": 673,
+    "windows_scanned": 655,
+    "antigen_linker_windows": 574,
+    "unexpected_high_windows": 0,
+    "max_antigen_linker_mean_kd": 0.868421052631579,
+    "high_window_classifications": {
+      "ROUTING_BOUNDARY_REVIEW": 9,
+      "INTENTIONAL_ROUTING_DOMAIN": 10
+    },
+    "routing_boundary_policy": "Report all unmasked scores; SEC/MITD overlaps are not excluded. This does not validate boundary topology.",
+    "all_antigen_regions_individually_pass": true
+  }
+}

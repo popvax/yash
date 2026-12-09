@@ -1,0 +1,9 @@
+{
+  "antigens": 22,
+  "antigens_pres_le_2pct": 22,
+  "antigens_pres_le_0p5pct": 14,
+  "antigens_with_hla_ab_pres_le_2pct": 18,
+  "antigens_hla_c_only_pres_le_2pct": 4,
+  "antigens_best_pres_on_hla_c": 14,
+  "antigens_best_pres_on_hla_ab": 8
+}

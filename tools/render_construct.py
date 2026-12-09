@@ -8,7 +8,7 @@ import argparse
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description='Render the recorded RNA architecture as a two-row PNG (requires Pillow).')
-parser.add_argument('--design',default='design-3',choices=['initial','design-2','design-3'])
+parser.add_argument('--design',default='design-4',choices=['initial','design-2','design-3','design-4'])
 parser.add_argument('--font',type=Path,help='Serif TTF/OTF file; otherwise use Georgia or DejaVu Serif when available')
 args=parser.parse_args()
 DESIGN=ROOT/'designs'/args.design
@@ -57,7 +57,7 @@ nt_lengths={kind:sum(int(p['length_nt'] or 0) for p in rna if p['kind']==kind) f
 assert rna[-1]['kind']=='polyA_unspecified' and not rna[-1]['length_nt']
 
 # Two left-to-right rows, joined by a neutral continuation line.
-text(26,27,'Lead candidate' if args.design=='design-3' else args.design.replace('design-','Design #'),56,kind='regular',anchor='la')
+text(26,27,'Lead candidate' if args.design=='design-4' else args.design.replace('design-','Design #'),56,kind='regular',anchor='la')
 text(1254,50,f'{sum(lengths.values())}-amino-acid protein',27,MUTED,anchor='ra')
 cy1,cy2=178,414
 for start,end in [(250,285),(435,495)]:line([(start,cy1),(end,cy1)],LINE,2.5)

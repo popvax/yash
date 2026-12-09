@@ -6,9 +6,9 @@ In January 2025, 32-year-old Yashdeep Bindal was diagnosed with stage IV pancrea
 
 At the RNA Foundry, we are developing a personalized cancer vaccine for Yash. We’re sharing his tumour DNA, tumour RNA, matched-normal DNA and vaccine designs so that other researchers can help refine the work.
 
-![Lead candidate, shown over two rows: 5′ UTR, SEC, 30 antigen regions and linkers, MITD, stop codons, 3′ UTR and unspecified PolyA; the encoded protein is 885 amino acids.](designs/design-3/preview.png)
+![Lead candidate, shown over two rows: 5′ UTR, SEC, 22 antigen regions and linkers, MITD, stop codons, 3′ UTR and unspecified PolyA; the encoded protein is 673 amino acids.](designs/design-4/preview.png)
 
-**[Get the data](data/README.md) · [See the lead design](designs/design-3/README.md) · [Run the code](docs/usage.md) · [Contribute](CONTRIBUTING.md)**
+**[Get the data](data/README.md) · [See the lead design](designs/design-4/README.md) · [Run the code](docs/usage.md) · [Contribute](CONTRIBUTING.md)**
 
 ## Data
 
@@ -35,15 +35,15 @@ The [data guide](data/README.md) describes each dataset, sample and reference sc
 
 ## See the lead design
 
-**[Design #3](designs/design-3/README.md) is the lead design:** 30 antigen regions in an 885-aa protein, using tumour DNA and RNA, matched-normal white-blood-cell DNA and Guardant plasma findings.
+**[Design #4](designs/design-4/README.md) is the lead design:** 22 antigen regions in a 673-aa protein, refining Design #3 with the verified community audit findings from PRs #8, #9, and #12.
 
-It contains 13 paired-DNA/RNA mutation regions, five reference-derived Guardant mutation hypotheses, five splice regions, five CTA/self regions and two CDH1::NRG1 fusion hypotheses. H2BC12 is included with expression left missing. Class-I presentation and CapHLA class-II predictions are annotations; selection and assembly remain affinity-based.
+It contains 13 paired-DNA/RNA coding-strand-confirmed mutation regions (including H2BC12 with expression left missing and rescued TJP2 p.S886P; excluding KCTD19 with 0/2 coding-strand RNA), five reference-derived Guardant plasma VUS hypotheses, one canonical single-jump read-verified splice region (NBPF14), one spliced sense-strand GTEx-v10-cleared CTA/self region (PRAME) and two CDH1::NRG1 fusion hypotheses.
 
-- [Explore the lead candidate](https://rnafoundry.com/yash/#vaccine) · [selected antigens](designs/design-3/selection/selected.tsv) · [methods](designs/design-3/methods.md).
-- [Protein](designs/design-3/construct/protein/cassette.fasta) · [antigen order](designs/design-3/construct/protein/antigen-order.tsv).
-- [Known RNA segment](designs/design-3/construct/mrna/mrna-segments.fasta) · [coding DNA](designs/design-3/construct/mrna/cds.fasta) · [annotated DNA segment](designs/design-3/construct/mrna/template-segments.gb).
+- [Selected antigens](designs/design-4/selection/selected.tsv) · [selection audit](designs/design-4/selection/audit.tsv) · [methods](designs/design-4/methods.md) · [in-cassette antigen QC](designs/design-4/review/antigen-qc.tsv).
+- [Protein](designs/design-4/construct/protein/cassette.fasta) · [antigen order](designs/design-4/construct/protein/antigen-order.tsv).
+- [Known RNA segment](designs/design-4/construct/mrna/mrna-segments.fasta) · [coding DNA](designs/design-4/construct/mrna/cds.fasta) · [annotated DNA segment](designs/design-4/construct/mrna/template-segments.gb).
 
-PolyA and any downstream extension are unspecified; nucleotide files contain the known segments. Earlier [Design #2](designs/design-2/README.md), which uses matched-normal DNA, and [Design #1](designs/initial/README.md), generated without it, remain available for comparison.
+PolyA and any downstream extension are unspecified; nucleotide files contain the known segments. Earlier [Design #3](designs/design-3/README.md), [Design #2](designs/design-2/README.md) and [Design #1](designs/initial/README.md) remain available for comparison, alongside the merged community audits in [designs/README.md](designs/README.md).
 
 ## Verify and reproduce
 

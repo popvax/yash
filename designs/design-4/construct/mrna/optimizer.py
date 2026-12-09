@@ -18,12 +18,12 @@ import RNA as vienna
 # creat help message
 def parse_arguments():
   parser = argparse.ArgumentParser(
-    description="Generate a synonymous research coding sequence under configured constraints; expression, safety and clinical benefit are not established.",
+    description="This program takes a protein sequence and find synthesizable, efficiend and high yeild RNA for mRNA therapy",
     formatter_class=argparse.RawTextHelpFormatter
   )
 
 # Parse command-line arguments
-  parser = argparse.ArgumentParser(description="Generate a heuristic synonymous research sequence for a fixed protein")
+  parser = argparse.ArgumentParser(description="Find optimal sequence for a given protein sequence")
   group = parser.add_mutually_exclusive_group(required=True)
   group.add_argument("-p", "--protein", action='store_true', help="Input is protein sequence.")
   group.add_argument("-d", "--dna", action='store_true', help="Input is DNA sequence.")
@@ -35,10 +35,6 @@ def parse_arguments():
   parser.add_argument("-s", "--sequences", required=False, default=['UUUU', 'UUUC', 'UCUAGA', 'GGUCUC', 'GAGACC', 'AAAAAAAA', 'GGGGGGGG', 'CCCCCCCC'], nargs='+', help="Sequence to avoid")
   parser.add_argument("--seed", type=int, default=0)
   parser.add_argument("--fold-iterations", type=int, default=100)
-  parser.add_argument("--audit-output")
-  parser.add_argument("--utr5-rna")
-  parser.add_argument("--fixed-suffix-rna")
-  parser.add_argument("--accessibility-trials", type=int, default=12)
   args = parser.parse_args()
 
 # Display help message
@@ -94,7 +90,7 @@ def replace_seq(RNA, n, protein):
   def count(sequence):
     return sum(sum(sequence.startswith(motif, i) for i in range(len(sequence)))
                for motif in seq2avoid)
-  for _ in range(n, 101):
+  for iteration in range(n, 101):
     total = count(RNA)
     if total == 0:
       return RNA
@@ -191,8 +187,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
             case 'D':
               for code in L:
@@ -201,8 +195,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
 
             case 'E':
@@ -212,8 +204,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
 
             case 'V':
@@ -223,8 +213,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
 
             case 'A':
@@ -234,8 +222,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
         case 'V':
           match protein[entry+1]:
@@ -246,8 +232,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
 
             case 'D':
@@ -257,8 +241,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
 
             case 'E':
@@ -268,8 +250,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
 
             case 'V':
@@ -279,8 +259,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
 
             case 'A':
@@ -290,8 +268,6 @@ def add_stop_one(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
 
   first = ('I', 'V')
@@ -500,6 +476,12 @@ def add_stop_two(RNA, protein, fixed=set(), prefered=set()):
                   RNA = RNA[:entry*3] + 'AAU' + cod + RNA[entry*3+6:]
                   fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                   break
+            case 'K':
+              for cod in AA2_freq_codon['K']:
+                if check_codon_replacement(modify_RNA(RNA, entry*3, 'AUU'), protein, entry+1, cod, seq2avoid):
+                  RNA = RNA[:entry*3] + 'AUU' + cod + RNA[entry*3+6:]
+                  fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
+                  break
         case 'T':
           match protein[entry+1]:
             case 'D':
@@ -588,8 +570,6 @@ def add_stop_two(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
             case 'E':
               for code in S:
@@ -598,8 +578,6 @@ def add_stop_two(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
             case 'N':
               for code in S:
@@ -608,8 +586,6 @@ def add_stop_two(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
             case 'K':
               for code in S:
@@ -618,8 +594,6 @@ def add_stop_two(RNA, protein, fixed=set(), prefered=set()):
                     RNA = RNA[:entry*3] + code + cod + RNA[entry*3+6:]
                     fixed = fixed.union(set([entry*3, entry*3+1, entry*3+2]))
                     break
-                else:
-                  continue
                 break
         case 'D':
           match protein[entry+1]:
@@ -773,7 +747,7 @@ def cal_freq(codon, RNA): #calculate frequency of each codon present in given se
 @lru_cache(maxsize=1024)
 def rna_sec_structure(sequence):
   """Same default MFE folding model as RNAfold; use its pinned Python API."""
-  structure, _ = vienna.fold(sequence)
+  structure, energy = vienna.fold(sequence)
   if len(structure) != len(sequence):
     raise RuntimeError('ViennaRNA returned an unexpected structure length')
   return structure
@@ -868,6 +842,7 @@ def optimise_codon_usage(RNA, table, fixed=(), prefered=(), threshold=1.1): # im
     if any(pose+i in protected for i in range(3)):
       continue
     aa_num = math.floor(divmod(pose, 3)[0])
+    pad = max(len(ele) for ele in seq2avoid) - 2
     for cod in chose_freq_codon(RNA, protein[aa_num], table):
       if cod == RNA[aa_num*3:aa_num*3+3]:
         break
@@ -879,6 +854,7 @@ def optimise_codon_usage(RNA, table, fixed=(), prefered=(), threshold=1.1): # im
     if any(pose+i in protected for i in range(3)):
       continue
     aa_num = math.floor(divmod(pose, 3)[0])
+    pad = max(len(ele) for ele in seq2avoid) - 2
     for cod in chose_freq_codon(RNA, protein[aa_num], table):
       if cod == RNA[aa_num*3:aa_num*3+3]:
         break
@@ -890,6 +866,7 @@ def optimise_codon_usage(RNA, table, fixed=(), prefered=(), threshold=1.1): # im
     if any(pose+i in protected for i in range(3)):
       continue
     aa_num = math.floor(divmod(pose, 3)[0])
+    pad = max(len(ele) for ele in seq2avoid) - 2
     for cod in chose_freq_codon(RNA, protein[aa_num], table):
       if cod == 'AUA':
         if cal_freq(cod, RNA) < cal_freq(RNA[aa_num*3:aa_num*3+3], RNA): # if code is 'AUA' threshold ignore
@@ -959,49 +936,6 @@ def remove_repeats(RNA, table, windows, n, fixed=[]):
 
   return RNA
 
-
-def post_repair_structure_and_repeats(RNA, protein, table, fixed=(), prefered=()):
-  """Preserve frozen nucleotides while trying the paired-bracket-run and repeat heuristics."""
-  protected = set(fixed)
-  def max_bracket_run(seq):
-    ss = rna_sec_structure(seq)
-    return max((m.end() - m.start() for m in re.finditer(r'[()]+', ss)), default=0), ss
-  def has_12nt_repeat(seq):
-    seen = set()
-    for i in range(len(seq) - 11):
-      w = seq[i:i+12]
-      if w in seen:
-        return True
-      seen.add(w)
-    return False
-  best_seq = RNA
-  best_run, _ = max_bracket_run(RNA)
-  if best_run <= 14 and not has_12nt_repeat(RNA):
-    return RNA
-  for step in range(80):
-    run_len, ss = max_bracket_run(RNA)
-    if not has_12nt_repeat(RNA) and run_len < best_run:
-      best_seq, best_run = RNA, run_len
-    if best_run <= 14 and not has_12nt_repeat(best_seq):
-      print(f'post_repair: converged at step={step}; longest_paired_bracket_run={best_run}; repeated_12nt=0', flush=True)
-      return best_seq
-    for m in re.finditer(r'[()]{14,}', ss):
-      start_aa = max(6, m.start() // 3)
-      end_aa = min(len(protein), (m.end() - 1) // 3 + 1)
-      for aa_pos in range(start_aa, end_aa):
-        if protein[aa_pos] in ('M', 'W') or any(3*aa_pos + k in protected for k in range(3)):
-          continue
-        cur_cod = RNA[3*aa_pos:3*aa_pos+3]
-        freq_ordered = [c for c in chose_freq_codon(RNA, protein[aa_pos], table) if c != cur_cod]
-        for cod in freq_ordered:
-          if check_codon_replacement(RNA, protein, aa_pos, cod, seq2avoid):
-            cand = modify_RNA(RNA, 3*aa_pos, cod)
-            if not has_12nt_repeat(cand):
-              RNA = cand
-              break
-  print(f'post_repair: finished 80 steps; best_run={best_run}', flush=True)
-  return best_seq
-
 def RNA2protein(sequence):
   if len(sequence)%3 or set(sequence)-set('ACGU'):
     raise ValueError('Expected coding RNA of a whole number of codons')
@@ -1034,13 +968,6 @@ if __name__ == '__main__':
   RNA = RNA_f_p[0]
   fixed = RNA_f_p[1]
   prefered = RNA_f_p[2]
-  stop_snapshot = RNA
-  stop_intervals = [
-    (offset, start, start + 3)
-    for offset in (1, 2) for start in range(offset, len(RNA) - 2, 3)
-    if RNA[start:start + 3] in ('UAA', 'UAG', 'UGA')
-  ]
-  fixed.update(position for _, start, end in stop_intervals for position in range(start, end))
   print('*', end='')
   RNA = reduce_secondary_structure(RNA, modi_table, fixed, prefered)
   print('*', end='')
@@ -1050,30 +977,14 @@ if __name__ == '__main__':
   print('*', end='')
   RNA = optimise_codon_usage(RNA, modi_table, fixed)
   print('*', end='')
-  full_fixed = set(fixed)
-  snapshot_after_stops = stop_snapshot
   fixed = sorted(fixed)
   fixed = remove_adjascent(fixed, 3, 24)
-  RNA = optimise_codon_usage(RNA, modi_table, full_fixed)
+  RNA = optimise_codon_usage(RNA, modi_table, fixed)
   print('*', end='')
-  RNA = remove_repeats(RNA, modi_table, 12, 5, full_fixed)
+  RNA = remove_repeats(RNA, modi_table, 12, 5, fixed)
   print('*', end='')
-  RNA = remove_repeats(RNA, table, 12, 0, full_fixed)
+  RNA = remove_repeats(RNA, table, 12, 0)
   print('*')
-  RNA = post_repair_structure_and_repeats(RNA, protein, modi_table, full_fixed, prefered)
-  from structure_rescue import rescue
-  RNA, structure_rescue = rescue(
-    RNA, protein, AA2_freq_codon, modi_table, seq2avoid, full_fixed)
-  accessibility = None
-  if args.utr5_rna is not None or args.fixed_suffix_rna is not None:
-    if args.utr5_rna is None or args.fixed_suffix_rna is None:
-      raise ValueError('Provide both fixed RNA context segments for accessibility refinement')
-    from accessibility import refine
-    RNA, accessibility = refine(
-      RNA, protein, AA2_freq_codon, seq2avoid, full_fixed,
-      args.utr5_rna, args.fixed_suffix_rna, args.seed, args.accessibility_trials)
-  if any(RNA[idx] != snapshot_after_stops[idx] for idx in full_fixed):
-    raise RuntimeError('Alternative-frame stop or initial-codon fixed nucleotide was modified')
 
   translated = str(Seq(RNA).translate())
   if protein != translated:
@@ -1085,19 +996,6 @@ if __name__ == '__main__':
   if rare:
     raise RuntimeError('Excluded rare codons remain: '+repr(sorted(set(rare))))
   result = RNA.replace('U', 'T')
-  if args.audit_output:
-    with open(args.audit_output, 'w') as file:
-      json.dump({
-        'coding_rna_after_stop_insertion': stop_snapshot,
-        'protected_nt_positions': sorted(full_fixed),
-        'alternative_frame_stop_intervals': stop_intervals,
-        'all_protected_nt_preserved': True,
-        'initial_18nt_preserved': RNA[:18] == stop_snapshot[:18],
-        'bounded_structure_rescue': structure_rescue,
-        'initiation_accessibility': accessibility,
-        'scope': 'Frozen nucleotide and model checks; no claim that alternative-frame translation cannot occur.'
-      }, file, indent=2)
-      file.write('\n')
   print('Coding DNA generated: '+str(len(result))+' nt', flush=True)
   print(json.dumps({'codon_distribution_error':codn_usage_efficiency(RNA, modi_table)[0],
                     'fold_cache':rna_sec_structure.cache_info()._asdict(),

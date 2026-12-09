@@ -1,0 +1,16 @@
+{
+  "mhcflurry_version": "2.3.14",
+  "model_dir": "/home/ubuntu/cancer/vaccine/pipeline/.mhc_models/models_class1_presentation/models",
+  "unique_peptides": 2402,
+  "alleles": [
+    "HLA-A*01:01",
+    "HLA-A*33:03",
+    "HLA-B*08:01",
+    "HLA-B*15:08",
+    "HLA-C*01:02",
+    "HLA-C*07:02"
+  ],
+  "total_rows": 14412,
+  "elapsed_seconds": 1.33,
+  "output_sha256": "b20cd55f4af8b48cad1700d62a5534a65425db13363f62c4782deef70b2d8670"
+}

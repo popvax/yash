@@ -1,8 +1,8 @@
-LOCUS       YASH_D4_MAIN16          3605 bp    DNA              SYN 12-NOV-2026
-DEFINITION  Yash Design 4 MAIN16 known DNA segment before unspecified PolyA;
-            partial research construct.
-ACCESSION   YASH_D4_MAIN16
-VERSION     YASH_D4_MAIN16
+LOCUS       Yash_Design3_Final_5P   4103 bp    DNA              SYN 09-DEC-2026
+DEFINITION  Yash Design #3 final 30-region revision known DNA segment before
+            unspecified PolyA; partial construct.
+ACCESSION   YASH_DESIGN3_FINAL_5P
+VERSION     YASH_DESIGN3_FINAL_5P
 KEYWORDS    .
 SOURCE      synthetic construct
   ORGANISM  synthetic construct
@@ -23,7 +23,7 @@ COMMENT     Local design identifier, not an assigned INSDC accession.
             boundary depend on the final architecture and are unspecified. No
             complete RNA/template sequence or total length is assigned.
 FEATURES             Location/Qualifiers
-     source          1..3605
+     source          1..4103
                      /organism="synthetic construct"
                      /mol_type="other DNA"
                      /note="Known upstream DNA segment only. PolyA and any
@@ -78,9 +78,10 @@ FEATURES             Location/Qualifiers
                      /regulatory_class="promoter"
                      /note="Promoter sequence and intended transcription start
                      retained from the supplied PL3092 example."
-     mRNA            1942..>3605
+     mRNA            1942..>4103
                      /standard_name="Known vaccine transcript segment"
-                     /product="Yash Design 4 MAIN16 partial mRNA"
+                     /product="Yash Design #3 final 30-region revision partial
+                     mRNA"
                      /note="Sequence before unspecified PolyA; not a complete
                      transcript."
      5'UTR           1942..2004
@@ -90,19 +91,22 @@ FEATURES             Location/Qualifiers
                      /note="component_kind=5UTR_Kozak"
                      /note="63 nt retained from PL3092; the downstream AUG
                      belongs to the CDS."
-     CDS             2005..3528
+     CDS             2005..4026
                      /standard_name="SEC-antigens-MITD"
                      /product="Yash polyantigen protein with SEC and MITD
                      routing elements"
-                     /translation="MRVMAPRTLILLLSGALALTETWACSGLLPGELAKHAVSKGTKAV
-                     TKYTSAKTWEGCDWRFARSNELTRHYRKHTGAGGGRGDNVGHVIIGLSASGMGTTHWNQ
-                     GGGGGHENLNFMAIGFTAGSVTLNKGDITREPPFGSKVREHPCVESMKDKRVERSGGGR
-                     RLRERAEQESAWQLQLAQEAAQKRGGGGMGRQKELVSRYGEMLHIRYRLLRQAGGGGDM
-                     PVERILEAELSVEPKTETYVEANGGGPSPEPIYNSEGKQLNTREFRTRKKLGGLLIQRG
-                     LSRSVSYSILRKYLQEDGGGSIELQATDGHDRSLTSCSIINSGKIGGGTVMAPNLFLHQ
-                     GWPPKLPKGKEKQLSTYTALIIATDNATSTSTTGTSHLVGGIQHQQGEAVWVPEGKMEG
-                     MDDDPEDGGLPALTNTHHELLLDVEFKPLAPDGVGGGEQCWAYEPGQWPSFSGIVGIVA
-                     GLAVLAVVVIGAVVATVMCRRKSSGGKGGSYSQAASSDSAQGSDVSLTA"
+                     /translation="MRVMAPRTLILLLSGALALTETWACSLPALTNTHHELLLDVEFKP
+                     LAPDGVGGGGSEPDTFMEQKITYIYIHHWDKPSCKMGGSIELQATDGHDRSLTSCSIIN
+                     SGKIIQHQQGEAVWVPEGKMEGMDDDPEDPPATPSSMDVNSQQLVGGSQAFYQRGGGIN
+                     QEKKMFRIRNKSYIDRDSEYLLQGLLPGELAKHAVSKGTKAVTKYTSAKGGGGSQEQLA
+                     EGCRLAQHLVQKLSPGKVAIGTVMAPNLFLHQGWPPKLPKGKEKQLNPFSFQSDVYSYS
+                     IVLYELMTGELPGEPPFGSKVREHPCVESMKDKRVERSGRRLRERAEQESAWQLQLAQE
+                     AAQKRGGGNLRIIRGTKLYEVRYALAIFLNYRKGGGGARDHVLPIDYYFSPQKTCLICG
+                     DEAGGMGRQKELVSRYGEMLHIRYRLLRQAGTWEGCDWRFARSNELTRHYRKHTGAGGG
+                     RGDNVGHVIIGLSASGMGTTHWNQGGGGHENLNFMAIGFTAGSVTLNKGDITRGSYEDI
+                     HGTLHLERLAYLHARLRELLGGGDMPVERILEAELSVEPKTETYVEANGGPSPEPIYNS
+                     EGKQLNTREFRTRKKLSTYTALIIATDNATSTSTTGTSHLVGIVGIVAGLAVLAVVVIG
+                     AVVATVMCRRKSSGGKGGSYSQAASSDSAQGSDVSLTA"
                      /codon_start=1
                      /transl_table=1
                      /note="Includes the first stop codon. The two additional
@@ -133,327 +137,476 @@ FEATURES             Location/Qualifiers
                      measured in this construct."
                      /note="Encoded protein coordinates: 1..26 (1-based
                      inclusive)."
-     misc_feature    2083..2085
-                     /standard_name="Join 01: G"
+     misc_feature    2082^2083
+                     /standard_name="Join 01: direct"
                      /note="component_index=2"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: G"
-                     /note="Encoded protein coordinates: 27..27 (1-based
-                     inclusive)."
-     misc_feature    2086..2160
-                     /standard_name="AG13 | H2BC12 p.E114K | mutation"
-                     /note="component_index=3"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_e3aa30c984295df98692"
-                     /note="event_id= mn_chr6_27146459_C_T"
-                     /note="gene= H2BC12"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.E114K"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 28..52 (1-based
-                     inclusive)."
-     misc_feature    2160^2161
-                     /standard_name="Join 02: direct"
-                     /note="component_index=4"
                      /note="component_kind=linker"
                      /note="Direct join; zero inserted nucleotides. The caret
                      marks a boundary."
-     misc_feature    2161..2235
-                     /standard_name="AG01 | KLF5 p.D418N | mutation"
-                     /note="component_index=5"
+     misc_feature    2083..2157
+                     /standard_name="AG05 | HSPG2 p.R3952L | mutation"
+                     /note="component_index=3"
                      /note="component_kind=antigen"
-                     /note="region_id= REG_e16d2a87273645d8d7b4"
-                     /note="event_id= mn_chr13_73075764_G_A"
-                     /note="gene= KLF5"
+                     /note="region_id= REG_9954d136ed6d4ba9f759"
+                     /note="event_id= mn_chr1_21829520_C_A"
+                     /note="gene= HSPG2"
                      /note="source= MUTATION"
-                     /note="protein_change= p.D418N"
-                     /note="target_mode= mutant_residue"
+                     /note="protein_change= p.R3952L"
                      /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
                      /note="Source record: selected_regions in
                      annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 53..77 (1-based
+                     /note="Encoded protein coordinates: 27..51 (1-based
                      inclusive)."
-     misc_feature    2236..2241
+     misc_feature    2158..2172
+                     /standard_name="Join 02: GGGGS"
+                     /note="component_index=4"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: GGGGS"
+                     /note="Encoded protein coordinates: 52..56 (1-based
+                     inclusive)."
+     misc_feature    2173..2247
+                     /standard_name="AG21 | CDH1::NRG1 | fusion"
+                     /note="component_index=5"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_98875bfa1d09b7fab791"
+                     /note="event_id=
+                     CDH1--NRG1|chr16:68815759:+|chr8:32727949:+"
+                     /note="gene= CDH1--NRG1"
+                     /note="source= FUSION"
+                     /note="context_id= FUSION_fb90312fd7939f6"
+                     /note="target_mode= frameshift_tail"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 57..81 (1-based
+                     inclusive)."
+     misc_feature    2248..2253
                      /standard_name="Join 03: GG"
                      /note="component_index=6"
                      /note="component_kind=linker"
                      /note="Encoded linker: GG"
-                     /note="Encoded protein coordinates: 78..79 (1-based
+                     /note="Encoded protein coordinates: 82..83 (1-based
                      inclusive)."
-     misc_feature    2242..2316
-                     /standard_name="AG12 | SYT12 p.P391L | mutation"
-                     /note="component_index=7"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_f93fe5a69c414329a31d"
-                     /note="event_id= mn_chr11_67048663_C_T"
-                     /note="gene= SYT12"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.P391L"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier:
-                     somatic-single-coding-fragment-low-depth"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 80..104 (1-based
-                     inclusive)."
-     misc_feature    2317..2331
-                     /standard_name="Join 04: GGGGG"
-                     /note="component_index=8"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GGGGG"
-                     /note="Encoded protein coordinates: 105..109 (1-based
-                     inclusive)."
-     misc_feature    2332..2406
-                     /standard_name="AG09 | VPS11 p.D151A | mutation"
-                     /note="component_index=9"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_7bb9945d495d7fb8ce3f"
-                     /note="event_id= mn_chr11_119070243_A_C"
-                     /note="gene= VPS11"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.D151A"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 110..134 (1-based
-                     inclusive)."
-     misc_feature    2406^2407
-                     /standard_name="Join 05: direct"
-                     /note="component_index=10"
-                     /note="component_kind=linker"
-                     /note="Direct join; zero inserted nucleotides. The caret
-                     marks a boundary."
-     misc_feature    2407..2481
-                     /standard_name="AG06 | TGFBR2 p.N515fs | mutation"
-                     /note="component_index=11"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_f4ca2bba236d14d54d3f"
-                     /note="event_id= mn_chr3_30688454_C_CA"
-                     /note="gene= TGFBR2"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.N515fs"
-                     /note="target_mode= frameshift_tail"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 135..159 (1-based
-                     inclusive)."
-     misc_feature    2482..2490
-                     /standard_name="Join 06: GGG"
-                     /note="component_index=12"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GGG"
-                     /note="Encoded protein coordinates: 160..162 (1-based
-                     inclusive)."
-     misc_feature    2491..2565
-                     /standard_name="AG11 | PLEC p.R2171W | mutation"
-                     /note="component_index=13"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_f0a90a31c4c6e8899224"
-                     /note="event_id= mn_chr8_143923829_G_A"
-                     /note="gene= PLEC"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.R2171W"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 163..187 (1-based
-                     inclusive)."
-     misc_feature    2566..2577
-                     /standard_name="Join 07: GGGG"
-                     /note="component_index=14"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GGGG"
-                     /note="Encoded protein coordinates: 188..191 (1-based
-                     inclusive)."
-     misc_feature    2578..2652
-                     /standard_name="AG03 | AQP3 p.C11Y | mutation"
-                     /note="component_index=15"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_c310fc71d7b0fb823535"
-                     /note="event_id= mn_chr9_33447499_C_T"
-                     /note="gene= AQP3"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.C11Y"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 192..216 (1-based
-                     inclusive)."
-     misc_feature    2653..2664
-                     /standard_name="Join 08: GGGG"
-                     /note="component_index=16"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GGGG"
-                     /note="Encoded protein coordinates: 217..220 (1-based
-                     inclusive)."
-     misc_feature    2665..2739
-                     /standard_name="AG04 | RXRA p.A241S | mutation"
-                     /note="component_index=17"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_8687690f602539a7060e"
-                     /note="event_id= mn_chr9_134417268_G_T"
-                     /note="gene= RXRA"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.A241S"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 221..245 (1-based
-                     inclusive)."
-     misc_feature    2740..2748
-                     /standard_name="Join 09: GGG"
-                     /note="component_index=18"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GGG"
-                     /note="Encoded protein coordinates: 246..248 (1-based
-                     inclusive)."
-     misc_feature    2749..2823
-                     /standard_name="AG02 | SF1 p.R218Q | mutation"
-                     /note="component_index=19"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_1dfce9e906fa21c20196"
-                     /note="event_id= mn_chr11_64770367_C_T"
-                     /note="gene= SF1"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.R218Q"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 249..273 (1-based
-                     inclusive)."
-     misc_feature    2824..2829
-                     /standard_name="Join 10: GG"
-                     /note="component_index=20"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GG"
-                     /note="Encoded protein coordinates: 274..275 (1-based
-                     inclusive)."
-     misc_feature    2830..2898
-                     /standard_name="AG08 | KCTD19 p.G920R | mutation"
-                     /note="component_index=21"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_6c716df1b65d721ee904"
-                     /note="event_id= mn_chr16_67289592_C_T"
-                     /note="gene= KCTD19"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.G920R"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier:
-                     somatic-dna-only-opposite-strand-rna-watch"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 276..298 (1-based
-                     inclusive)."
-     misc_feature    2899..2907
-                     /standard_name="Join 11: GGG"
-                     /note="component_index=22"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GGG"
-                     /note="Encoded protein coordinates: 299..301 (1-based
-                     inclusive)."
-     misc_feature    2908..2982
+     misc_feature    2254..2328
                      /standard_name="AG07 | PPIC p.P187S | mutation"
-                     /note="component_index=23"
+                     /note="component_index=7"
                      /note="component_kind=antigen"
                      /note="region_id= REG_e6aeb364b2cc7e909162"
                      /note="event_id= mn_chr5_123023955_G_A"
                      /note="gene= PPIC"
                      /note="source= MUTATION"
                      /note="protein_change= p.P187S"
-                     /note="target_mode= mutant_residue"
                      /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
                      /note="Source record: selected_regions in
                      annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 302..326 (1-based
+                     /note="Encoded protein coordinates: 84..108 (1-based
                      inclusive)."
-     misc_feature    2983..2991
-                     /standard_name="Join 12: GGG"
-                     /note="component_index=24"
+     misc_feature    2328^2329
+                     /standard_name="Join 04: direct"
+                     /note="component_index=8"
+                     /note="component_kind=linker"
+                     /note="Direct join; zero inserted nucleotides. The caret
+                     marks a boundary."
+     misc_feature    2329..2403
+                     /standard_name="AG13 | TJP2 p.S886P | mutation"
+                     /note="component_index=9"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_ef71940c452b9b68a401"
+                     /note="event_id= mn_chr9_69246779_T_C"
+                     /note="gene= TJP2"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.S886P"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 109..133 (1-based
+                     inclusive)."
+     misc_feature    2403^2404
+                     /standard_name="Join 05: direct"
+                     /note="component_index=10"
+                     /note="component_kind=linker"
+                     /note="Direct join; zero inserted nucleotides. The caret
+                     marks a boundary."
+     misc_feature    2404..2478
+                     /standard_name="AG17 | KMT2D p.R2789Q | mutation"
+                     /note="component_index=11"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_d8bc5258c00c8570772f"
+                     /note="event_id= guardant_chr12_49039222_C_T"
+                     /note="gene= KMT2D"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.R2789Q"
+                     /note="context_id=
+                     guardant_chr12_49039222_C_T_0e95dee0e575"
+                     /note="somatic_status=
+                     PLASMA_REPORTED_NORMAL_ALT_NOT_DETECTED"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 134..158 (1-based
+                     inclusive)."
+     misc_feature    2479..2487
+                     /standard_name="Join 06: GGG"
+                     /note="component_index=12"
                      /note="component_kind=linker"
                      /note="Encoded linker: GGG"
-                     /note="Encoded protein coordinates: 327..329 (1-based
+                     /note="Encoded protein coordinates: 159..161 (1-based
                      inclusive)."
-     misc_feature    2992..3066
-                     /standard_name="AG10 | ARHGAP40 p.R438W | mutation"
-                     /note="component_index=25"
+     misc_feature    2488..2562
+                     /standard_name="AG15 | DHX36 p.R160K | mutation"
+                     /note="component_index=13"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_d0e9bf21d21b0e8bc1b6"
+                     /note="event_id= guardant_chr3_154315170_C_T"
+                     /note="gene= DHX36"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.R160K"
+                     /note="context_id=
+                     guardant_chr3_154315170_C_T_e97619501b25"
+                     /note="somatic_status=
+                     PLASMA_REPORTED_NORMAL_ALT_NOT_DETECTED"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 162..186 (1-based
+                     inclusive)."
+     misc_feature    2563..2565
+                     /standard_name="Join 07: G"
+                     /note="component_index=14"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: G"
+                     /note="Encoded protein coordinates: 187..187 (1-based
+                     inclusive)."
+     misc_feature    2566..2640
+                     /standard_name="AG12 | H2BC12 p.E114K | mutation"
+                     /note="component_index=15"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_e3aa30c984295df98692"
+                     /note="event_id= mn_chr6_27146459_C_T"
+                     /note="gene= H2BC12"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.E114K"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 188..212 (1-based
+                     inclusive)."
+     misc_feature    2641..2655
+                     /standard_name="Join 08: GGGGS"
+                     /note="component_index=16"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: GGGGS"
+                     /note="Encoded protein coordinates: 213..217 (1-based
+                     inclusive)."
+     misc_feature    2656..2730
+                     /standard_name="AG19 | NBPF14 | splice"
+                     /note="component_index=17"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_0a914a772ba5bd2a7738"
+                     /note="event_id=
+                     ENSG00000270629:E10.1_148592547-E15.1_148586249"
+                     /note="gene= NBPF14"
+                     /note="source= SPLICE"
+                     /note="context_id= RNA_SPLICE_63ad26a57e2e2b74ce43"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Complete patient RNA window passed the recorded
+                     GENCODE 37 upstream-frame, normal-coordinate ND, strand and
+                     broad self-peptide checks."
+                     /note="All 25 amino acids equal reference bases translated
+                     across the same proposed join on every recorded path; no
+                     additional amino-acid substitutions."
+                     /note="Checked RNA window: RNA_SPLICE_63ad26a57e2e2b74ce43"
+                     /note="Full-window supporting fragment names: 6"
+                     /note="Sequence evidence does not establish unique repeat
+                     placement, splice mechanism or protein presentation."
+                     /note="Encoded protein coordinates: 218..242 (1-based
+                     inclusive)."
+     misc_feature    2731..2733
+                     /standard_name="Join 09: G"
+                     /note="component_index=18"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: G"
+                     /note="Encoded protein coordinates: 243..243 (1-based
+                     inclusive)."
+     misc_feature    2734..2808
+                     /standard_name="AG09 | ARHGAP40 p.R438W | mutation"
+                     /note="component_index=19"
                      /note="component_kind=antigen"
                      /note="region_id= REG_7176562878cc11bcbfaa"
                      /note="event_id= mn_chr20_38643812_C_T"
                      /note="gene= ARHGAP40"
                      /note="source= MUTATION"
                      /note="protein_change= p.R438W"
-                     /note="target_mode= mutant_residue"
                      /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
                      /note="Source record: selected_regions in
                      annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 330..354 (1-based
+                     /note="Encoded protein coordinates: 244..268 (1-based
                      inclusive)."
-     misc_feature    3066^3067
-                     /standard_name="Join 13: direct"
-                     /note="component_index=26"
+     misc_feature    2808^2809
+                     /standard_name="Join 10: direct"
+                     /note="component_index=20"
                      /note="component_kind=linker"
                      /note="Direct join; zero inserted nucleotides. The caret
                      marks a boundary."
-     misc_feature    3067..3141
-                     /standard_name="AG24 | CDH1::NRG1 | fusion"
+     misc_feature    2809..2883
+                     /standard_name="AG18 | RAF1 p.G535S | mutation"
+                     /note="component_index=21"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_f3305dbd6dc320f9e057"
+                     /note="event_id= guardant_chr3_12585187_C_T"
+                     /note="gene= RAF1"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.G535S"
+                     /note="context_id= guardant_chr3_12585187_C_T_f80055ec8d19"
+                     /note="somatic_status=
+                     PLASMA_REPORTED_NORMAL_ALT_NOT_DETECTED"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 269..293 (1-based
+                     inclusive)."
+     misc_feature    2884..2886
+                     /standard_name="Join 11: G"
+                     /note="component_index=22"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: G"
+                     /note="Encoded protein coordinates: 294..294 (1-based
+                     inclusive)."
+     misc_feature    2887..2961
+                     /standard_name="AG06 | TGFBR2 p.N515fs | mutation"
+                     /note="component_index=23"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_f4ca2bba236d14d54d3f"
+                     /note="event_id= mn_chr3_30688454_C_CA"
+                     /note="gene= TGFBR2"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.N515fs"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 295..319 (1-based
+                     inclusive)."
+     misc_feature    2962..2964
+                     /standard_name="Join 12: G"
+                     /note="component_index=24"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: G"
+                     /note="Encoded protein coordinates: 320..320 (1-based
+                     inclusive)."
+     misc_feature    2965..3039
+                     /standard_name="AG10 | PLEC p.R2171W | mutation"
+                     /note="component_index=25"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_f0a90a31c4c6e8899224"
+                     /note="event_id= mn_chr8_143923829_G_A"
+                     /note="gene= PLEC"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.R2171W"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 321..345 (1-based
+                     inclusive)."
+     misc_feature    3040..3048
+                     /standard_name="Join 13: GGG"
+                     /note="component_index=26"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: GGG"
+                     /note="Encoded protein coordinates: 346..348 (1-based
+                     inclusive)."
+     misc_feature    3049..3123
+                     /standard_name="AG16 | ERBB4 p.D113V | mutation"
                      /note="component_index=27"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_39383fdb823c3e9292da"
+                     /note="event_id= guardant_chr2_211947513_T_A"
+                     /note="gene= ERBB4"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.D113V"
+                     /note="context_id=
+                     guardant_chr2_211947513_T_A_c336445f0269"
+                     /note="somatic_status=
+                     PLASMA_REPORTED_NORMAL_ALT_NOT_DETECTED"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 349..373 (1-based
+                     inclusive)."
+     misc_feature    3124..3135
+                     /standard_name="Join 14: GGGG"
+                     /note="component_index=28"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: GGGG"
+                     /note="Encoded protein coordinates: 374..377 (1-based
+                     inclusive)."
+     misc_feature    3136..3210
+                     /standard_name="AG14 | AR p.P555S | mutation"
+                     /note="component_index=29"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_e5f36891c0b16cb7064d"
+                     /note="event_id= guardant_chrX_67643302_C_T"
+                     /note="gene= AR"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.P555S"
+                     /note="context_id= guardant_chrX_67643302_C_T_60ed119a96e7"
+                     /note="somatic_status=
+                     PLASMA_REPORTED_NORMAL_ALT_NOT_DETECTED"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 378..402 (1-based
+                     inclusive)."
+     misc_feature    3211..3216
+                     /standard_name="Join 15: GG"
+                     /note="component_index=30"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: GG"
+                     /note="Encoded protein coordinates: 403..404 (1-based
+                     inclusive)."
+     misc_feature    3217..3291
+                     /standard_name="AG03 | AQP3 p.C11Y | mutation"
+                     /note="component_index=31"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_c310fc71d7b0fb823535"
+                     /note="event_id= mn_chr9_33447499_C_T"
+                     /note="gene= AQP3"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.C11Y"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 405..429 (1-based
+                     inclusive)."
+     misc_feature    3292..3294
+                     /standard_name="Join 16: G"
+                     /note="component_index=32"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: G"
+                     /note="Encoded protein coordinates: 430..430 (1-based
+                     inclusive)."
+     misc_feature    3295..3369
+                     /standard_name="AG01 | KLF5 p.D418N | mutation"
+                     /note="component_index=33"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_e16d2a87273645d8d7b4"
+                     /note="event_id= mn_chr13_73075764_G_A"
+                     /note="gene= KLF5"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.D418N"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 431..455 (1-based
+                     inclusive)."
+     misc_feature    3370..3375
+                     /standard_name="Join 17: GG"
+                     /note="component_index=34"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: GG"
+                     /note="Encoded protein coordinates: 456..457 (1-based
+                     inclusive)."
+     misc_feature    3376..3450
+                     /standard_name="AG11 | SYT12 p.P391L | mutation"
+                     /note="component_index=35"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_f93fe5a69c414329a31d"
+                     /note="event_id= mn_chr11_67048663_C_T"
+                     /note="gene= SYT12"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.P391L"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 458..482 (1-based
+                     inclusive)."
+     misc_feature    3451..3462
+                     /standard_name="Join 18: GGGG"
+                     /note="component_index=36"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: GGGG"
+                     /note="Encoded protein coordinates: 483..486 (1-based
+                     inclusive)."
+     misc_feature    3463..3537
+                     /standard_name="AG08 | VPS11 p.D151A | mutation"
+                     /note="component_index=37"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_7bb9945d495d7fb8ce3f"
+                     /note="event_id= mn_chr11_119070243_A_C"
+                     /note="gene= VPS11"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.D151A"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 487..511 (1-based
+                     inclusive)."
+     misc_feature    3538..3540
+                     /standard_name="Join 19: G"
+                     /note="component_index=38"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: G"
+                     /note="Encoded protein coordinates: 512..512 (1-based
+                     inclusive)."
+     misc_feature    3541..3615
+                     /standard_name="AG20 | PRAME | CTA/self"
+                     /note="component_index=39"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_8389833c12d42dfd778f"
+                     /note="event_id= PRAME"
+                     /note="gene= PRAME"
+                     /note="source= CTA/SELF"
+                     /note="context_id= CTA_SELF_162073123b66163"
+                     /note="target_mode= intentional_reference_CTA_region"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 513..537 (1-based
+                     inclusive)."
+     misc_feature    3616..3624
+                     /standard_name="Join 20: GGG"
+                     /note="component_index=40"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: GGG"
+                     /note="Encoded protein coordinates: 538..540 (1-based
+                     inclusive)."
+     misc_feature    3625..3699
+                     /standard_name="AG04 | RXRA p.A241S | mutation"
+                     /note="component_index=41"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_8687690f602539a7060e"
+                     /note="event_id= mn_chr9_134417268_G_T"
+                     /note="gene= RXRA"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.A241S"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 541..565 (1-based
+                     inclusive)."
+     misc_feature    3700..3705
+                     /standard_name="Join 21: GG"
+                     /note="component_index=42"
+                     /note="component_kind=linker"
+                     /note="Encoded linker: GG"
+                     /note="Encoded protein coordinates: 566..567 (1-based
+                     inclusive)."
+     misc_feature    3706..3780
+                     /standard_name="AG02 | SF1 p.R218Q | mutation"
+                     /note="component_index=43"
+                     /note="component_kind=antigen"
+                     /note="region_id= REG_1dfce9e906fa21c20196"
+                     /note="event_id= mn_chr11_64770367_C_T"
+                     /note="gene= SF1"
+                     /note="source= MUTATION"
+                     /note="protein_change= p.R218Q"
+                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
+                     /note="Source record: selected_regions in
+                     annotation-sources.json"
+                     /note="Encoded protein coordinates: 568..592 (1-based
+                     inclusive)."
+     misc_feature    3780^3781
+                     /standard_name="Join 22: direct"
+                     /note="component_index=44"
+                     /note="component_kind=linker"
+                     /note="Direct join; zero inserted nucleotides. The caret
+                     marks a boundary."
+     misc_feature    3781..3855
+                     /standard_name="AG22 | CDH1::NRG1 | fusion"
+                     /note="component_index=45"
                      /note="component_kind=antigen"
                      /note="region_id= REG_1f7babf47bbafeebeedc"
                      /note="event_id=
@@ -461,104 +614,20 @@ FEATURES             Location/Qualifiers
                      /note="gene= CDH1::NRG1"
                      /note="source= FUSION"
                      /note="context_id= CDH1_NRG1_INFRAME"
-                     /note="target_mode= recorded_junction_codon"
                      /note="Source record: selected_regions in
                      annotation-sources.json"
-                     /note="Research tier: inframe-fusion-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 355..379 (1-based
+                     /note="Encoded protein coordinates: 593..617 (1-based
                      inclusive)."
-     misc_feature    3142..3147
-                     /standard_name="Join 14: GG"
-                     /note="component_index=28"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GG"
-                     /note="Encoded protein coordinates: 380..381 (1-based
-                     inclusive)."
-     misc_feature    3148..3222
-                     /standard_name="AG14 | TJP2 p.S886P | mutation"
-                     /note="component_index=29"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_ef71940c452b9b68a401"
-                     /note="event_id= mn_chr9_69246779_T_C"
-                     /note="gene= TJP2"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.S886P"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 382..406 (1-based
-                     inclusive)."
-     misc_feature    3223..3228
-                     /standard_name="Join 15: GG"
-                     /note="component_index=30"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GG"
-                     /note="Encoded protein coordinates: 407..408 (1-based
-                     inclusive)."
-     misc_feature    3229..3303
-                     /standard_name="AG05 | HSPG2 p.R3952L | mutation"
-                     /note="component_index=31"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_9954d136ed6d4ba9f759"
-                     /note="event_id= mn_chr1_21829520_C_A"
-                     /note="gene= HSPG2"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.R3952L"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier: somatic-research"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 409..433 (1-based
-                     inclusive)."
-     misc_feature    3304..3312
-                     /standard_name="Join 16: GGG"
-                     /note="component_index=32"
-                     /note="component_kind=linker"
-                     /note="Encoded linker: GGG"
-                     /note="Encoded protein coordinates: 434..436 (1-based
-                     inclusive)."
-     misc_feature    3313..3357
-                     /standard_name="AG16 | FES p.R804W | mutation"
-                     /note="component_index=33"
-                     /note="component_kind=antigen"
-                     /note="region_id= REG_0d4d002ad8a14e5a2f75"
-                     /note="event_id= mn_chr15_90895499_C_T"
-                     /note="gene= FES"
-                     /note="source= MUTATION"
-                     /note="protein_change= p.R804W"
-                     /note="target_mode= mutant_residue"
-                     /note="somatic_status= SUPPORTED_PAIRED_SOMATIC"
-                     /note="Source record: selected_regions in
-                     annotation-sources.json"
-                     /note="Research tier:
-                     somatic-single-coding-fragment-low-depth"
-                     /note="No experimentally measured HLA presentation, T-cell
-                     response or clinical safety is established by this
-                     annotation."
-                     /note="Encoded protein coordinates: 437..451 (1-based
-                     inclusive)."
-     misc_feature    3358..3360
-                     /standard_name="Join 17: G"
-                     /note="component_index=34"
+     misc_feature    3856..3858
+                     /standard_name="Join 23: G"
+                     /note="component_index=46"
                      /note="component_kind=linker"
                      /note="Encoded linker: G"
-                     /note="Encoded protein coordinates: 452..452 (1-based
+                     /note="Encoded protein coordinates: 618..618 (1-based
                      inclusive)."
-     misc_feature    3361..3525
+     misc_feature    3859..4023
                      /standard_name="MITD - Yash's HLA-B*15:08"
-                     /note="component_index=35"
+                     /note="component_index=47"
                      /note="component_kind=mitd"
                      /note="Patient allele: HLA-B*15:08"
                      /note="Native protein residues: 308-362"
@@ -578,27 +647,27 @@ FEATURES             Location/Qualifiers
                      this native protein segment."
                      /note="DNA/RNA evidence:
                      designs/initial/construct/allele-evidence/"
-                     /note="Encoded protein coordinates: 453..507 (1-based
+                     /note="Encoded protein coordinates: 619..673 (1-based
                      inclusive)."
-     misc_feature    3526..3528
+     misc_feature    4024..4026
                      /standard_name="Primary stop: TAA"
-                     /note="component_index=36"
+                     /note="component_index=48"
                      /note="component_kind=stop_codon"
                      /note="First in-frame stop; included in the CDS."
-     misc_feature    3529..3534
+     misc_feature    4027..4032
                      /standard_name="Additional stops: TAG TGA"
-                     /note="component_index=37"
+                     /note="component_index=49"
                      /note="component_kind=additional_stops"
                      /note="Two in-frame stop triplets after the CDS."
-     3'UTR           3535..3605
+     3'UTR           4033..4103
                      /standard_name="RNA Foundry 3' UTR body"
-                     /note="component_index=38"
+                     /note="component_index=50"
                      /note="component_kind=3UTR"
                      /note="71-nt body after the three-stop block; followed by
                      unspecified PolyA."
-     misc_feature    3605^1
+     misc_feature    4103^1
                      /standard_name="PolyA"
-                     /note="component_index=39"
+                     /note="component_index=51"
                      /note="component_kind=polyA_unspecified"
                      /note="PolyA follows this segment. Length, sequence and
                      format are unspecified. This caret marks an unknown-length
@@ -637,32 +706,40 @@ ORIGIN
      1801 ctccaataac tgtgatccac cacaagcgcc agggttttcc cagtcacgac gttgtaaaac
      1861 gacggccagt catgcataat ccgcacgcat ctggaataag gaagtgccat tccgcctgac
      1921 ctggtaatac gactcactat aagaatcctt tctttcagct ggagtgctcc tcaggagcca
-     1981 gccccaccct tagaaaaggc caccatgcgg gtgatggccc cccgcacgct gatccttctt
-     2041 ctgagcgggg ccctggcact gactgaaacg tgggcatgtt caggactctt gccgggtgaa
-     2101 ctggctaaac atgccgtaag taaaggcact aaagctgtaa ctaaatacac atcagctaaa
-     2161 acatgggagg gctgtgactg gcgatttgcc cggtctaatg aactgaccag gcactatcgc
-     2221 aagcacaccg gcgctggggg cgggcggggt gataacgtgg gccacgtaat aataggactg
-     2281 agcgcttcag ggatgggaac tacacactgg aaccaaggtg gaggtggggg ccatgaaaat
-     2341 ctgaacttca tggccatagg atttacggcg ggctccgtaa cactgaataa aggtgacata
-     2401 acaagagagc ccccattcgg gagtaaagta agagagcacc catgcgtgga gtccatgaag
-     2461 gataaacggg tggagcgatc aggcgggggc aggcgactga gagagagggc tgaacaagag
-     2521 tccgcttggc aattgcaact ggcgcaagaa gcggcgcaga agcgcggggg cggggggatg
-     2581 gggcgccaga aggagctggt aagtagatat ggtgaaatgc tccatataag atatcgcctc
-     2641 ctgagacagg ccgggggcgg aggtgacatg ccagtggaga ggattctgga ggctgaactg
-     2701 agcgtggagc ctaaaactga aacatacgtg gaggctaacg gcgggggccc gtcccctgaa
-     2761 ccaatctata acagtgaagg taaacagctg aacacccgcg agttcaggac taggaagaag
-     2821 ctgggagggc ttctgatcca gcgggggctg agcaggtccg taagttactc aatcctgaga
-     2881 aagtatctcc aggaggacgg cggcgggtcc atagaactcc aggcaactga cgggcatgac
-     2941 cgatcactga cctcttgctc tataataaac agcggtaaaa taggaggcgg caccgtaatg
-     3001 gctcctaact tgttcttgca ccagggatgg ccccctaaac tccctaaagg taaagagaag
-     3061 cagctgagca catacaccgc cctgataata gcaactgata acgcaacctc aacatctaca
-     3121 accggcacct cccacctggt ggggggaatt cagcaccagc agggtgaagc cgtctgggtc
-     3181 cctgaaggta aaatggaggg catggatgat gaccctgaag atggaggact cccagccctg
-     3241 actaacaccc accatgaact tctcctggat gtggagttta agcccctggc ccctgacgga
-     3301 gtgggaggcg gtgaacaatg ttgggcctat gaacccggcc agtggcccag cttcagcgga
-     3361 atcgtgggaa tcgtggcggg cctggccgtt ctggcagtgg tggtaatagg agccgtggtg
-     3421 gcaaccgtaa tgtgtcggag aaagtcctct gggggtaaag gaggaagcta ctcccaagca
-     3481 gcaagctctg actctgccca gggaagtgac gtaagtctga ccgcttaata gtgagctgga
-     3541 gcctcggtgg ccatgcttct tgccccttgg gcctcccccc agcccctcct ccccttcctg
-     3601 caccc
+     1981 gccccaccct tagaaaaggc caccatgcgg gtgatggccc cccgcactct gattcttctg
+     2041 ctgtcaggtg cactggccct gaccgaaacg tgggcgtgtt ctctccctgc cctcactaac
+     2101 acacaccatg aattgctgct ggacgttgaa tttaagccgc ttgctcctga tggggttggg
+     2161 ggaggaggga gtgagcccga cacctttatg gagcagaaga taacatacat ctacatccat
+     2221 cactgggata agccttcctg caaaatgggg gggtccatag agctgcaggc cacagacgga
+     2281 catgacagat cattgactag ctgttccata ataaactccg gaaagataat tcaacaccag
+     2341 caaggcgagg ctgtgtgggt ccctgagggt aagatggagg gtatggatga tgaccccgaa
+     2401 gatccccccg caaccccctc aagtatggac gtaaattcac agcagctcgt cggcgggtcc
+     2461 caggcattct accagcgcgg cggcggcata aatcaggaga agaaaatgtt tagaataaga
+     2521 aataaaagct acatcgaccg agattctgag tatctgctcc agggcctcct tccaggggaa
+     2581 ctggctaagc atgccgtctc caagggcact aaagcggtta ctaaatatac ttccgctaaa
+     2641 gggggcgggg gcagccagga acagctggct gagggctgca ggctggcaca gcacctggtg
+     2701 cagaaattga gtcccggcaa ggtggctatc ggtactgtta tggcccctaa tttgttcctc
+     2761 caccaagggt ggccacctaa actccccaag ggcaaagaaa agcagctcaa tccgttctca
+     2821 ttccagagtg acgtttactc ttacagcatc gtgctgtatg agcttatgac cggcgagctt
+     2881 cctggggagc cgccatttgg gtctaaggtc agagagcatc catgcgtgga gtctatgaag
+     2941 gacaaaaggg tggagcgcag cggtagacgg cttcgggagc gggctgagca agaatctgcc
+     3001 tggcagctcc agctggccca ggaggccgcc caaaagaggg ggggcggaaa cctccggata
+     3061 attaggggga ctaagttgta tgaggtccgc tatgccctgg ccatcttcct taactatcgg
+     3121 aagggcgggg gtggcgcccg cgatcacgtc ctgcctatag actactactt ctctccacaa
+     3181 aagacatgcc tcatctgtgg tgatgaagcg ggtggcatgg gccgacaaaa agagctggtt
+     3241 agtaggtatg gcgagatgct ccatatccga tacaggctgc tgaggcaggc gggaacctgg
+     3301 gaaggttgtg actggcgctt tgcgagatca aatgaattga cgaggcacta tagaaaacac
+     3361 acaggagctg ggggcggacg gggcgataac gtcggacacg tcataatagg cctgtctgcc
+     3421 tccggaatgg gaaccaccca ttggaaccag ggtggaggag gacatgagaa tcttaacttc
+     3481 atggctatag gatttaccgc cgggagcgtt acactcaata aaggggacat aacacgggga
+     3541 tcctatgagg acattcacgg aactctgcac ctggagcgat tggcatatct tcatgcaaga
+     3601 ctgagggagt tgctgggggg cggcgacatg cccgtggagc gcattctgga agccgaattg
+     3661 tcagtggaac ctaagaccga aacatacgta gaagctaacg gtggcccatc tccagaaccc
+     3721 atctataact ccgagggaaa gcaactcaac accagagaat tccggacaag aaagaagctg
+     3781 agcacataca ccgcactcat aatagctact gataacgcca caagcaccag caccaccggt
+     3841 acgtctcacc tggtgggcat tgtggggatc gtggccggcc tggccgtgct ggcagtggtc
+     3901 gtaataggag cagtggtggc taccgtaatg tgtaggcgca aatccagcgg aggcaaaggt
+     3961 gggagctact cccaggcagc tagcagtgat agtgcacagg gaagcgacgt gagtcttacg
+     4021 gcctaatagt gagctggagc ctcggtggcc atgcttcttg ccccttgggc ctccccccag
+     4081 cccctcctcc ccttcctgca ccc
 //
