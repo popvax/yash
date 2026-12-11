@@ -45,6 +45,11 @@ def safe_path(root,relative):
     if not target.resolve().is_relative_to(root):raise ValueError('Unsafe archive path: '+relative)
     return Path(os.path.normpath(target))
 
+def matches_object(path, item):
+    with path.open('rb') as source:
+        return (os.fstat(source.fileno()).st_size == item['bytes']
+                and hashlib.file_digest(source, 'sha256').hexdigest() == item['sha256'])
+
 def unpack(path,root):
     root=Path(root).resolve()
     observed={};expected=None;links=[]
@@ -67,16 +72,24 @@ def unpack(path,root):
                 temp.unlink()
             else:temp.replace(dest)
             dest.chmod(entry.mode & 0o777)
-    assert expected is not None,'Missing embedded payload manifest'
-    assert set(observed)=={k for k,v in expected.items() if v['type']=='file'}
-    for name,got in observed.items():assert all(got[k]==expected[name][k] for k in ['bytes','sha256']),name
-    assert {str(dest.relative_to(root)) for dest,_ in links}=={k for k,v in expected.items() if v['type']=='symlink'}
+    if expected is None:
+        raise ValueError('Missing embedded payload manifest')
+    if set(observed) != {k for k,v in expected.items() if v['type']=='file'}:
+        raise ValueError('Archive file list differs from embedded manifest')
+    for name, got in observed.items():
+        if got['bytes'] != expected[name]['bytes'] or got['sha256'] != expected[name]['sha256']:
+            raise ValueError(f'Archive member size or SHA-256 mismatch: {name}')
+    if {str(dest.relative_to(root)) for dest,_ in links} != {k for k,v in expected.items() if v['type']=='symlink'}:
+        raise ValueError('Archive symlink list differs from embedded manifest')
     for dest,link in links:
-        assert expected[str(dest.relative_to(root))]['target']==link
+        if expected[str(dest.relative_to(root))]['target'] != link:
+            raise ValueError(f'Archive symlink target differs from embedded manifest: {dest}')
         if link.startswith('/data/'):target=safe_path(root,link.removeprefix('/data/'))
         else:target=safe_path(root,str(dest.parent.relative_to(root)/link))
         relative=os.path.relpath(target,dest.parent);dest.parent.mkdir(parents=True,exist_ok=True)
-        if dest.is_symlink():assert dest.resolve()==target
+        if dest.is_symlink():
+            if dest.resolve() != target:
+                raise FileExistsError(f'Different existing symlink: {dest}')
         elif dest.exists():raise FileExistsError(str(dest))
         else:dest.symlink_to(relative)
     return len(observed),len(links)
@@ -119,17 +132,17 @@ def main():
         if not download.exists():
             download_verified(s3,item,part)
             part.replace(download)
-        else:
-            with download.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==item['sha256']
+        elif not matches_object(download, item):
+            raise ValueError(f'Cached object size or SHA-256 mismatch: {download}')
         if item['kind']=='archive':unpack(download,root)
         else:
             relative=item.get('restore_path') or item['source_path'].removeprefix('/data/')
             dest=safe_path(root,relative);dest.parent.mkdir(parents=True,exist_ok=True)
-            if dest.exists():
-                with dest.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==item['sha256'],str(dest)
-            else:
+            if not dest.exists():
                 # Same-filesystem link avoids a second copy of large BAMs/indexes.
                 os.link(download,dest)
+            elif not dest.samefile(download) and not matches_object(dest, item):
+                raise FileExistsError(f'Different existing file: {dest}')
         print('RESTORED',item['key'],flush=True)
     for item in bundled:
         source=REPO/item['repository_path']
@@ -145,4 +158,4 @@ def main():
 
 if __name__=='__main__':
     try:main()
-    except (PermissionError,ValueError,FileNotFoundError) as error:raise SystemExit(str(error))
+    except (PermissionError,ValueError,FileNotFoundError,FileExistsError) as error:raise SystemExit(str(error))

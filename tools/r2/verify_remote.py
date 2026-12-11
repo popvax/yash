@@ -19,10 +19,13 @@ def main():
     previous={}
     for path in args.resume:
         report=json.loads(path.read_text())
-        assert report['status']=='VERIFIED' and not report['failures'] and report['bucket']==bucket_name(s3),str(path)
-        assert report['full_get_sha256_verified_objects']==len(report['objects']),str(path)
+        if report['status'] != 'VERIFIED' or report['failures'] or report['bucket'] != bucket_name(s3):
+            raise ValueError(f'Cannot resume from an unsuccessful report or a different bucket: {path}')
+        if report['full_get_sha256_verified_objects'] != len(report['objects']):
+            raise ValueError(f'Verified object count differs from receipt count: {path}')
         for record in report['objects']:
-            assert record['status']=='VERIFIED_BY_FULL_GET',record['key']
+            if record['status'] != 'VERIFIED_BY_FULL_GET':
+                raise ValueError(f'Missing full-GET verification for {record["key"]} in {path}')
             previous[record['key']]=record
     pending=[]
     for item in manifest['objects']:
@@ -32,7 +35,8 @@ def main():
     reused=len(receipts)
     def verify(item):
         size,sha=stream_digest(s3,item['key'])
-        assert size==item['bytes'] and sha==item['sha256'],item['key']
+        if size != item['bytes'] or sha != item['sha256']:
+            raise ValueError(f'Object size or SHA-256 mismatch: {item["key"]}')
         with lock:
             receipts.append(dict(key=item['key'],bytes=size,sha256=sha,status='VERIFIED_BY_FULL_GET'))
             status=dict(status='RUNNING',verified_objects=len(receipts),planned_objects=len(manifest['objects']),

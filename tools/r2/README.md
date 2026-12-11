@@ -41,8 +41,10 @@ when you want a smaller download.
 Each downloaded file is checked against its complete SHA-256 before restoration.
 Rerun the command to resume a saved partial download. The existing prefix is
 rehashed, the remaining byte range is requested and the final checksum must match.
-Completed cache files are verified and reused. A conflicting existing file stops
-restoration; a corrupt partial file is not installed.
+Completed cache files are verified and reused. When a restored file and its
+cache entry are hard links to the same file, a repeat restore hashes the file
+once. An independent copy is checked separately. A conflicting existing file
+stops restoration.
 
 Files retain their original `/data`-relative paths so recorded upstream commands
 can use a restored directory mounted at `/data`. Cache hard links avoid a second

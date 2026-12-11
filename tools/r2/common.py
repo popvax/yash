@@ -30,7 +30,8 @@ def load_credentials(path=None):
     os.environ.setdefault('R2_BUCKET',settings['bucket']);os.environ.setdefault('R2_ENDPOINT',settings['s3_endpoint'])
     for key in ['R2_ACCESS_KEY_ID','R2_SECRET_ACCESS_KEY','R2_ENDPOINT','R2_BUCKET']:
         if not os.environ.get(key):raise ValueError('Missing credential setting: '+key)
-    assert os.environ['R2_BUCKET']=='yash-rna-foundry'
+    if os.environ['R2_BUCKET'] != 'yash-rna-foundry':
+        raise ValueError('Unexpected R2 bucket for this dataset')
 
 def client():
     import boto3
@@ -100,9 +101,11 @@ def bucket_name(s3):return getattr(s3,'bucket',None) or os.environ['R2_BUCKET']
 
 def bundled_manifest():
     settings=access_config();data=(ACCESS_CONFIG.parent/settings['bundled_manifest']).read_bytes()
-    assert hashlib.sha256(data).hexdigest()==settings['bundled_manifest_sha256'],'Bundled catalog checksum mismatch'
+    if hashlib.sha256(data).hexdigest() != settings['bundled_manifest_sha256']:
+        raise ValueError('Bundled catalog checksum mismatch')
     generated=catalog.public_manifest(REPO)
-    assert catalog.encoded(generated)==data,'Generated download manifest is stale; run python tools/catalog.py --write'
+    if catalog.encoded(generated) != data:
+        raise ValueError('Generated download manifest is stale; run python tools/catalog.py --write')
     return generated
 
 def get_bytes(s3,key):
