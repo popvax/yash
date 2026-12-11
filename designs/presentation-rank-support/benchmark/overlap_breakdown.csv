@@ -1,0 +1,337 @@
+sample_id,group,source,positives,decoys,entries
+10-002-S1-TISSUE,exclusive,Retained,38,36236,36274
+10-002-S1-TISSUE,exclusive,MHCflurry only,5,381,386
+10-002-S1-TISSUE,exclusive,NetMHCpan only,48,4934,4982
+10-002-S1-TISSUE,exclusive,MHCflurry + NetMHCpan only,110,120,230
+10-002-S1-TISSUE,exclusive,MUNIS only,10,243,253
+10-002-S1-TISSUE,exclusive,MHCflurry + MUNIS only,9,91,100
+10-002-S1-TISSUE,exclusive,NetMHCpan + MUNIS only,38,204,242
+10-002-S1-TISSUE,exclusive,All three,173,347,520
+10-002-S1-TISSUE,component,MHCflurry affinity,265,480,745
+10-002-S1-TISSUE,component,MHCflurry processing with flanks,186,627,813
+10-002-S1-TISSUE,component,MHCflurry processing without flanks,186,627,813
+10-002-S1-TISSUE,component,NetMHCpan BA,2,13,15
+10-002-S1-TISSUE,component,NetMHCpan EL,369,5599,5968
+10-002-S1-TISSUE,component,NetMHCpan IEDB,5,4,9
+10-002-S1-TISSUE,component,NetMHCpan CEDAR,0,2,2
+10-002-S1-TISSUE,component,MUNIS EL,230,885,1115
+11-002-S1-TISSUE,exclusive,Retained,140,77087,77227
+11-002-S1-TISSUE,exclusive,MHCflurry only,12,664,676
+11-002-S1-TISSUE,exclusive,NetMHCpan only,116,13157,13273
+11-002-S1-TISSUE,exclusive,MHCflurry + NetMHCpan only,150,309,459
+11-002-S1-TISSUE,exclusive,MUNIS only,10,603,613
+11-002-S1-TISSUE,exclusive,MHCflurry + MUNIS only,24,256,280
+11-002-S1-TISSUE,exclusive,NetMHCpan + MUNIS only,146,435,581
+11-002-S1-TISSUE,exclusive,All three,348,787,1135
+11-002-S1-TISSUE,component,MHCflurry affinity,470,1134,1604
+11-002-S1-TISSUE,component,MHCflurry processing with flanks,288,1237,1525
+11-002-S1-TISSUE,component,MHCflurry processing without flanks,288,1237,1525
+11-002-S1-TISSUE,component,NetMHCpan BA,6,52,58
+11-002-S1-TISSUE,component,NetMHCpan EL,759,14658,15417
+11-002-S1-TISSUE,component,NetMHCpan IEDB,9,17,26
+11-002-S1-TISSUE,component,NetMHCpan CEDAR,0,1,1
+11-002-S1-TISSUE,component,MUNIS EL,528,2081,2609
+29/14-TISSUE,exclusive,Retained,219,328186,328405
+29/14-TISSUE,exclusive,MHCflurry only,51,3035,3086
+29/14-TISSUE,exclusive,NetMHCpan only,219,56386,56605
+29/14-TISSUE,exclusive,MHCflurry + NetMHCpan only,1308,1164,2472
+29/14-TISSUE,exclusive,MUNIS only,28,2767,2795
+29/14-TISSUE,exclusive,MHCflurry + MUNIS only,58,1017,1075
+29/14-TISSUE,exclusive,NetMHCpan + MUNIS only,181,1927,2108
+29/14-TISSUE,exclusive,All three,1985,3202,5187
+29/14-TISSUE,component,MHCflurry affinity,3303,4327,7630
+29/14-TISSUE,component,MHCflurry processing with flanks,1968,5411,7379
+29/14-TISSUE,component,MHCflurry processing without flanks,1968,5411,7379
+29/14-TISSUE,component,NetMHCpan BA,11,100,111
+29/14-TISSUE,component,NetMHCpan EL,3688,62614,66302
+29/14-TISSUE,component,NetMHCpan IEDB,26,25,51
+29/14-TISSUE,component,NetMHCpan CEDAR,0,1,1
+29/14-TISSUE,component,MUNIS EL,2252,8913,11165
+637/13-TISSUE,exclusive,Retained,287,190525,190812
+637/13-TISSUE,exclusive,MHCflurry only,38,1969,2007
+637/13-TISSUE,exclusive,NetMHCpan only,266,34526,34792
+637/13-TISSUE,exclusive,MHCflurry + NetMHCpan only,620,982,1602
+637/13-TISSUE,exclusive,MUNIS only,35,1813,1848
+637/13-TISSUE,exclusive,MHCflurry + MUNIS only,70,667,737
+637/13-TISSUE,exclusive,NetMHCpan + MUNIS only,105,1528,1633
+637/13-TISSUE,exclusive,All three,965,2208,3173
+637/13-TISSUE,component,MHCflurry affinity,1580,3070,4650
+637/13-TISSUE,component,MHCflurry processing with flanks,1192,3824,5016
+637/13-TISSUE,component,MHCflurry processing without flanks,1192,3824,5016
+637/13-TISSUE,component,NetMHCpan BA,19,101,120
+637/13-TISSUE,component,NetMHCpan EL,1953,39191,41144
+637/13-TISSUE,component,NetMHCpan IEDB,30,39,69
+637/13-TISSUE,component,NetMHCpan CEDAR,1,0,1
+637/13-TISSUE,component,MUNIS EL,1175,6216,7391
+BCN-018-TISSUE,exclusive,Retained,173,75523,75696
+BCN-018-TISSUE,exclusive,MHCflurry only,8,611,619
+BCN-018-TISSUE,exclusive,NetMHCpan only,165,13525,13690
+BCN-018-TISSUE,exclusive,MHCflurry + NetMHCpan only,220,343,563
+BCN-018-TISSUE,exclusive,MUNIS only,28,676,704
+BCN-018-TISSUE,exclusive,MHCflurry + MUNIS only,19,203,222
+BCN-018-TISSUE,exclusive,NetMHCpan + MUNIS only,73,581,654
+BCN-018-TISSUE,exclusive,All three,249,749,998
+BCN-018-TISSUE,component,MHCflurry affinity,454,1052,1506
+BCN-018-TISSUE,component,MHCflurry processing with flanks,324,1191,1515
+BCN-018-TISSUE,component,MHCflurry processing without flanks,324,1191,1515
+BCN-018-TISSUE,component,NetMHCpan BA,4,39,43
+BCN-018-TISSUE,component,NetMHCpan EL,706,15180,15886
+BCN-018-TISSUE,component,NetMHCpan IEDB,4,12,16
+BCN-018-TISSUE,component,NetMHCpan CEDAR,0,0,0
+BCN-018-TISSUE,component,MUNIS EL,369,2209,2578
+CPH-07-TISSUE,exclusive,Retained,303,147872,148175
+CPH-07-TISSUE,exclusive,MHCflurry only,23,1298,1321
+CPH-07-TISSUE,exclusive,NetMHCpan only,326,25281,25607
+CPH-07-TISSUE,exclusive,MHCflurry + NetMHCpan only,333,508,841
+CPH-07-TISSUE,exclusive,MUNIS only,40,1218,1258
+CPH-07-TISSUE,exclusive,MHCflurry + MUNIS only,34,373,407
+CPH-07-TISSUE,exclusive,NetMHCpan + MUNIS only,220,813,1033
+CPH-07-TISSUE,exclusive,All three,537,1222,1759
+CPH-07-TISSUE,component,MHCflurry affinity,795,1661,2456
+CPH-07-TISSUE,component,MHCflurry processing with flanks,566,2244,2810
+CPH-07-TISSUE,component,MHCflurry processing without flanks,566,2244,2810
+CPH-07-TISSUE,component,NetMHCpan BA,2,47,49
+CPH-07-TISSUE,component,NetMHCpan EL,1411,27779,29190
+CPH-07-TISSUE,component,NetMHCpan IEDB,12,30,42
+CPH-07-TISSUE,component,NetMHCpan CEDAR,0,2,2
+CPH-07-TISSUE,component,MUNIS EL,831,3626,4457
+CPH-08-TISSUE,exclusive,Retained,513,247932,248445
+CPH-08-TISSUE,exclusive,MHCflurry only,76,1882,1958
+CPH-08-TISSUE,exclusive,NetMHCpan only,426,38907,39333
+CPH-08-TISSUE,exclusive,MHCflurry + NetMHCpan only,572,726,1298
+CPH-08-TISSUE,exclusive,MUNIS only,47,1792,1839
+CPH-08-TISSUE,exclusive,MHCflurry + MUNIS only,78,733,811
+CPH-08-TISSUE,exclusive,NetMHCpan + MUNIS only,307,1241,1548
+CPH-08-TISSUE,exclusive,All three,989,2146,3135
+CPH-08-TISSUE,component,MHCflurry affinity,1519,3112,4631
+CPH-08-TISSUE,component,MHCflurry processing with flanks,874,3257,4131
+CPH-08-TISSUE,component,MHCflurry processing without flanks,874,3257,4131
+CPH-08-TISSUE,component,NetMHCpan BA,17,99,116
+CPH-08-TISSUE,component,NetMHCpan EL,2292,42951,45243
+CPH-08-TISSUE,component,NetMHCpan IEDB,15,39,54
+CPH-08-TISSUE,component,NetMHCpan CEDAR,0,1,1
+CPH-08-TISSUE,component,MUNIS EL,1421,5912,7333
+CPH-09-TISSUE,exclusive,Retained,293,128100,128393
+CPH-09-TISSUE,exclusive,MHCflurry only,26,1058,1084
+CPH-09-TISSUE,exclusive,NetMHCpan only,267,17895,18162
+CPH-09-TISSUE,exclusive,MHCflurry + NetMHCpan only,253,354,607
+CPH-09-TISSUE,exclusive,MUNIS only,55,877,932
+CPH-09-TISSUE,exclusive,MHCflurry + MUNIS only,23,317,340
+CPH-09-TISSUE,exclusive,NetMHCpan + MUNIS only,169,658,827
+CPH-09-TISSUE,exclusive,All three,441,902,1343
+CPH-09-TISSUE,component,MHCflurry affinity,655,1258,1913
+CPH-09-TISSUE,component,MHCflurry processing with flanks,440,1736,2176
+CPH-09-TISSUE,component,MHCflurry processing without flanks,440,1736,2176
+CPH-09-TISSUE,component,NetMHCpan BA,2,32,34
+CPH-09-TISSUE,component,NetMHCpan EL,1125,19781,20906
+CPH-09-TISSUE,component,NetMHCpan IEDB,9,15,24
+CPH-09-TISSUE,component,NetMHCpan CEDAR,0,1,1
+CPH-09-TISSUE,component,MUNIS EL,688,2754,3442
+KESKIN_13240-002,exclusive,Retained,18,10643,10661
+KESKIN_13240-002,exclusive,MHCflurry only,12,60,72
+KESKIN_13240-002,exclusive,NetMHCpan only,9,1472,1481
+KESKIN_13240-002,exclusive,MHCflurry + NetMHCpan only,21,23,44
+KESKIN_13240-002,exclusive,MUNIS only,5,82,87
+KESKIN_13240-002,exclusive,MHCflurry + MUNIS only,5,19,24
+KESKIN_13240-002,exclusive,NetMHCpan + MUNIS only,12,47,59
+KESKIN_13240-002,exclusive,All three,40,68,108
+KESKIN_13240-002,component,MHCflurry affinity,70,119,189
+KESKIN_13240-002,component,MHCflurry processing with flanks,19,79,98
+KESKIN_13240-002,component,MHCflurry processing without flanks,19,79,98
+KESKIN_13240-002,component,NetMHCpan BA,0,2,2
+KESKIN_13240-002,component,NetMHCpan EL,82,1608,1690
+KESKIN_13240-002,component,NetMHCpan IEDB,2,1,3
+KESKIN_13240-002,component,NetMHCpan CEDAR,0,0,0
+KESKIN_13240-002,component,MUNIS EL,62,216,278
+KESKIN_13240-005,exclusive,Retained,203,83635,83838
+KESKIN_13240-005,exclusive,MHCflurry only,22,611,633
+KESKIN_13240-005,exclusive,NetMHCpan only,82,13451,13533
+KESKIN_13240-005,exclusive,MHCflurry + NetMHCpan only,77,294,371
+KESKIN_13240-005,exclusive,MUNIS only,17,606,623
+KESKIN_13240-005,exclusive,MHCflurry + MUNIS only,25,256,281
+KESKIN_13240-005,exclusive,NetMHCpan + MUNIS only,105,384,489
+KESKIN_13240-005,exclusive,All three,231,731,962
+KESKIN_13240-005,component,MHCflurry affinity,246,1186,1432
+KESKIN_13240-005,component,MHCflurry processing with flanks,207,1004,1211
+KESKIN_13240-005,component,MHCflurry processing without flanks,207,1004,1211
+KESKIN_13240-005,component,NetMHCpan BA,2,25,27
+KESKIN_13240-005,component,NetMHCpan EL,495,14842,15337
+KESKIN_13240-005,component,NetMHCpan IEDB,0,11,11
+KESKIN_13240-005,component,NetMHCpan CEDAR,0,0,0
+KESKIN_13240-005,component,MUNIS EL,378,1977,2355
+KESKIN_13240-006,exclusive,Retained,163,43446,43609
+KESKIN_13240-006,exclusive,MHCflurry only,9,468,477
+KESKIN_13240-006,exclusive,NetMHCpan only,67,8830,8897
+KESKIN_13240-006,exclusive,MHCflurry + NetMHCpan only,38,255,293
+KESKIN_13240-006,exclusive,MUNIS only,8,404,412
+KESKIN_13240-006,exclusive,MHCflurry + MUNIS only,33,154,187
+KESKIN_13240-006,exclusive,NetMHCpan + MUNIS only,44,327,371
+KESKIN_13240-006,exclusive,All three,110,528,638
+KESKIN_13240-006,component,MHCflurry affinity,145,743,888
+KESKIN_13240-006,component,MHCflurry processing with flanks,106,930,1036
+KESKIN_13240-006,component,MHCflurry processing without flanks,106,930,1036
+KESKIN_13240-006,component,NetMHCpan BA,4,28,32
+KESKIN_13240-006,component,NetMHCpan EL,259,9917,10176
+KESKIN_13240-006,component,NetMHCpan IEDB,1,14,15
+KESKIN_13240-006,component,NetMHCpan CEDAR,0,1,1
+KESKIN_13240-006,component,MUNIS EL,195,1413,1608
+KESKIN_13240-015,exclusive,Retained,17,103279,103296
+KESKIN_13240-015,exclusive,MHCflurry only,1,978,979
+KESKIN_13240-015,exclusive,NetMHCpan only,393,15715,16108
+KESKIN_13240-015,exclusive,MHCflurry + NetMHCpan only,196,355,551
+KESKIN_13240-015,exclusive,MUNIS only,0,744,744
+KESKIN_13240-015,exclusive,MHCflurry + MUNIS only,3,361,364
+KESKIN_13240-015,exclusive,NetMHCpan + MUNIS only,92,443,535
+KESKIN_13240-015,exclusive,All three,405,913,1318
+KESKIN_13240-015,component,MHCflurry affinity,530,1429,1959
+KESKIN_13240-015,component,MHCflurry processing with flanks,237,1577,1814
+KESKIN_13240-015,component,MHCflurry processing without flanks,237,1577,1814
+KESKIN_13240-015,component,NetMHCpan BA,0,26,26
+KESKIN_13240-015,component,NetMHCpan EL,1086,17406,18492
+KESKIN_13240-015,component,NetMHCpan IEDB,4,10,14
+KESKIN_13240-015,component,NetMHCpan CEDAR,0,0,0
+KESKIN_13240-015,component,MUNIS EL,500,2461,2961
+KESKIN_CP-594_V1,exclusive,Retained,93,39492,39585
+KESKIN_CP-594_V1,exclusive,MHCflurry only,30,295,325
+KESKIN_CP-594_V1,exclusive,NetMHCpan only,42,6163,6205
+KESKIN_CP-594_V1,exclusive,MHCflurry + NetMHCpan only,81,141,222
+KESKIN_CP-594_V1,exclusive,MUNIS only,7,272,279
+KESKIN_CP-594_V1,exclusive,MHCflurry + MUNIS only,30,122,152
+KESKIN_CP-594_V1,exclusive,NetMHCpan + MUNIS only,31,209,240
+KESKIN_CP-594_V1,exclusive,All three,156,276,432
+KESKIN_CP-594_V1,component,MHCflurry affinity,255,475,730
+KESKIN_CP-594_V1,component,MHCflurry processing with flanks,150,497,647
+KESKIN_CP-594_V1,component,MHCflurry processing without flanks,150,497,647
+KESKIN_CP-594_V1,component,NetMHCpan BA,0,9,9
+KESKIN_CP-594_V1,component,NetMHCpan EL,310,6778,7088
+KESKIN_CP-594_V1,component,NetMHCpan IEDB,1,4,5
+KESKIN_CP-594_V1,component,NetMHCpan CEDAR,0,1,1
+KESKIN_CP-594_V1,component,MUNIS EL,224,879,1103
+KESKIN_DFCI-5283,exclusive,Retained,157,81288,81445
+KESKIN_DFCI-5283,exclusive,MHCflurry only,49,814,863
+KESKIN_DFCI-5283,exclusive,NetMHCpan only,58,12977,13035
+KESKIN_DFCI-5283,exclusive,MHCflurry + NetMHCpan only,69,313,382
+KESKIN_DFCI-5283,exclusive,MUNIS only,22,630,652
+KESKIN_DFCI-5283,exclusive,MHCflurry + MUNIS only,114,315,429
+KESKIN_DFCI-5283,exclusive,NetMHCpan + MUNIS only,58,456,514
+KESKIN_DFCI-5283,exclusive,All three,431,802,1233
+KESKIN_DFCI-5283,component,MHCflurry affinity,592,1168,1760
+KESKIN_DFCI-5283,component,MHCflurry processing with flanks,340,1443,1783
+KESKIN_DFCI-5283,component,MHCflurry processing without flanks,340,1443,1783
+KESKIN_DFCI-5283,component,NetMHCpan BA,0,28,28
+KESKIN_DFCI-5283,component,NetMHCpan EL,616,14535,15151
+KESKIN_DFCI-5283,component,NetMHCpan IEDB,0,1,1
+KESKIN_DFCI-5283,component,NetMHCpan CEDAR,0,0,0
+KESKIN_DFCI-5283,component,MUNIS EL,625,2203,2828
+KESKIN_DFCI-5328,exclusive,Retained,4,2886,2890
+KESKIN_DFCI-5328,exclusive,MHCflurry only,2,48,50
+KESKIN_DFCI-5328,exclusive,NetMHCpan only,2,678,680
+KESKIN_DFCI-5328,exclusive,MHCflurry + NetMHCpan only,7,24,31
+KESKIN_DFCI-5328,exclusive,MUNIS only,1,28,29
+KESKIN_DFCI-5328,exclusive,MHCflurry + MUNIS only,0,12,12
+KESKIN_DFCI-5328,exclusive,NetMHCpan + MUNIS only,8,24,32
+KESKIN_DFCI-5328,exclusive,All three,14,57,71
+KESKIN_DFCI-5328,component,MHCflurry affinity,23,82,105
+KESKIN_DFCI-5328,component,MHCflurry processing with flanks,10,92,102
+KESKIN_DFCI-5328,component,MHCflurry processing without flanks,10,92,102
+KESKIN_DFCI-5328,component,NetMHCpan BA,0,1,1
+KESKIN_DFCI-5328,component,NetMHCpan EL,31,783,814
+KESKIN_DFCI-5328,component,NetMHCpan IEDB,0,0,0
+KESKIN_DFCI-5328,component,NetMHCpan CEDAR,0,0,0
+KESKIN_DFCI-5328,component,MUNIS EL,23,121,144
+KESKIN_DFCI-5341,exclusive,Retained,11,9310,9321
+KESKIN_DFCI-5341,exclusive,MHCflurry only,0,129,129
+KESKIN_DFCI-5341,exclusive,NetMHCpan only,3,1814,1817
+KESKIN_DFCI-5341,exclusive,MHCflurry + NetMHCpan only,19,96,115
+KESKIN_DFCI-5341,exclusive,MUNIS only,2,107,109
+KESKIN_DFCI-5341,exclusive,MHCflurry + MUNIS only,7,53,60
+KESKIN_DFCI-5341,exclusive,NetMHCpan + MUNIS only,9,99,108
+KESKIN_DFCI-5341,exclusive,All three,68,182,250
+KESKIN_DFCI-5341,component,MHCflurry affinity,78,258,336
+KESKIN_DFCI-5341,component,MHCflurry processing with flanks,74,286,360
+KESKIN_DFCI-5341,component,MHCflurry processing without flanks,74,286,360
+KESKIN_DFCI-5341,component,NetMHCpan BA,0,5,5
+KESKIN_DFCI-5341,component,NetMHCpan EL,99,2190,2289
+KESKIN_DFCI-5341,component,NetMHCpan IEDB,1,4,5
+KESKIN_DFCI-5341,component,NetMHCpan CEDAR,0,0,0
+KESKIN_DFCI-5341,component,MUNIS EL,86,441,527
+KESKIN_H4198_BT187,exclusive,Retained,371,170362,170733
+KESKIN_H4198_BT187,exclusive,MHCflurry only,131,1218,1349
+KESKIN_H4198_BT187,exclusive,NetMHCpan only,142,25851,25993
+KESKIN_H4198_BT187,exclusive,MHCflurry + NetMHCpan only,167,511,678
+KESKIN_H4198_BT187,exclusive,MUNIS only,43,1112,1155
+KESKIN_H4198_BT187,exclusive,MHCflurry + MUNIS only,86,444,530
+KESKIN_H4198_BT187,exclusive,NetMHCpan + MUNIS only,126,670,796
+KESKIN_H4198_BT187,exclusive,All three,378,1240,1618
+KESKIN_H4198_BT187,component,MHCflurry affinity,696,1914,2610
+KESKIN_H4198_BT187,component,MHCflurry processing with flanks,241,2027,2268
+KESKIN_H4198_BT187,component,MHCflurry processing without flanks,241,2027,2268
+KESKIN_H4198_BT187,component,NetMHCpan BA,2,72,74
+KESKIN_H4198_BT187,component,NetMHCpan EL,812,28212,29024
+KESKIN_H4198_BT187,component,NetMHCpan IEDB,5,37,42
+KESKIN_H4198_BT187,component,NetMHCpan CEDAR,0,0,0
+KESKIN_H4198_BT187,component,MUNIS EL,633,3466,4099
+KESKIN_H4512_BT145,exclusive,Retained,332,156615,156947
+KESKIN_H4512_BT145,exclusive,MHCflurry only,93,1333,1426
+KESKIN_H4512_BT145,exclusive,NetMHCpan only,188,24467,24655
+KESKIN_H4512_BT145,exclusive,MHCflurry + NetMHCpan only,181,548,729
+KESKIN_H4512_BT145,exclusive,MUNIS only,17,1046,1063
+KESKIN_H4512_BT145,exclusive,MHCflurry + MUNIS only,55,470,525
+KESKIN_H4512_BT145,exclusive,NetMHCpan + MUNIS only,56,711,767
+KESKIN_H4512_BT145,exclusive,All three,423,1262,1685
+KESKIN_H4512_BT145,component,MHCflurry affinity,642,1941,2583
+KESKIN_H4512_BT145,component,MHCflurry processing with flanks,334,2242,2576
+KESKIN_H4512_BT145,component,MHCflurry processing without flanks,334,2242,2576
+KESKIN_H4512_BT145,component,NetMHCpan BA,2,61,63
+KESKIN_H4512_BT145,component,NetMHCpan EL,847,26950,27797
+KESKIN_H4512_BT145,component,NetMHCpan IEDB,4,28,32
+KESKIN_H4512_BT145,component,NetMHCpan CEDAR,0,1,1
+KESKIN_H4512_BT145,component,MUNIS EL,551,3489,4040
+LEIDEN-004-TISSUE,exclusive,Retained,224,109049,109273
+LEIDEN-004-TISSUE,exclusive,MHCflurry only,26,915,941
+LEIDEN-004-TISSUE,exclusive,NetMHCpan only,179,16081,16260
+LEIDEN-004-TISSUE,exclusive,MHCflurry + NetMHCpan only,201,347,548
+LEIDEN-004-TISSUE,exclusive,MUNIS only,38,763,801
+LEIDEN-004-TISSUE,exclusive,MHCflurry + MUNIS only,26,277,303
+LEIDEN-004-TISSUE,exclusive,NetMHCpan + MUNIS only,173,604,777
+LEIDEN-004-TISSUE,exclusive,All three,441,828,1269
+LEIDEN-004-TISSUE,component,MHCflurry affinity,622,1155,1777
+LEIDEN-004-TISSUE,component,MHCflurry processing with flanks,367,1567,1934
+LEIDEN-004-TISSUE,component,MHCflurry processing without flanks,367,1567,1934
+LEIDEN-004-TISSUE,component,NetMHCpan BA,3,40,43
+LEIDEN-004-TISSUE,component,NetMHCpan EL,989,17832,18821
+LEIDEN-004-TISSUE,component,NetMHCpan IEDB,9,7,16
+LEIDEN-004-TISSUE,component,NetMHCpan CEDAR,0,0,0
+LEIDEN-004-TISSUE,component,MUNIS EL,678,2472,3150
+LEIDEN-005-TISSUE,exclusive,Retained,290,169202,169492
+LEIDEN-005-TISSUE,exclusive,MHCflurry only,36,1550,1586
+LEIDEN-005-TISSUE,exclusive,NetMHCpan only,335,26757,27092
+LEIDEN-005-TISSUE,exclusive,MHCflurry + NetMHCpan only,340,593,933
+LEIDEN-005-TISSUE,exclusive,MUNIS only,52,1308,1360
+LEIDEN-005-TISSUE,exclusive,MHCflurry + MUNIS only,40,521,561
+LEIDEN-005-TISSUE,exclusive,NetMHCpan + MUNIS only,287,913,1200
+LEIDEN-005-TISSUE,exclusive,All three,686,1545,2231
+LEIDEN-005-TISSUE,component,MHCflurry affinity,965,2185,3150
+LEIDEN-005-TISSUE,component,MHCflurry processing with flanks,611,2669,3280
+LEIDEN-005-TISSUE,component,MHCflurry processing without flanks,611,2669,3280
+LEIDEN-005-TISSUE,component,NetMHCpan BA,4,56,60
+LEIDEN-005-TISSUE,component,NetMHCpan EL,1647,29757,31404
+LEIDEN-005-TISSUE,component,NetMHCpan IEDB,6,39,45
+LEIDEN-005-TISSUE,component,NetMHCpan CEDAR,0,2,2
+LEIDEN-005-TISSUE,component,MUNIS EL,1065,4287,5352
+TOTAL,component,MHCflurry affinity,13905,28749,42654
+TOTAL,component,MHCflurry processing with flanks,8534,33940,42474
+TOTAL,component,MHCflurry processing without flanks,8534,33940,42474
+TOTAL,component,MUNIS EL,12514,56021,68535
+TOTAL,component,NetMHCpan BA,80,836,916
+TOTAL,component,NetMHCpan CEDAR,1,13,14
+TOTAL,component,NetMHCpan EL,19576,398563,418139
+TOTAL,component,NetMHCpan IEDB,143,337,480
+TOTAL,exclusive,All three,9070,19995,29065
+TOTAL,exclusive,MHCflurry + MUNIS only,739,6661,7400
+TOTAL,exclusive,MHCflurry + NetMHCpan only,4963,8006,12969
+TOTAL,exclusive,MHCflurry only,650,19317,19967
+TOTAL,exclusive,MUNIS only,465,17091,17556
+TOTAL,exclusive,NetMHCpan + MUNIS only,2240,12274,14514
+TOTAL,exclusive,NetMHCpan only,3333,358867,362200
+TOTAL,exclusive,Retained,3849,2210668,2214517
