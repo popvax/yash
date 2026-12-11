@@ -1,0 +1,11 @@
+source	candidate	gene	reason
+paired	mn_chr15_90895499_C_T	FES	insufficient RNA sequence for a 25-aa window
+paired	mn_chr16_67289592_C_T	KCTD19	no coding-strand ALT fragments
+splice	RNA_SPLICE_de3577be74252545fecc	F5	failed Design 4 splice read audit
+splice	RNA_SPLICE_de2328085e66ea5701c0	HLA-B	failed Design 4 splice read audit
+splice	RNA_SPLICE_dfffafab89cf697bf26f	HSF1	failed Design 4 splice read audit
+splice	RNA_SPLICE_335695e305c0bc6b7cfb	KMT2D	failed Design 4 splice read audit
+CTA	SPATA31A6	SPATA31A6	failed Design 4 transcript/tissue audit
+CTA	LRRC36	LRRC36	failed Design 4 transcript/tissue audit
+CTA	YBX2	YBX2	failed Design 4 transcript/tissue audit
+CTA	TEKT5	TEKT5	failed Design 4 transcript/tissue audit
