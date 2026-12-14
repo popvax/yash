@@ -4,11 +4,13 @@
 
 In January 2025, 32-year-old Yashdeep Bindal was diagnosed with stage IV pancreatic cancer. He had just returned to work after the birth of his daughter, Maya.
 
-At the RNA Foundry, we are developing a personalized cancer vaccine for Yash. We’re sharing his tumour DNA, tumour RNA, matched-normal DNA and vaccine designs so that other researchers can help refine the work.
+> **Update (December 2026) — Thank you, and contributions are now closed:** Thank you to everyone in the community who audited the data, reviewed our designs, and submitted pull requests and analyses. We have incorporated valuable community feedback into the latest design and are now moving toward manufacturing next month ([update](https://x.com/sohamsankaran/status/2132430991927165309)). **This repository is no longer accepting new pull requests or contributions**, and remains public as an open reference for transparency, verification, and independent research.
+
+At the RNA Foundry, we developed a personalized cancer vaccine for Yash and shared his tumour DNA, tumour RNA, matched-normal DNA, and vaccine designs so that other researchers could audit and help refine the work.
 
 ![Lead candidate, shown over two rows: 5′ UTR, SEC, 22 antigen regions and linkers, MITD, stop codons, 3′ UTR and unspecified PolyA; the encoded protein is 673 amino acids.](designs/design-4/preview.png)
 
-**[Get the data](data/README.md) · [See the lead design](designs/design-4/README.md) · [Run the code](docs/usage.md) · [Contribute](CONTRIBUTING.md)**
+**[Get the data](data/README.md) · [See the lead design](designs/design-4/README.md) · [Run the code](docs/usage.md)**
 
 ## Data
 
@@ -59,11 +61,11 @@ yash-vaccine reproduce --output work/design-4-replay
 
 These commands check and replay the lead design using bundled evidence and recorded predictions. They need no sequencing downloads or cloud account. The [usage guide](docs/usage.md) explains replay and alternative designs; the [paired-DNA pipeline guide](designs/design-2/pipeline/README.md) covers raw-read processing; the [Design #4 methods](designs/design-4/methods.md) and [Design #3 methods](designs/design-3/methods.md) cover the full lead workflow.
 
-## Make another candidate
+## Contributions closed
 
-Fork the repository, add your work under `designs/your-design/`, and submit a pull request. Include your rationale, data sources, code, commands and useful results. Annotated protein or RNA sequences are welcome; label unspecified components explicitly. An analysis or antigen list can be contributed before a complete construct is assembled.
+Thank you again to all contributors and reviewers whose work helped strengthen the final candidate. Because we have incorporated community feedback and are transitioning toward manufacturing next month ([update](https://x.com/sohamsankaran/status/2132430991927165309)), **new pull requests and design submissions are now closed**.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Questions and ideas are welcome as GitHub issues or at yash@rnafoundry.com.
+All published datasets, clinical reports, recorded designs, and offline verification scripts remain available for reference and reproducibility. For inquiries, contact yash@rnafoundry.com.
 
 ## Other directions to explore
 
